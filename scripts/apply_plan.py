@@ -6,8 +6,14 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
+from compile_plan import resolve_cli
+
+CLI = resolve_cli()
+
 
 def run(cmd, timeout=120):
+    if cmd and cmd[0] == "easyeda":
+        cmd = [CLI] + cmd[1:]
     try:
         p = subprocess.run(cmd, capture_output=True, text=True,
                            timeout=timeout, encoding="utf-8", errors="replace")
@@ -35,6 +41,8 @@ def main():
     ap.add_argument("--from", dest="src", default="", help="起点 位号.焊盘")
     ap.add_argument("--to", dest="dst", default="", help="终点 位号.焊盘")
     ap.add_argument("--out", default="evidence/phase0/apply-summary.json")
+    ap.add_argument("--no-lock", action="store_true",
+                    help="不锁定该网铜（策略层判定为非 P0 时使用，便于后续 rip-up 重排）")
     args = ap.parse_args()
 
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
@@ -56,8 +64,9 @@ def main():
                "--layer", str(layer), "--width", str(width)] + common
         steps.append({"segment": i, "result": run(cmd)})
 
-    steps.append({"step": "track-lock", "result": run(
-        ["easyeda", "pcb", "track-lock", "--net", net] + common)})
+    if not args.no_lock:
+        steps.append({"step": "track-lock", "result": run(
+            ["easyeda", "pcb", "track-lock", "--net", net] + common)})
     steps.append({"step": "save", "result": run(
         ["easyeda", "pcb", "save"] + common)})
     steps.append({"step": "reload", "result": run(
@@ -88,6 +97,7 @@ def main():
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "plan": args.plan, "net": net, "layer": layer,
         "widthMil": width, "segments": len(points) - 1,
+        "locked": not args.no_lock,
         "steps": steps,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"out": str(out),

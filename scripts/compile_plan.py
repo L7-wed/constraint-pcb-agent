@@ -39,9 +39,17 @@ ORDER = {
     "pcb config clearance": 2,
     "pcb config bind": 3,
 }
+# 实测（CLI v1.16.0）：net-class create 无 --dry-run，未知 flag 直接报错。
+# 该类命令在预检阶段改用只读 --help 做能力探测，不伪造 dry-run 结果。
+DRY_RUN_UNSUPPORTED = {"pcb net-class create"}
+# config bind 的 dry-run 要求 class 已存在；预检阶段前序命令尚未执行，
+# 因此其 dry-run 失败属于已知的「依赖顺序」，如实标注而非隐藏。
+DRY_RUN_DEPENDENT = {"pcb config bind"}
 
 
 def build_cmd(entry: dict, project: str, doc: str, dry_run: bool) -> list:
+    if dry_run and entry["cmd"] in DRY_RUN_UNSUPPORTED:
+        return ["easyeda"] + entry["cmd"].split() + ["--help"]
     cmd = ["easyeda"] + entry["cmd"].split()
     flags = entry["args"]
     allowed = ALLOWED_FLAGS[entry["cmd"]]
@@ -135,17 +143,40 @@ def main():
         ["easyeda", "pcb", "config", "get", "--project", args.project, "--doc", args.doc],
     ]
 
+    dry_results = None
+    if args.execute_dry_run:
+        dry_results = run_cmds(dry_cmds)
+        for rec, (_, cid, a) in zip(dry_results, entries):
+            if a["cmd"] in DRY_RUN_UNSUPPORTED:
+                rec["mode"] = "help-probe"
+                rec["note"] = "该命令无 --dry-run，仅做只读能力探测"
+            elif a["cmd"] in DRY_RUN_DEPENDENT:
+                rec["mode"] = "dependent-dry-run"
+                rec["note"] = "前序 net-class create 尚未执行，失败属已知依赖顺序"
+            else:
+                rec["mode"] = "native-dry-run"
+
     plan = {
         "ok": True,
         "spec": str(Path(args.spec).resolve()),
         "project": args.project, "doc": args.doc,
-        "compiled": [{"id": cid, "cmd": a["cmd"], "args": a["args"]} for _, cid, a in entries],
+        "compiled": [{"id": cid, "cmd": a["cmd"], "args": a["args"],
+                      "dry_run_supported": a["cmd"] not in DRY_RUN_UNSUPPORTED,
+                      "dry_run_dependency": ("需先执行 pcb net-class create"
+                                             if a["cmd"] in DRY_RUN_DEPENDENT else None)}
+                     for _, cid, a in entries],
         "skipped_a": skipped_a,
         "deferred": deferred,
+        "dry_run_notes": {
+            "unsupported_commands": sorted(DRY_RUN_UNSUPPORTED),
+            "probe_strategy": "不支持 --dry-run 的命令改用只读 --help 做能力探测，结果不冒充 dry-run",
+            "dependent_commands": sorted(DRY_RUN_DEPENDENT),
+            "dependency_strategy": "依赖前序写操作的 dry-run 失败属已知预期，如实记录，不作为编译失败",
+        },
         "dry_run_commands": dry_cmds,
         "write_commands": write_cmds,
         "readback_commands": readback_cmds,
-        "dry_run_results": run_cmds(dry_cmds) if args.execute_dry_run else None,
+        "dry_run_results": dry_results,
         "write_results": (run_cmds(write_cmds + readback_cmds) if args.execute_write else None),
         "note": "严格回读必须逐字段比对；禁止放宽数值容差消除 verified:false（参见 bug #258）",
     }

@@ -1,0 +1,30 @@
+{
+  "id": "req_83",
+  "type": "response",
+  "version": "v1",
+  "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+  "createdAt": "2026-12-26T16:27:54.7611801Z",
+  "ok": true,
+  "result": {
+    "saved": true
+  },
+  "context": {
+    "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+    "projectName": "嘉立创skills专用测试01",
+    "documentUuid": "e76e6f18ffc50f0f",
+    "documentType": "pcb",
+    "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+    "pageVisibility": "hidden"
+  },
+  "mutationContext": {
+    "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+    "projectName": "嘉立创skills专用测试01",
+    "documentUuid": "e76e6f18ffc50f0f",
+    "documentType": "pcb",
+    "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+    "pageVisibility": "hidden"
+  },
+  "mutationContextAvailable": true,
+  "seq": 48,
+  "seqAbandoned": 0
+}

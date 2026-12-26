@@ -1,0 +1,114 @@
+{
+  "summary": {
+    "ok": true,
+    "spec": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case1_mcu_min\\constraints.json",
+    "total_constraints": 8,
+    "by_layer": {
+      "A": 3,
+      "B": 4,
+      "C": 1
+    },
+    "by_priority": {
+      "P0": 6,
+      "P1": 1,
+      "P2": 1
+    },
+    "by_status": {
+      "machine_verified": 0,
+      "machine_measured": 3,
+      "human_review_required": 1,
+      "evidence_missing": 4
+    },
+    "p0_total": 6,
+    "p0_with_machine_evidence": 3,
+    "p0_machine_evidence_rate": 0.5,
+    "a_class_strict_readback": {},
+    "drc_before": null,
+    "drc_after": null,
+    "drc_connection_error_before": 0,
+    "drc_connection_error_after": 0,
+    "pcb_check_summary": null,
+    "net_path_proofs": [],
+    "honesty_note": "C 类约束与缺少证据的条目均不计为通过；DRC 剩余 Netlist Error 来自测试夹具未同步原理图，如实保留"
+  },
+  "constraints": [
+    {
+      "id": "C-DFM-001",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "status": "machine_measured",
+      "evidence": [
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case1_mcu_min\\compile-plan.json"
+      ],
+      "note": "已编译为 CLI 命令，但缺少严格回读通过证据"
+    },
+    {
+      "id": "C-DFM-002",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "status": "machine_measured",
+      "evidence": [
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case1_mcu_min\\compile-plan.json"
+      ],
+      "note": "已编译为 CLI 命令，但缺少严格回读通过证据"
+    },
+    {
+      "id": "C-DFM-003",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "status": "machine_measured",
+      "evidence": [
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case1_mcu_min\\compile-plan.json"
+      ],
+      "note": "已编译为 CLI 命令，但缺少严格回读通过证据"
+    },
+    {
+      "id": "C-PWR-001",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb check (width-under-spec) + IPC-2152 计算记录",
+      "status": "evidence_missing",
+      "evidence": [],
+      "note": "未找到对应 DRC / check / net-path 原始证据"
+    },
+    {
+      "id": "C-DEC-001",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb net-path --through + 距离测量",
+      "status": "evidence_missing",
+      "evidence": [],
+      "note": "未找到对应 DRC / check / net-path 原始证据"
+    },
+    {
+      "id": "C-GND-001",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "参考平面人工复核 + pcb net-path --through",
+      "status": "human_review_required",
+      "evidence": [],
+      "note": "C 类约束只能人工复核，Skill 明确不冒充机器通过"
+    },
+    {
+      "id": "C-EMI-001",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "pcb drc --json + 板边距离测量",
+      "status": "evidence_missing",
+      "evidence": [],
+      "note": "未找到对应 DRC / check / net-path 原始证据"
+    },
+    {
+      "id": "C-DFM-004",
+      "priority": "P2",
+      "enforce_layer": "B",
+      "verify_command": "pcb check --strict (silkscreen)",
+      "status": "evidence_missing",
+      "evidence": [],
+      "note": "未找到对应 DRC / check / net-path 原始证据"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "units": "mil",
+  "net": "VIN",
+  "layer": 1,
+  "widthMil": 10,
+  "from": "U1.1",
+  "to": "U2.1",
+  "stepMil": 5,
+  "maxDetourMil": 200,
+  "maxStates": 100000
+}

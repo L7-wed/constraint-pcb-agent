@@ -1,0 +1,154 @@
+{
+  "summary": {
+    "ok": true,
+    "spec": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\constraints.json",
+    "total_constraints": 12,
+    "by_layer": {
+      "A": 5,
+      "B": 5,
+      "C": 2
+    },
+    "by_priority": {
+      "P0": 8,
+      "P1": 4,
+      "P2": 0
+    },
+    "by_status": {
+      "machine_verified": 0,
+      "machine_measured": 5,
+      "human_review_required": 2,
+      "evidence_missing": 5
+    },
+    "p0_total": 8,
+    "p0_with_machine_evidence": 3,
+    "p0_machine_evidence_rate": 0.375,
+    "a_class_strict_readback": {},
+    "drc_before": null,
+    "drc_after": null,
+    "drc_connection_error_before": 0,
+    "drc_connection_error_after": 0,
+    "pcb_check_summary": null,
+    "net_path_proofs": [],
+    "honesty_note": "C 类约束与缺少证据的条目均不计为通过；DRC 剩余 Netlist Error 来自测试夹具未同步原理图，如实保留"
+  },
+  "constraints": [
+    {
+      "id": "C-DFM-301",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "status": "machine_measured",
+      "evidence": [
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\compile-plan.json"
+      ],
+      "note": "已编译为 CLI 命令，但缺少严格回读通过证据"
+    },
+    {
+      "id": "C-DFM-302",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "status": "machine_measured",
+      "evidence": [
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\compile-plan.json"
+      ],
+      "note": "已编译为 CLI 命令，但缺少严格回读通过证据"
+    },
+    {
+      "id": "C-DFM-303",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "status": "machine_measured",
+      "evidence": [
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\compile-plan.json"
+      ],
+      "note": "已编译为 CLI 命令，但缺少严格回读通过证据"
+    },
+    {
+      "id": "C-NET-301",
+      "priority": "P1",
+      "enforce_layer": "A",
+      "verify_command": "pcb report (netClasses) + pcb config get",
+      "status": "machine_measured",
+      "evidence": [
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\compile-plan.json"
+      ],
+      "note": "已编译为 CLI 命令，但缺少严格回读通过证据"
+    },
+    {
+      "id": "C-BIND-301",
+      "priority": "P1",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get (classes/netRules) + pcb report",
+      "status": "machine_measured",
+      "evidence": [
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\compile-plan.json"
+      ],
+      "note": "已编译为 CLI 命令，但缺少严格回读通过证据"
+    },
+    {
+      "id": "C-SI-301",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "间距测量脚本 + pcb check",
+      "status": "evidence_missing",
+      "evidence": [],
+      "note": "未找到对应 DRC / check / net-path 原始证据"
+    },
+    {
+      "id": "C-SI-302",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "参考平面人工复核 + pcb net-path --through",
+      "status": "evidence_missing",
+      "evidence": [],
+      "note": "未找到对应 DRC / check / net-path 原始证据"
+    },
+    {
+      "id": "C-SI-303",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "pcb drc --json + 板边距离测量",
+      "status": "evidence_missing",
+      "evidence": [],
+      "note": "未找到对应 DRC / check / net-path 原始证据"
+    },
+    {
+      "id": "C-DEC-301",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb net-path --through + 距离测量",
+      "status": "evidence_missing",
+      "evidence": [],
+      "note": "未找到对应 DRC / check / net-path 原始证据"
+    },
+    {
+      "id": "C-SI-304",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "走线长度测量 + 人工复核",
+      "status": "evidence_missing",
+      "evidence": [],
+      "note": "未找到对应 DRC / check / net-path 原始证据"
+    },
+    {
+      "id": "C-SI-305",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "过孔邻域距离测量 + 人工复核",
+      "status": "human_review_required",
+      "evidence": [],
+      "note": "C 类约束只能人工复核，Skill 明确不冒充机器通过"
+    },
+    {
+      "id": "C-SYS-301",
+      "priority": "P1",
+      "enforce_layer": "C",
+      "verify_command": "阻抗计算记录 + 下单参数核对",
+      "status": "human_review_required",
+      "evidence": [],
+      "note": "C 类约束只能人工复核，Skill 明确不冒充机器通过"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "boardSha256": "c234af445e334288d90d34488db3ec8ca08f9fc03f086c21823ce5445a4bf6e3",
+  "requestSha256": "3ee2992da02197450f592f217880c3c9a3ee7330704614240da4454d90433f5d",
+  "preview": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-VOUT.svg",
+  "candidate": {
+    "net": "VOUT",
+    "layer": 1,
+    "widthMil": 10,
+    "points": [
+      [
+        516.9,
+        750
+      ],
+      [
+        601.9,
+        835
+      ],
+      [
+        1631.9,
+        835
+      ],
+      [
+        1716.9,
+        750
+      ]
+    ]
+  },
+  "search": {
+    "status": "found",
+    "points": [
+      [
+        516.9,
+        750
+      ],
+      [
+        601.9,
+        835
+      ],
+      [
+        1631.9,
+        835
+      ],
+      [
+        1716.9,
+        750
+      ]
+    ],
+    "states": 77642,
+    "length": 1270.4163056034263,
+    "bends": 2
+  },
+  "lengthMil": 1270.4163056034263,
+  "bends": 2,
+  "limitations": [
+    "offline single-layer endpoint-pair proof only; no editor writes or saved-state evidence",
+    "no global optimality, whole-board routing, differential-pair, impedance or return-path proof"
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "ok": true,
+  "case": "case3_smartcar_camera",
+  "project": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+  "doc": "PCB1",
+  "execute": false,
+  "cli": "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe",
+  "board_source": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\board.json",
+  "timestamp": "2026-12-26T16:34:59.798741+00:00",
+  "steps": [
+    {
+      "label": "validate_spec",
+      "cmd": [
+        "C:\\Users\\lqw42\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python3.exe",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\scripts\\validate_spec.py",
+        "--spec",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\constraints.json",
+        "--out",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\validation.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"ok\": true,\n  \"errors\": [],\n  \"warnings\": [],\n  \"stats\": {\n    \"total\": 12,\n    \"A\": 5,\n    \"B\": 5,\n    \"C\": 2,\n    \"P0\": 8,\n    \"P1\": 4,\n    \"P2\": 0,\n    \"blocked\": 0\n  },\n  \"spec\": \"C:\\\\Users\\\\lqw42\\\\WorkBuddy\\\\2026-12-26-21-16-28\\\\constraint-pcb-agent\\\\cases\\\\case3_smartcar_camera\\\\constraints.json\"\n}",
+      "stderr": ""
+    },
+    {
+      "label": "compile_plan",
+      "cmd": [
+        "C:\\Users\\lqw42\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python3.exe",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\scripts\\compile_plan.py",
+        "--spec",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\constraints.json",
+        "--out",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\compile-plan.json",
+        "--project",
+        "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+        "--doc",
+        "PCB1",
+        "--execute-dry-run"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"ok\": true,\n  \"compiled\": 5,\n  \"skipped_a\": 0,\n  \"deferred\": 7,\n  \"out\": \"C:\\\\Users\\\\lqw42\\\\WorkBuddy\\\\2026-12-26-21-16-28\\\\constraint-pcb-agent\\\\cases\\\\case3_smartcar_camera\\\\compile-plan.json\"\n}",
+      "stderr": ""
+    },
+    {
+      "label": "offline_board_snapshot",
+      "source": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\board.json",
+      "exit_code": 0,
+      "stdout": "使用真实板快照离线复现（不依赖 EDA 窗口）"
+    },
+    {
+      "label": "strategy",
+      "cmd": [
+        "C:\\Users\\lqw42\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python3.exe",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\scripts\\strategy.py",
+        "--spec",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\constraints.json",
+        "--board",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\board-snapshot.json",
+        "--out",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\strategy.json",
+        "--emit-requests",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\requests"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"ok\": true,\n  \"nets\": 3,\n  \"pending_requests\": 3,\n  \"already_routed\": [],\n  \"no_coordinate_leak\": true,\n  \"out\": \"C:\\\\Users\\\\lqw42\\\\WorkBuddy\\\\2026-12-26-21-16-28\\\\constraint-pcb-agent\\\\evidence\\\\case3_smartcar_camera\\\\strategy.json\"\n}",
+      "stderr": ""
+    },
+    {
+      "label": "route_solve:GND",
+      "cmd": [
+        "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe",
+        "pcb",
+        "route",
+        "solve",
+        "--board",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\board-snapshot.json",
+        "--from",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\requests\\REQ-001.json",
+        "--out",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-GND.json"
+      ],
+      "exit_code": 0,
+      "stdout": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-GND.json",
+      "stderr": "route solve: pass → C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-GND.json + C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-GND.svg"
+    },
+    {
+      "label": "route_check:GND",
+      "cmd": [
+        "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe",
+        "pcb",
+        "route",
+        "check",
+        "--board",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\board-snapshot.json",
+        "--from",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\requests\\REQ-001.json",
+        "--plan",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-GND.json",
+        "--out",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-GND.json"
+      ],
+      "exit_code": 0,
+      "stdout": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-GND.json",
+      "stderr": "route check: pass → C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-GND.json + C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-GND.svg"
+    },
+    {
+      "label": "route_solve:VIN",
+      "cmd": [
+        "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe",
+        "pcb",
+        "route",
+        "solve",
+        "--board",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\board-snapshot.json",
+        "--from",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\requests\\REQ-002.json",
+        "--out",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-VIN.json"
+      ],
+      "exit_code": 0,
+      "stdout": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-VIN.json",
+      "stderr": "route solve: pass → C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-VIN.json + C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-VIN.svg"
+    },
+    {
+      "label": "route_check:VIN",
+      "cmd": [
+        "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe",
+        "pcb",
+        "route",
+        "check",
+        "--board",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\board-snapshot.json",
+        "--from",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\requests\\REQ-002.json",
+        "--plan",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-VIN.json",
+        "--out",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-VIN.json"
+      ],
+      "exit_code": 0,
+      "stdout": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-VIN.json",
+      "stderr": "route check: pass → C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-VIN.json + C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-VIN.svg"
+    },
+    {
+      "label": "route_solve:VOUT",
+      "cmd": [
+        "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe",
+        "pcb",
+        "route",
+        "solve",
+        "--board",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\board-snapshot.json",
+        "--from",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\requests\\REQ-003.json",
+        "--out",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-VOUT.json"
+      ],
+      "exit_code": 0,
+      "stdout": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-VOUT.json",
+      "stderr": "route solve: pass → C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-VOUT.json + C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-VOUT.svg"
+    },
+    {
+      "label": "route_check:VOUT",
+      "cmd": [
+        "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe",
+        "pcb",
+        "route",
+        "check",
+        "--board",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\board-snapshot.json",
+        "--from",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\requests\\REQ-003.json",
+        "--plan",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-VOUT.json",
+        "--out",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-VOUT.json"
+      ],
+      "exit_code": 0,
+      "stdout": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-VOUT.json",
+      "stderr": "route check: pass → C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-VOUT.json + C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-VOUT.svg"
+    },
+    {
+      "label": "verify_evidence",
+      "cmd": [
+        "C:\\Users\\lqw42\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python3.exe",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\scripts\\verify_evidence.py",
+        "--spec",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\constraints.json",
+        "--plan",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\compile-plan.json",
+        "--out",
+        "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\verification.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"ok\": true,\n  \"spec\": \"C:\\\\Users\\\\lqw42\\\\WorkBuddy\\\\2026-12-26-21-16-28\\\\constraint-pcb-agent\\\\cases\\\\case3_smartcar_camera\\\\constraints.json\",\n  \"total_constraints\": 12,\n  \"by_layer\": {\n    \"A\": 5,\n    \"B\": 5,\n    \"C\": 2\n  },\n  \"by_priority\": {\n    \"P0\": 8,\n    \"P1\": 4,\n    \"P2\": 0\n  },\n  \"by_status\": {\n    \"machine_verified\": 0,\n    \"machine_measured\": 5,\n    \"human_review_required\": 2,\n    \"evidence_missing\": 5\n  },\n  \"p0_total\": 8,\n  \"p0_with_machine_evidence\": 3,\n  \"p0_machine_evidence_rate\": 0.375,\n  \"a_class_strict_readback\": {},\n  \"drc_before\": null,\n  \"drc_after\": null,\n  \"drc_connection_error_before\": 0,\n  \"drc_connection_error_after\": 0,\n  \"pcb_check_summary\": null,\n  \"net_path_proofs\": [],\n  \"honesty_note\": \"C 类约束与缺少证据的条目均不计为通过；DRC 剩余 Netlist Error 来自测试夹具未同步原理图，如实保留\"\n}",
+      "stderr": ""
+    }
+  ],
+  "expected_failures": [],
+  "compiled_constraints": 5,
+  "solve_requests": 3,
+  "solve_checks": [
+    {
+      "request": "REQ-001",
+      "net": "GND",
+      "solve_exit": 0,
+      "check_exit": 0,
+      "plan": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-GND.json",
+      "check": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-GND.json"
+    },
+    {
+      "request": "REQ-002",
+      "net": "VIN",
+      "solve_exit": 0,
+      "check_exit": 0,
+      "plan": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-VIN.json",
+      "check": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-VIN.json"
+    },
+    {
+      "request": "REQ-003",
+      "net": "VOUT",
+      "solve_exit": 0,
+      "check_exit": 0,
+      "plan": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\solve-VOUT.json",
+      "check": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case3_smartcar_camera\\check-VOUT.json"
+    }
+  ],
+  "no_coordinate_leak": true,
+  "verification_summary": {
+    "ok": true,
+    "spec": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case3_smartcar_camera\\constraints.json",
+    "total_constraints": 12,
+    "by_layer": {
+      "A": 5,
+      "B": 5,
+      "C": 2
+    },
+    "by_priority": {
+      "P0": 8,
+      "P1": 4,
+      "P2": 0
+    },
+    "by_status": {
+      "machine_verified": 0,
+      "machine_measured": 5,
+      "human_review_required": 2,
+      "evidence_missing": 5
+    },
+    "p0_total": 8,
+    "p0_with_machine_evidence": 3,
+    "p0_machine_evidence_rate": 0.375,
+    "a_class_strict_readback": {},
+    "drc_before": null,
+    "drc_after": null,
+    "drc_connection_error_before": 0,
+    "drc_connection_error_after": 0,
+    "pcb_check_summary": null,
+    "net_path_proofs": [],
+    "honesty_note": "C 类约束与缺少证据的条目均不计为通过；DRC 剩余 Netlist Error 来自测试夹具未同步原理图，如实保留"
+  }
+}

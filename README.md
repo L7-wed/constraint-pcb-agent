@@ -4,54 +4,138 @@
 
 ## 解决什么问题
 
-把「资料喂入 → 提取约束 → 分级规范表 → 驱动布线」从单点想法升级为可编译、可执行、可举证的工程闭环：AI 负责从资料中提取量化约束并做策略调度，确定性求解器在真实板快照上计算走线几何，easyeda CLI 负责写回工程与原生校验。不依赖官方自动布线作为主力，也不让大模型直接输出走线坐标。
+把「资料喂入 → 提取约束 → 分级规范表 → 驱动布线」从单点想法升级为**可编译、可执行、可举证**的工程闭环：
+
+- **AI 策略层**只做顺序、拓扑、冲突仲裁与失败重排，不输出走线坐标；
+- **确定性求解器**在真实板快照上计算几何，由 `pcb route check` 独立复验；
+- **easyeda CLI** 负责规则注入、写回工程与原生校验；
+- **规范表**每条约束带来源、量化值、优先级、可执行层级、置信度与验证命令。
+
+不以官方自动布线为主力（降为对照基线），也不让大模型直接输出毫米级坐标。
 
 ## 安装步骤
 
-1. 安装并打开最新版嘉立创 EDA 专业版（保持窗口在前台）。
-2. 安装 easyeda CLI：`easyeda --version` 应返回 `v1.16.0` 或更高版本。
-3. 启动 daemon 并确认连接：`easyeda daemon start`，再运行 `easyeda health`，确认 `status` 为 `found` 且 `versionGate.verdict` 为 `ok`。
-4. 将本目录作为 Agent Skill 安装或挂载到你的 Agent 工作区。
+1. 安装并打开最新版嘉立创 EDA 专业版（保持窗口在前台，打开一个含 PCB 页的工程）。
+2. 确认 easyeda CLI：`easyeda --version` 返回 `v1.16.0` 或更高版本。
+3. 启动 daemon 并确认连接：`easyeda daemon start`，再运行 `easyeda health`，确认 `status=found`、`connectorVersionOk=true`、capabilities 含 `pcb.v1`。
+4. 本仓库仅依赖 Python 3 标准库，无需 pip 安装；把本目录作为 Agent Skill 挂载到 Agent 工作区即可。
+5. 离线复现（无需 EDA 窗口）只需 Python 3 + easyeda CLI 可执行文件，因为 `pcb route solve / route check` 是离线命令，输入是真实板快照 JSON。
 
 ## 运行命令
 
+### A. 一键运行案例（推荐，赛事运行命令）
+
 ```bash
-# 第 0 阶段：只读能力探针，输出真实证据 JSON
-python3 scripts/phase0_probe.py --out evidence/phase0/probe.json
+# 离线复现：使用仓库内的真实板快照，不需要打开 EDA 窗口
+python3 scripts/run_case.py --case case1_mcu_min \
+  --project <工程UUID> --board cases/case1_mcu_min/board.json
 
-# 求解候选路径写回工程并采集持久化与连通证据
-python3 scripts/apply_plan.py --plan evidence/phase0/plan.json \
-  --project <工程UUID> --doc PCB1 --from U1.2 --to U2.2 \
-  --out evidence/phase0/apply-summary.json
+# 在线实测：实时从当前工程导出板快照（需 EDA 窗口打开 PCB 页）
+python3 scripts/run_case.py --case case1_mcu_min \
+  --project <工程UUID> --doc PCB1
 
-# 约束规范表硬门禁校验（置信度 <0.85 / 模糊词 / 来源缺失 / 重复 ID 阻断）
+# 在线实测 + 真实写回工程（演示视频用；不可与 --board 同时用）
+python3 scripts/run_case.py --case case1_mcu_min \
+  --project <工程UUID> --doc PCB1 --execute
+```
+
+`run_case.py` 串联：规范表硬门禁 → 规则编译与 dry-run 预检 → 板快照 → AI 策略调度 → 逐网求解与独立复验 →（可选）写回 → DRC → 逐条举证聚合，产出 `evidence/<case>/run-report.json`。
+
+### B. 分步命令（便于逐段验证）
+
+```bash
+# 规范表硬门禁（低置信度 / 模糊词 / 来源缺失 / 重复 ID / 非法命令一律阻断）
 python3 scripts/validate_spec.py --spec cases/case1_mcu_min/constraints.json \
   --out cases/case1_mcu_min/validation.json
 
-# A 类约束 → easyeda CLI 规则注入计划（默认只生成 dry-run 命令，不写工程）
+# A 类约束 → CLI 规则注入计划（默认只出 dry-run，绝不从中文猜参数）
 python3 scripts/compile_plan.py --spec cases/case1_mcu_min/constraints.json \
-  --out cases/case1_mcu_min/compile-plan.json --project <工程UUID> --doc PCB1
+  --out cases/case1_mcu_min/compile-plan.json --project <工程UUID> --doc PCB1 \
+  --execute-dry-run
 
-# 离线流水线自检（无需 EDA 窗口，76 项断言）
+# 按编译计划写入规则，并做 save → reload → 严格逐字段回读举证
+python3 scripts/apply_rules.py --plan cases/case1_mcu_min/compile-plan.json \
+  --project <工程UUID> --doc PCB1 --out evidence/phase1/case1-apply.json --execute
+
+# AI 策略调度（只出顺序/拓扑/请求序列，不出坐标）
+python3 scripts/strategy.py --spec cases/case1_mcu_min/constraints.json \
+  --board evidence/phase1/board-case1.json \
+  --out evidence/phase1/case1-strategy.json \
+  --emit-requests evidence/phase1/requests
+
+# 求解器逐网求解 + 独立复验（离线，输入为真实板快照）
+easyeda pcb route solve --board evidence/phase1/board-case1.json \
+  --from evidence/phase1/requests/REQ-001.json --out evidence/phase1/solve-GND.json
+easyeda pcb route check --board evidence/phase1/board-case1.json \
+  --from evidence/phase1/requests/REQ-001.json \
+  --plan evidence/phase1/solve-GND.json --out evidence/phase1/check-GND.json
+
+# 逐条约束举证聚合
+python3 scripts/verify_evidence.py --spec cases/case1_mcu_min/constraints.json \
+  --plan cases/case1_mcu_min/compile-plan.json \
+  --apply evidence/phase1/case1-apply.json \
+  --drc-before evidence/phase1/case1-drc.json \
+  --drc-after evidence/phase1/case1-drc-final.json \
+  --net-path evidence/phase1/apply-GND.json \
+  --net-path evidence/phase1/apply-VIN.json \
+  --out evidence/phase1/case1-verification.json
+
+# 离线流水线自检（114 项断言）
 python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
 ```
 
 ## 测试案例与预期结果
 
-| 案例 | 目录 | 输入 | 运行命令 | 预期结果 |
-| --- | --- | --- | --- | --- |
-| 案例 1：STM32/51 最小系统板 | `cases/case1_mcu_min/` | `cases/case1_mcu_min/constraints.json`（8 条，含 34 条规则库出处） | `python3 scripts/validate_spec.py --spec cases/case1_mcu_min/constraints.json` → `python3 scripts/compile_plan.py --spec cases/case1_mcu_min/constraints.json --out cases/case1_mcu_min/compile-plan.json --project <工程UUID> --doc PCB1` | 校验 ok=true、编译 3 条 A 类命令（track/via/clearance）并附严格回读序列；`test_pipeline.py` 76 项断言全通过；A 类写入工程后的 reload 严格回读与 DRC 待主链路接入后补齐 |
-| 案例 2：DC-DC 电源板 + 传感器接口 | `cases/case2_dcdc_sensor/` | 需求描述 + 电源与接口资料 | 【待填：接入主链路后补充】 | 电源主干线宽、分区与回流约束满足率 100%；与官方自动布线基线对比有实测数据 |
-| 案例 3：智能车摄像头主控板 | `cases/case3_smartcar_camera/` | 需求描述 + 摄像头与主控资料 | 【待填：接入主链路后补充】 | P0 关键网逐条有 `route check` 独立复验报告；不收敛时输出人工介入清单 |
+三个案例复用第 0 阶段的**真实双层测试夹具**（`pcb dump --include-copper` 导出的板快照，2000×1500 mil、2 个 AMS1117-3.3 真实器件、VIN/VOUT/GND 三网），叠加不同的规范表，验证跨场景的约束覆盖能力。
 
-> 以上命令与预期结果将在主链路接入后补齐为可直接复现的完整命令，不使用预设结果替代实际运行。
+| 案例 | 输入 | 运行命令 | 实测预期结果 |
+| --- | --- | --- | --- |
+| 案例 1：MCU 最小系统板 `cases/case1_mcu_min/` | `constraints.json`（8 条：A3/B4/C1，P0=6）、`board.json` | `python3 scripts/run_case.py --case case1_mcu_min --project <UUID> --board cases/case1_mcu_min/board.json` | `ok=true`；编译 3 条 A 类命令（track / via / clearance）；3 个求解请求全部 `route solve` + `route check` 退出码 0；`no_coordinate_leak=true`；11 步执行记录写入 `evidence/case1_mcu_min/run-report.json` |
+| 案例 2：DC-DC 电源 + 传感器接口 `cases/case2_dcdc_sensor/` | `constraints.json`（11 条：A4/B5/C2）、`board.json` | `python3 scripts/run_case.py --case case2_dcdc_sensor --project <UUID> --board cases/case2_dcdc_sensor/board.json` | `ok=true`；编译 4 条（含 `net-class create`，其无 `--dry-run`，如实改用 `--help` 能力探测）；3 个求解请求全部通过；报告含依赖型 dry-run 的如实标注 |
+| 案例 3：智能车摄像头主控板 `cases/case3_smartcar_camera/` | `constraints.json`（12 条：A5/B5/C2）、`board.json` | `python3 scripts/run_case.py --case case3_smartcar_camera --project <UUID> --board cases/case3_smartcar_camera/board.json` | `ok=true`；编译 5 条（含 `config bind`，其 dry-run 依赖前序类创建，如实标注为 `dependent-dry-run`）；3 个求解请求全部通过 |
+
+**案例 1 在线实测完整闭环**（`--execute` 档，证据在 `evidence/phase1/`）：
+
+| 指标 | 实测结果 |
+| --- | --- |
+| A 类规则注入 | 3 条命令 `ok=true`、`verified` 非 false；严格回读仅 1 个预期字段变化（`0.10199878 → 0.127 mm`），无未声明改动 |
+| 求解与复验 | GND/VIN 两条请求 `route solve`=pass、`route check`=pass，board/request/plan 三方 SHA256 绑定 |
+| 写回与连通 | `net-path` 对 GND（U1.3→U2.3）与 VIN（U1.1→U2.1）均 PASS |
+| DRC 收敛 | 写回前 5 项违规（4× Connection Error + 1× Netlist Error）→ 写回后 1 项（仅 Netlist Error），**4 个断连违规全部消除** |
+| 逐条举证 | 8 条约束：3 `machine_verified`、4 `machine_measured`、1 `human_review_required`、0 `evidence_missing`；P0 机器证据率 83.33% |
+| 离线自检 | 114 项断言全通过，含 4 个负例阻断测试 |
+
+> 剩余 1 项 Netlist Error 来自测试夹具直接在 PCB 上加器件、未同步原理图，属夹具局限，如实保留不做掩盖。
+
+## 目录与证据索引
+
+| 路径 | 内容 |
+| --- | --- |
+| `SKILL.md` | Skill 入口与完整 Workflow（含运行时资料收集第 0 步） |
+| `schema/constraint_spec.schema.json` | 规范表数据契约 |
+| `rules/` | 三层普遍性规则库 34 条，每条带出处；`rules/README.md` 为资料清单与版权说明 |
+| `scripts/` | 校验、编译、策略、写回、举证、自检、一键运行共 9 个脚本 |
+| `cases/` | 3 个可运行案例（规范表 + 板快照 + 校验报告 + 编译计划） |
+| `evidence/phase0/` | 第 0 阶段真机能力验证与 `REPORT.md` |
+| `evidence/phase1/` | 案例 1 在线实测完整举证（规则注入、策略、求解、写回、DRC 收敛、逐条举证） |
+| `evidence/<case>/` | 三案例离线复现报告与求解证据 |
+| `acceptance.md` | 目标验收表 |
+| `HANDOFF.md` | 完整交接信息（换人或换 AI 接手先看这份） |
+| `docs/demo-script.md` | 演示视频脚本（含异常场景） |
+| `docs/experiment.md` | 2×2 对照实验设计 |
 
 ## 现有限制
 
 - 首版求解器限定 TOP/BOTTOM 两层、单网最多 2 个过孔；四层板仅开放规则注入与校验。
-- 交互式智能布线（推挤、避让、差分布线、蛇形等长、扇出）无开放 API，由自研求解器按真实快照计算路径替代。
-- 受控阻抗不能从平台数据推导，需外部阻抗计算并实板验证。
+- `pcb route solve` 为离线单层零过孔寻路；多层换孔、差分并行、等长蛇形属第二阶段扩展。
+- 交互式智能布线（推挤、避让、差分布线、蛇形等长、扇出）无开放 `eda.*` API。
+- 受控阻抗不能从平台数据推导，需外部阻抗计算（嘉立创阻抗计算器 / IPC-2152 载流用 Saturn PCB Toolkit）并实板验证。
+- C 类约束只能人工复核，项目明确不冒充机器通过。
 - 本项目为辅助设计工具，生成的工程需人工复核签核后才具备打样条件。
+
+## 版权与原创声明
+
+第三方标准、教材与应用笔记 PDF/EPUB/JPG **不进入公开仓库**（`.gitignore` 排除），仅以「标准编号 + 章节/页码 + 版本」形式引用；规则库不大段摘抄原文。所有指标均附原始 JSON 日志与命令出处，不使用预设结果代替实际运行。
 
 ## 参赛话题
 

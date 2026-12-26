@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "units": "mil",
+  "net": "VOUT",
+  "layer": 1,
+  "widthMil": 10,
+  "from": "U1.2",
+  "to": "U2.2",
+  "stepMil": 5,
+  "maxDetourMil": 200,
+  "maxStates": 100000
+}

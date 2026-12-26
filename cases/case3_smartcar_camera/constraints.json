@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "project": "case3_smartcar_camera",
+  "scenario": "智能车摄像头主控板：两层 1oz、MCU + 并行摄像头接口 + 晶振 + 电机驱动干扰源；本 Skill 首版难度上限案例",
+  "sourceDocuments": [
+    {"name": "嘉立创 PCB 板工艺要求（制造能力表）", "version": "2026-12-26 获取", "pages": "线路/最小线宽线距、钻孔/最小过孔·焊盘"},
+    {"name": "《嘉立创制造工艺要求》", "version": "2022-03-03", "pages": "§1 孔要求、§2 线路操作、§5 外形加工"},
+    {"name": "ADI MT-101 Decoupling Techniques (CN)", "version": "公开应用笔记", "pages": "图2、去耦电容取值与距离"},
+    {"name": "Signal and Power Integrity - Simplified (3rd Ed.)", "version": "Eric Bogatin", "pages": "Appendix A.7, A.10, A.27, A.34, A.55, A.63, A.81, Appendix B.3"},
+    {"name": "嘉立创官方阻抗计算神器", "version": "JLC14161H-2313 叠构，2026-12-26 查得", "pages": "在线计算页，阻抗公差 ±10%"}
+  ],
+  "constraints": [
+    {
+      "id": "C-DFM-301",
+      "source": "嘉立创 PCB 板工艺要求 2026-12-26 线路/最小线宽线距；Bogatin Appendix A.27 第3版",
+      "scope": "global",
+      "quantified_rule": "1oz 双层板最小线宽 ≥0.127 mm (5 mil)，默认线宽 0.2032 mm (8 mil)",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true,
+      "eda_action": {"cmd": "pcb config track", "args": {"name": "copperThickness1oz", "min": 5, "default": 8, "unit": "mil"}}
+    },
+    {
+      "id": "C-DFM-302",
+      "source": "嘉立创制造工艺要求 §2 线路操作 2022-03-03；IPC-2221B §6.3 Table 6-1 (p.57, 2012)",
+      "scope": "global",
+      "quantified_rule": "线到线最小间距 ≥0.127 mm (5 mil)，不同电位导体间距 ≥0.13 mm (0–15V A6)",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true,
+      "eda_action": {"cmd": "pcb config clearance", "args": {"name": "copperThickness1oz", "track-to-track": 5, "unit": "mil"}}
+    },
+    {
+      "id": "C-DFM-303",
+      "source": "嘉立创 PCB 板工艺要求 2026-12-26 钻孔/最小过孔·焊盘；嘉立创制造工艺要求 §1 2022-03-03",
+      "scope": "global",
+      "quantified_rule": "过孔外径 ≥0.50 mm、内径 ≥0.30 mm，孔边到孔内边 ≥0.10 mm",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true,
+      "eda_action": {"cmd": "pcb config via", "args": {"name": "viaSize", "min-outer": 0.5, "min-hole": 0.3, "unit": "mm"}}
+    },
+    {
+      "id": "C-NET-301",
+      "source": "嘉立创 EDA 专业版 CLI v1.16.0 pcb net-class create / config bind 实测帮助",
+      "scope": "net:VIN,net:VOUT",
+      "quantified_rule": "建立 1 个信号网络类 SIG_Class 含 2 条现有网络，用于后续按类绑定线宽规则",
+      "priority": "P1",
+      "enforce_layer": "A",
+      "verify_command": "pcb report (netClasses) + pcb config get",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "eda_action": {"cmd": "pcb net-class create", "args": {"name": "SIG_Class", "net": ["VIN", "VOUT"]}}
+    },
+    {
+      "id": "C-BIND-301",
+      "source": "嘉立创 EDA 专业版 CLI v1.16.0 pcb config bind 实测帮助；Bogatin Appendix A.34 第3版",
+      "scope": "class:SIG_Class",
+      "quantified_rule": "将 1 个已存在线宽规则 copperThickness1oz 绑定到 SIG_Class，使类内成员共享同一线宽约束",
+      "priority": "P1",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get (classes/netRules) + pcb report",
+      "confidence": 0.9,
+      "human_confirmed": true,
+      "eda_action": {"cmd": "pcb config bind", "args": {"class": "SIG_Class", "track-rule": "copperThickness1oz"}}
+    },
+    {
+      "id": "C-SI-301",
+      "source": "Bogatin, Appendix A.34 / A.42 第3版（并行信号串扰）",
+      "scope": "net:CAM_D0..CAM_D7",
+      "quantified_rule": "摄像头并行数据线相邻间距 ≥2× 线宽（8 mil 线宽即 ≥16 mil）",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "间距测量脚本 + pcb check",
+      "confidence": 0.93,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-SI-302",
+      "source": "Bogatin, Appendix A.10 / A.11 第3版；ADI MT-031 公开应用笔记",
+      "scope": "net:GND",
+      "quantified_rule": "关键信号下方回流路径宽度 ≥3× 信号线宽，且地平面不得出现宽度 >0.5 mm 的分割槽",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "参考平面人工复核 + pcb net-path --through",
+      "confidence": 0.93,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-SI-303",
+      "source": "Bogatin, Appendix A.81 第3版；嘉立创 PCB 板工艺要求 2026-12-26 成品/锣边成型",
+      "scope": "global",
+      "quantified_rule": "所有走线距板边 ≥5× 线宽且 ≥0.20 mm，V-CUT 处 ≥0.40 mm",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "pcb drc --json + 板边距离测量",
+      "confidence": 0.93,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-DEC-301",
+      "source": "ADI MT-101 图2 (公开应用笔记)；Bogatin Appendix A.84 第3版",
+      "scope": "ref:U1,ref:C3",
+      "quantified_rule": "0.01–0.1 µF 陶瓷去耦电容距 U1 电源引脚 ≤5 mm；10–100 µF bulk 电容 ≤2 in (50.8 mm)；电源路径先经过 C3 再到 U1",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb net-path --through + 距离测量",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-SI-304",
+      "source": "Bogatin, Appendix A.7 (stub 时延) 与 Appendix B.3 (BW≈0.35/RT) 第3版",
+      "scope": "net:CAM_PCLK",
+      "quantified_rule": "分支 stub 时延 < 最快信号上升时间的 20%；未知上升时间按 BW≈0.35/RT、BW≈5×fclk 估算",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "走线长度测量 + 人工复核",
+      "confidence": 0.92,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-SI-305",
+      "source": "Bogatin, Appendix A.55 / A.57 / A.63 第3版",
+      "scope": "global",
+      "quantified_rule": "信号换层过孔就近放置 1 个短接回流过孔；电源过孔与地过孔间距 ≤ 板厚 (1.6 mm) 才具备有效耦合",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "过孔邻域距离测量 + 人工复核",
+      "confidence": 0.9,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-SYS-301",
+      "source": "嘉立创官方阻抗计算神器 JLC14161H-2313 叠构 2026-12-26；Bogatin Appendix A.27 第3版",
+      "scope": "global",
+      "quantified_rule": "受控阻抗按嘉立创叠构计算，阻抗公差 ±10%；损耗敏感信号线宽 ≥5 mil (0.127 mm)",
+      "priority": "P1",
+      "enforce_layer": "C",
+      "verify_command": "阻抗计算记录 + 下单参数核对",
+      "confidence": 0.9,
+      "human_confirmed": true
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "components": [
+    {
+      "primitiveId": "f8af357becb9842a",
+      "uniqueId": "fixture-u1",
+      "designator": "U1",
+      "name": "={Manufacturer Part}",
+      "device": "AMS1117-3.3",
+      "layer": 1,
+      "x": 400,
+      "y": 750,
+      "rotation": 0,
+      "bbox": {
+        "minX": 237.00900000000001,
+        "minY": 616.047,
+        "maxX": 598.8845000000001,
+        "maxY": 883.9530000000001
+      },
+      "pads": [
+        {
+          "primitiveId": "f8af357becb9842ae8",
+          "padNumber": "1",
+          "net": "VIN",
+          "layer": 1,
+          "x": 516.9,
+          "y": 659.4,
+          "width": 98.4,
+          "height": 43.3,
+          "rotation": 0,
+          "shape": [
+            "RECT",
+            98.4,
+            43.3,
+            0
+          ],
+          "specialPad": [],
+          "metallization": true,
+          "specialPadPresent": false,
+          "availability": {
+            "hole": "available",
+            "shape": "available",
+            "specialPad": "available"
+          }
+        },
+        {
+          "primitiveId": "f8af357becb9842ae9",
+          "padNumber": "2",
+          "net": "VOUT",
+          "layer": 1,
+          "x": 516.9,
+          "y": 750,
+          "width": 98.4,
+          "height": 43.3,
+          "rotation": 0,
+          "shape": [
+            "RECT",
+            98.4,
+            43.3,
+            0
+          ],
+          "specialPad": [],
+          "metallization": true,
+          "specialPadPresent": false,
+          "availability": {
+            "hole": "available",
+            "shape": "available",
+            "specialPad": "available"
+          }
+        },
+        {
+          "primitiveId": "f8af357becb9842ae10",
+          "padNumber": "3",
+          "net": "GND",
+          "layer": 1,
+          "x": 516.9,
+          "y": 840.6,
+          "width": 98.4,
+          "height": 43.3,
+          "rotation": 0,
+          "shape": [
+            "RECT",
+            98.4,
+            43.3,
+            0
+          ],
+          "specialPad": [],
+          "metallization": true,
+          "specialPadPresent": false,
+          "availability": {
+            "hole": "available",
+            "shape": "available",
+            "specialPad": "available"
+          }
+        },
+        {
+          "primitiveId": "f8af357becb9842ae11",
+          "padNumber": "4",
+          "net": "",
+          "layer": 1,
+          "x": 283.1,
+          "y": 750,
+          "width": 92.1,
+          "height": 141.7,
+          "rotation": 0,
+          "shape": [
+            "RECT",
+            92.1,
+            141.7,
+            0
+          ],
+          "specialPad": [],
+          "metallization": true,
+          "specialPadPresent": false,
+          "availability": {
+            "hole": "available",
+            "shape": "available",
+            "specialPad": "available"
+          }
+        }
+      ],
+      "availability": {
+        "bbox": "available",
+        "pads": "available"
+      }
+    },
+    {
+      "primitiveId": "5f739330ce568b88",
+      "uniqueId": "fixture-u2",
+      "designator": "U2",
+      "name": "={Manufacturer Part}",
+      "device": "AMS1117-3.3",
+      "layer": 1,
+      "x": 1600,
+      "y": 750,
+      "rotation": 0,
+      "bbox": {
+        "minX": 1437.009,
+        "minY": 616.047,
+        "maxX": 1798.8845000000001,
+        "maxY": 883.9530000000001
+      },
+      "pads": [
+        {
+          "primitiveId": "5f739330ce568b88e8",
+          "padNumber": "1",
+          "net": "VIN",
+          "layer": 1,
+          "x": 1716.9,
+          "y": 659.4,
+          "width": 98.4,
+          "height": 43.3,
+          "rotation": 0,
+          "shape": [
+            "RECT",
+            98.4,
+            43.3,
+            0
+          ],
+          "specialPad": [],
+          "metallization": true,
+          "specialPadPresent": false,
+          "availability": {
+            "hole": "available",
+            "shape": "available",
+            "specialPad": "available"
+          }
+        },
+        {
+          "primitiveId": "5f739330ce568b88e9",
+          "padNumber": "2",
+          "net": "VOUT",
+          "layer": 1,
+          "x": 1716.9,
+          "y": 750,
+          "width": 98.4,
+          "height": 43.3,
+          "rotation": 0,
+          "shape": [
+            "RECT",
+            98.4,
+            43.3,
+            0
+          ],
+          "specialPad": [],
+          "metallization": true,
+          "specialPadPresent": false,
+          "availability": {
+            "hole": "available",
+            "shape": "available",
+            "specialPad": "available"
+          }
+        },
+        {
+          "primitiveId": "5f739330ce568b88e10",
+          "padNumber": "3",
+          "net": "GND",
+          "layer": 1,
+          "x": 1716.9,
+          "y": 840.6,
+          "width": 98.4,
+          "height": 43.3,
+          "rotation": 0,
+          "shape": [
+            "RECT",
+            98.4,
+            43.3,
+            0
+          ],
+          "specialPad": [],
+          "metallization": true,
+          "specialPadPresent": false,
+          "availability": {
+            "hole": "available",
+            "shape": "available",
+            "specialPad": "available"
+          }
+        },
+        {
+          "primitiveId": "5f739330ce568b88e11",
+          "padNumber": "4",
+          "net": "",
+          "layer": 1,
+          "x": 1483.1,
+          "y": 750,
+          "width": 92.1,
+          "height": 141.7,
+          "rotation": 0,
+          "shape": [
+            "RECT",
+            92.1,
+            141.7,
+            0
+          ],
+          "specialPad": [],
+          "metallization": true,
+          "specialPadPresent": false,
+          "availability": {
+            "hole": "available",
+            "shape": "available",
+            "specialPad": "available"
+          }
+        }
+      ],
+      "availability": {
+        "bbox": "available",
+        "pads": "available"
+      }
+    }
+  ],
+  "componentsAvailability": "available",
+  "outline": {
+    "bbox": {
+      "minX": -5,
+      "minY": -5,
+      "maxX": 2005,
+      "maxY": 1505
+    },
+    "points": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1500
+      ],
+      [
+        2000,
+        1500
+      ],
+      [
+        2000,
+        0
+      ]
+    ],
+    "source": "polygon",
+    "format": "polyline"
+  },
+  "silk": [
+    {
+      "ID": "f8af357becb9842ae20",
+      "Kind": "attribute",
+      "Key": "Footprint",
+      "Text": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+      "Layer": 3,
+      "Mirror": false,
+      "Reverse": false,
+      "Rotation": 0,
+      "FontSize": 45,
+      "CompID": "f8af357becb9842a",
+      "CompLayer": 1,
+      "X": 0,
+      "Y": 0,
+      "BBox": null,
+      "fontFamily": "default",
+      "lineWidth": 6,
+      "lineWidthAvailability": "available",
+      "lineWidthSource": "getState_LineWidth",
+      "visible": false,
+      "visibilityAvailability": "available",
+      "visibilitySource": "getState_ValueVisible",
+      "keyVisible": false,
+      "keyVisibilityAvailability": "available",
+      "keyVisibilitySource": "getState_KeyVisible"
+    },
+    {
+      "ID": "f8af357becb9842ae21",
+      "Kind": "attribute",
+      "Key": "Designator",
+      "Text": "U1",
+      "Layer": 3,
+      "Mirror": false,
+      "Reverse": false,
+      "Rotation": 0,
+      "FontSize": 45,
+      "CompID": "f8af357becb9842a",
+      "CompLayer": 1,
+      "X": 237.00899999999996,
+      "Y": 888.953,
+      "BBox": {
+        "MinX": 237.00899999999996,
+        "MinY": 888.953,
+        "MaxX": 278.009,
+        "MaxY": 933.953
+      },
+      "fontFamily": "default",
+      "lineWidth": 6,
+      "lineWidthAvailability": "available",
+      "lineWidthSource": "getState_LineWidth",
+      "visible": true,
+      "visibilityAvailability": "available",
+      "visibilitySource": "getState_ValueVisible",
+      "keyVisible": false,
+      "keyVisibilityAvailability": "available",
+      "keyVisibilitySource": "getState_KeyVisible"
+    },
+    {
+      "ID": "f8af357becb9842ae0",
+      "Kind": "attribute",
+      "Key": "Device",
+      "Text": "AMS1117-3.3_C6186",
+      "Layer": 3,
+      "Mirror": false,
+      "Reverse": false,
+      "Rotation": 0,
+      "FontSize": 45,
+      "CompID": "f8af357becb9842a",
+      "CompLayer": 1,
+      "X": 0,
+      "Y": 0,
+      "BBox": null,
+      "fontFamily": "default",
+      "lineWidth": 6,
+      "lineWidthAvailability": "available",
+      "lineWidthSource": "getState_LineWidth",
+      "visible": false,
+      "visibilityAvailability": "available",
+      "visibilitySource": "getState_ValueVisible",
+      "keyVisible": false,
+      "keyVisibilityAvailability": "available",
+      "keyVisibilitySource": "getState_KeyVisible"
+    },
+    {
+      "ID": "5f739330ce568b88e20",
+      "Kind": "attribute",
+      "Key": "Footprint",
+      "Text": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+      "Layer": 3,
+      "Mirror": false,
+      "Reverse": false,
+      "Rotation": 0,
+      "FontSize": 45,
+      "CompID": "5f739330ce568b88",
+      "CompLayer": 1,
+      "X": 0,
+      "Y": 0,
+      "BBox": null,
+      "fontFamily": "default",
+      "lineWidth": 6,
+      "lineWidthAvailability": "available",
+      "lineWidthSource": "getState_LineWidth",
+      "visible": false,
+      "visibilityAvailability": "available",
+      "visibilitySource": "getState_ValueVisible",
+      "keyVisible": false,
+      "keyVisibilityAvailability": "available",
+      "keyVisibilitySource": "getState_KeyVisible"
+    },
+    {
+      "ID": "5f739330ce568b88e21",
+      "Kind": "attribute",
+      "Key": "Designator",
+      "Text": "U2",
+      "Layer": 3,
+      "Mirror": false,
+      "Reverse": false,
+      "Rotation": 0,
+      "FontSize": 45,
+      "CompID": "5f739330ce568b88",
+      "CompLayer": 1,
+      "X": 1437.009,
+      "Y": 888.953,
+      "BBox": {
+        "MinX": 1437.009,
+        "MinY": 888.953,
+        "MaxX": 1489.0089999999998,
+        "MaxY": 933.953
+      },
+      "fontFamily": "default",
+      "lineWidth": 6,
+      "lineWidthAvailability": "available",
+      "lineWidthSource": "getState_LineWidth",
+      "visible": true,
+      "visibilityAvailability": "available",
+      "visibilitySource": "getState_ValueVisible",
+      "keyVisible": false,
+      "keyVisibilityAvailability": "available",
+      "keyVisibilitySource": "getState_KeyVisible"
+    },
+    {
+      "ID": "5f739330ce568b88e0",
+      "Kind": "attribute",
+      "Key": "Device",
+      "Text": "AMS1117-3.3_C6186",
+      "Layer": 3,
+      "Mirror": false,
+      "Reverse": false,
+      "Rotation": 0,
+      "FontSize": 45,
+      "CompID": "5f739330ce568b88",
+      "CompLayer": 1,
+      "X": 0,
+      "Y": 0,
+      "BBox": null,
+      "fontFamily": "default",
+      "lineWidth": 6,
+      "lineWidthAvailability": "available",
+      "lineWidthSource": "getState_LineWidth",
+      "visible": false,
+      "visibilityAvailability": "available",
+      "visibilitySource": "getState_ValueVisible",
+      "keyVisible": false,
+      "keyVisibilityAvailability": "available",
+      "keyVisibilitySource": "getState_KeyVisible"
+    }
+  ],
+  "copperLayers": 2,
+  "rules": {
+    "clearanceMil": 5.98,
+    "clearanceTrackTrackMil": 5,
+    "trackWidthMil": 10,
+    "powerWidthMil": 20,
+    "trackWidthMinMil": 5,
+    "viaDrillMil": 12.01,
+    "viaDiameterMil": 24.02,
+    "copperToEdgeMil": 10,
+    "source": "live"
+  },
+  "copper": {
+    "availability": {
+      "fills": "available",
+      "poured": "available",
+      "pours": "available",
+      "regions": "available",
+      "routing": "available",
+      "vias": "available"
+    },
+    "lines": [
+      {
+        "endX": 601.9,
+        "endY": 835,
+        "layer": 1,
+        "lineWidth": 10,
+        "locked": true,
+        "net": "VOUT",
+        "primitiveId": "ec7246a3e1c7f6e7",
+        "startX": 516.9,
+        "startY": 750
+      },
+      {
+        "endX": 1631.9,
+        "endY": 835,
+        "layer": 1,
+        "lineWidth": 10,
+        "locked": true,
+        "net": "VOUT",
+        "primitiveId": "fa004f4142b6f51a",
+        "startX": 601.9,
+        "startY": 835
+      },
+      {
+        "endX": 1716.9,
+        "endY": 750,
+        "layer": 1,
+        "lineWidth": 10,
+        "locked": true,
+        "net": "VOUT",
+        "primitiveId": "37c42bf94e515087",
+        "startX": 1631.9,
+        "startY": 835
+      }
+    ],
+    "arcs": [],
+    "arcsAvailable": true,
+    "vias": [],
+    "pours": [],
+    "poured": [],
+    "regions": [],
+    "fills": []
+  },
+  "routedLines": 3,
+  "capturedAt": "2026-12-26T16:30:21.3669023Z",
+  "project": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+  "semanticSha256": "4cc3257142e08ac8c5eb18e5f7db2301ecf0973c3627e5f5adbf2bcc38856cc2",
+  "capture": {
+    "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+    "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+    "projectName": "嘉立创skills专用测试01",
+    "documentUuid": "e76e6f18ffc50f0f",
+    "documentType": "pcb",
+    "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+    "startedAt": "2026-12-26T16:30:21.3669023Z",
+    "completedAt": "2026-12-26T16:30:22.2205494Z",
+    "consistency": "sequential-response-boundaries",
+    "identityVerified": true,
+    "requests": [
+      {
+        "action": "pcb.components.list",
+        "requestId": "req_259",
+        "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+        "startedAt": "2026-12-26T16:30:21.3669023Z",
+        "completedAt": "2026-12-26T16:30:21.5296391Z",
+        "responseCreatedAt": "2026-12-26T16:30:21.5275662Z",
+        "resultSha256": "84c692fd8fd3e38470f4cc74cd1026aa727ce2a8a443da6cda05277ea498baa6",
+        "context": {
+          "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+          "projectName": "嘉立创skills专用测试01",
+          "documentUuid": "e76e6f18ffc50f0f",
+          "documentType": "pcb",
+          "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 158,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.outline.get",
+        "requestId": "req_260",
+        "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+        "startedAt": "2026-12-26T16:30:21.5296391Z",
+        "completedAt": "2026-12-26T16:30:21.5430627Z",
+        "responseCreatedAt": "2026-12-26T16:30:21.54121Z",
+        "resultSha256": "962a0f98469bc1389f26643dc2bdb61a8d2b4ba2b6a8e3a9f1b9ea1cd0d82bfa",
+        "context": {
+          "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+          "projectName": "嘉立创skills专用测试01",
+          "documentUuid": "e76e6f18ffc50f0f",
+          "documentType": "pcb",
+          "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 159,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.line.list",
+        "requestId": "req_261",
+        "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+        "startedAt": "2026-12-26T16:30:21.5430627Z",
+        "completedAt": "2026-12-26T16:30:21.5538965Z",
+        "responseCreatedAt": "2026-12-26T16:30:21.5516756Z",
+        "resultSha256": "f17fd3edf856bf530ad61bb0cc6bf7c388b4148376f8fa4a1a702d2782858a0c",
+        "context": {
+          "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+          "projectName": "嘉立创skills专用测试01",
+          "documentUuid": "e76e6f18ffc50f0f",
+          "documentType": "pcb",
+          "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 160,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.silk.list",
+        "requestId": "req_262",
+        "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+        "startedAt": "2026-12-26T16:30:21.5538965Z",
+        "completedAt": "2026-12-26T16:30:21.5709668Z",
+        "responseCreatedAt": "2026-12-26T16:30:21.5693461Z",
+        "resultSha256": "26430f53f266f634b8da64ffb2c490f2f04bac69566e9be248bb4bf0cc94a04d",
+        "context": {
+          "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+          "projectName": "嘉立创skills专用测试01",
+          "documentUuid": "e76e6f18ffc50f0f",
+          "documentType": "pcb",
+          "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 161,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.drc.rules",
+        "requestId": "req_263",
+        "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+        "startedAt": "2026-12-26T16:30:21.5709668Z",
+        "completedAt": "2026-12-26T16:30:21.5864975Z",
+        "responseCreatedAt": "2026-12-26T16:30:21.5832623Z",
+        "resultSha256": "151b4fe52909eb8ca02e53094800065e36f31be13fab9dc265a5448720da7ba4",
+        "context": {
+          "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+          "projectName": "嘉立创skills专用测试01",
+          "documentUuid": "e76e6f18ffc50f0f",
+          "documentType": "pcb",
+          "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 162,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.layers.list",
+        "requestId": "req_264",
+        "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+        "startedAt": "2026-12-26T16:30:21.5864975Z",
+        "completedAt": "2026-12-26T16:30:21.7286722Z",
+        "responseCreatedAt": "2026-12-26T16:30:21.7231596Z",
+        "resultSha256": "6af900f1e0b13ca934ebf168d17e6709535203f6f76e137251b806a284838718",
+        "context": {
+          "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+          "projectName": "嘉立创skills专用测试01",
+          "documentUuid": "e76e6f18ffc50f0f",
+          "documentType": "pcb",
+          "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 163,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.line.list",
+        "requestId": "req_265",
+        "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+        "startedAt": "2026-12-26T16:30:21.7286722Z",
+        "completedAt": "2026-12-26T16:30:21.9896675Z",
+        "responseCreatedAt": "2026-12-26T16:30:21.9880412Z",
+        "resultSha256": "f17fd3edf856bf530ad61bb0cc6bf7c388b4148376f8fa4a1a702d2782858a0c",
+        "context": {
+          "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+          "projectName": "嘉立创skills专用测试01",
+          "documentUuid": "e76e6f18ffc50f0f",
+          "documentType": "pcb",
+          "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 164,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.via.list",
+        "requestId": "req_266",
+        "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+        "startedAt": "2026-12-26T16:30:21.9896675Z",
+        "completedAt": "2026-12-26T16:30:22.0334873Z",
+        "responseCreatedAt": "2026-12-26T16:30:22.0318261Z",
+        "resultSha256": "3ebdd5ba8869fde231f904ec153c60513572e2fa13fe0b2f9349ca0b8ae8aece",
+        "context": {
+          "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+          "projectName": "嘉立创skills专用测试01",
+          "documentUuid": "e76e6f18ffc50f0f",
+          "documentType": "pcb",
+          "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 165,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.pour.list",
+        "requestId": "req_267",
+        "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+        "startedAt": "2026-12-26T16:30:22.0334873Z",
+        "completedAt": "2026-12-26T16:30:22.0623888Z",
+        "responseCreatedAt": "2026-12-26T16:30:22.060772Z",
+        "resultSha256": "450c1cb71382370ba8aaffcab65e3f244b157175ee7fdae5ee286b048694be4d",
+        "context": {
+          "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+          "projectName": "嘉立创skills专用测试01",
+          "documentUuid": "e76e6f18ffc50f0f",
+          "documentType": "pcb",
+          "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 166,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.poured.list",
+        "requestId": "req_268",
+        "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+        "startedAt": "2026-12-26T16:30:22.0623888Z",
+        "completedAt": "2026-12-26T16:30:22.2014708Z",
+        "responseCreatedAt": "2026-12-26T16:30:22.199861Z",
+        "resultSha256": "99bf61aee1b2bb697d7f52221cb28c641915e092d295d3aa1bbf1a59ba48b4fe",
+        "context": {
+          "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+          "projectName": "嘉立创skills专用测试01",
+          "documentUuid": "e76e6f18ffc50f0f",
+          "documentType": "pcb",
+          "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 167,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.region.list",
+        "requestId": "req_269",
+        "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+        "startedAt": "2026-12-26T16:30:22.2014708Z",
+        "completedAt": "2026-12-26T16:30:22.2119404Z",
+        "responseCreatedAt": "2026-12-26T16:30:22.2103921Z",
+        "resultSha256": "f858a9032a00adb1e2dfffb8d72dc83cfa3c090279c9dbf7324ce67aa2452a78",
+        "context": {
+          "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+          "projectName": "嘉立创skills专用测试01",
+          "documentUuid": "e76e6f18ffc50f0f",
+          "documentType": "pcb",
+          "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 168,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.fill.list",
+        "requestId": "req_270",
+        "windowId": "e17288ec-49fc-4a68-8efc-05257276b964",
+        "startedAt": "2026-12-26T16:30:22.2119404Z",
+        "completedAt": "2026-12-26T16:30:22.2205494Z",
+        "responseCreatedAt": "2026-12-26T16:30:22.2188857Z",
+        "resultSha256": "2fbf6c65415cb62d6fd0f7b3f47d7edabf4f43a15a4f949407803c82b831a8bd",
+        "context": {
+          "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+          "projectName": "嘉立创skills专用测试01",
+          "documentUuid": "e76e6f18ffc50f0f",
+          "documentType": "pcb",
+          "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 169,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      }
+    ]
+  },
+  "availability": {
+    "components": "available",
+    "copper": "available",
+    "layers": "available",
+    "outline": "available",
+    "routedLines": "available",
+    "rules": "available",
+    "silk": "available"
+  }
+}

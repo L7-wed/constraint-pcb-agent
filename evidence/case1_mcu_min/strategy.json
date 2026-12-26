@@ -1,0 +1,234 @@
+{
+  "ok": true,
+  "spec": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case1_mcu_min\\constraints.json",
+  "board": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case1_mcu_min\\board-snapshot.json",
+  "board_semantic_sha256": "71a3b772e1d5e534bb6fcbf7c523c1315e487aec901a6fb50275a551722278c9",
+  "board_rules_source": "live",
+  "generated_by": "scripts/strategy.py（确定性策略编排，非坐标生成）",
+  "boundary": "AI 策略层不输出任何走线坐标；几何由 pcb route solve 计算、route check 独立复验",
+  "routing_order": [
+    {
+      "order": 1,
+      "net": "GND",
+      "status": "pending",
+      "locked_in_board": false,
+      "status_detail": "快照中无该网铜线，需生成求解请求",
+      "priority": "P0",
+      "constraint_ids": [
+        "C-GND-001"
+      ],
+      "topology_requirements": [
+        {
+          "constraint": "C-GND-001",
+          "requirement": "关键信号下方回流路径宽度 ≥3× 信号线宽，且不得跨越地平面分割",
+          "verify": "pcb net-path --through"
+        }
+      ],
+      "pads": [
+        "U1.3",
+        "U2.3"
+      ],
+      "lock_after_write": true
+    },
+    {
+      "order": 2,
+      "net": "VIN",
+      "status": "pending",
+      "locked_in_board": false,
+      "status_detail": "快照中无该网铜线，需生成求解请求",
+      "priority": "P2",
+      "constraint_ids": [],
+      "topology_requirements": [],
+      "pads": [
+        "U1.1",
+        "U2.1"
+      ],
+      "lock_after_write": false
+    },
+    {
+      "order": 3,
+      "net": "VOUT",
+      "status": "pending",
+      "locked_in_board": false,
+      "status_detail": "快照中无该网铜线，需生成求解请求",
+      "priority": "P2",
+      "constraint_ids": [],
+      "topology_requirements": [],
+      "pads": [
+        "U1.2",
+        "U2.2"
+      ],
+      "lock_after_write": false
+    }
+  ],
+  "solve_requests": [
+    {
+      "request_id": "REQ-001",
+      "net": "GND",
+      "command": "pcb route solve",
+      "args": {
+        "schemaVersion": 1,
+        "units": "mil",
+        "net": "GND",
+        "layer": 1,
+        "widthMil": 10,
+        "from": "U1.3",
+        "to": "U2.3",
+        "stepMil": 5,
+        "maxDetourMil": 200,
+        "maxStates": 100000
+      },
+      "independent_check": "pcb route check --board <同板快照> --from <本请求> --plan <求解结果>",
+      "write_back": "scripts/apply_plan.py（typed action）+ pcb track-lock（仅 P0）"
+    },
+    {
+      "request_id": "REQ-002",
+      "net": "VIN",
+      "command": "pcb route solve",
+      "args": {
+        "schemaVersion": 1,
+        "units": "mil",
+        "net": "VIN",
+        "layer": 1,
+        "widthMil": 10,
+        "from": "U1.1",
+        "to": "U2.1",
+        "stepMil": 5,
+        "maxDetourMil": 200,
+        "maxStates": 100000
+      },
+      "independent_check": "pcb route check --board <同板快照> --from <本请求> --plan <求解结果>",
+      "write_back": "scripts/apply_plan.py（typed action）+ pcb track-lock（仅 P0）"
+    },
+    {
+      "request_id": "REQ-003",
+      "net": "VOUT",
+      "command": "pcb route solve",
+      "args": {
+        "schemaVersion": 1,
+        "units": "mil",
+        "net": "VOUT",
+        "layer": 1,
+        "widthMil": 10,
+        "from": "U1.2",
+        "to": "U2.2",
+        "stepMil": 5,
+        "maxDetourMil": 200,
+        "maxStates": 100000
+      },
+      "independent_check": "pcb route check --board <同板快照> --from <本请求> --plan <求解结果>",
+      "write_back": "scripts/apply_plan.py（typed action）+ pcb track-lock（仅 P0）"
+    }
+  ],
+  "topology_constraints": [
+    {
+      "constraint": "C-DEC-001",
+      "requirement": "0.1 µF 去耦电容距 U1 电源引脚 ≤5 mm，且电源路径先经过 C3 再到 U1",
+      "verify": "pcb net-path --through + 距离测量"
+    },
+    {
+      "constraint": "C-GND-001",
+      "requirement": "关键信号下方回流路径宽度 ≥3× 信号线宽，且不得跨越地平面分割",
+      "verify": "参考平面人工复核 + pcb net-path --through"
+    }
+  ],
+  "lock_policy": {
+    "lock_after_write": [
+      "GND"
+    ],
+    "never_rip_up_locked": true,
+    "command": "pcb track-lock --net <P0关键网>"
+  },
+  "conflict_arbitration": {
+    "order": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "rule": "约束冲突时优先满足 P0，必要时降级 P2；每次降级必须留痕",
+    "audit_fields": [
+      "constraint_id",
+      "decided_by",
+      "reason",
+      "round",
+      "human_confirmed",
+      "timestamp"
+    ],
+    "forbidden": "不得静默牺牲 P0，不得放宽数值容差消除 verified:false（bug #258）"
+  },
+  "locked_nets_in_board": [],
+  "rip_up_order": {
+    "candidates": [
+      "VOUT",
+      "VIN"
+    ],
+    "excluded": [
+      "GND"
+    ],
+    "rule": "失败网按优先级逆序重排，先拆 P2 再拆 P1；已锁定或 P0 网络一律不拆",
+    "command": "pcb route.rip_up --net <待重排网>"
+  },
+  "iteration_policy": {
+    "max_rounds": 4,
+    "convergence": "每轮记录 P0 违反项数与 DRC 违规数，二者均不上升且 P0 归零视为收敛",
+    "on_no_convergence": "输出人工介入清单与当前最佳快照，不假装成功、不死循环",
+    "log_per_round": [
+      "solve 请求",
+      "搜索预算",
+      "route check 报告",
+      "DRC 收敛曲线"
+    ]
+  },
+  "evidence_bindings": [
+    {
+      "constraint": "C-DFM-001",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json"
+    },
+    {
+      "constraint": "C-DFM-002",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json"
+    },
+    {
+      "constraint": "C-DFM-003",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json"
+    },
+    {
+      "constraint": "C-PWR-001",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb check (width-under-spec) + IPC-2152 计算记录"
+    },
+    {
+      "constraint": "C-DEC-001",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb net-path --through + 距离测量"
+    },
+    {
+      "constraint": "C-GND-001",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "参考平面人工复核 + pcb net-path --through"
+    },
+    {
+      "constraint": "C-EMI-001",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "pcb drc --json + 板边距离测量"
+    },
+    {
+      "constraint": "C-DFM-004",
+      "priority": "P2",
+      "enforce_layer": "B",
+      "verify_command": "pcb check --strict (silkscreen)"
+    }
+  ],
+  "no_coordinate_leak": true,
+  "leaked_coordinate_keys": []
+}

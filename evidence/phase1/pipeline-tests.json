@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "passed": 76,
+  "passed": 114,
   "failed": 0,
-  "total": 76,
+  "total": 114,
   "results": [
     {
       "name": "rule_fields:G-DFM-001",
@@ -381,6 +381,196 @@
     },
     {
       "name": "compiler_all_commands_bound",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case1_mcu_min:spec_gate",
+      "pass": true,
+      "detail": "{\"total\": 8, \"A\": 3, \"B\": 4, \"C\": 1, \"P0\": 6, \"P1\": 1, \"P2\": 1, \"blocked\": 0}"
+    },
+    {
+      "name": "case1_mcu_min:compiled_count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case1_mcu_min:no_guessed_action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case1_mcu_min:readback_sequence",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case1_mcu_min:dry_run_notes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case2_dcdc_sensor:spec_gate",
+      "pass": true,
+      "detail": "{\"total\": 11, \"A\": 4, \"B\": 5, \"C\": 2, \"P0\": 7, \"P1\": 4, \"P2\": 0, \"blocked\": 0}"
+    },
+    {
+      "name": "case2_dcdc_sensor:compiled_count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case2_dcdc_sensor:no_guessed_action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case2_dcdc_sensor:readback_sequence",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case2_dcdc_sensor:dry_run_notes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case2_dcdc_sensor:probe_not_fake_dryrun",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case3_smartcar_camera:spec_gate",
+      "pass": true,
+      "detail": "{\"total\": 12, \"A\": 5, \"B\": 5, \"C\": 2, \"P0\": 8, \"P1\": 4, \"P2\": 0, \"blocked\": 0}"
+    },
+    {
+      "name": "case3_smartcar_camera:compiled_count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case3_smartcar_camera:no_guessed_action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case3_smartcar_camera:readback_sequence",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case3_smartcar_camera:dry_run_notes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case3_smartcar_camera:probe_not_fake_dryrun",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "strategy_no_coordinate_leak",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "strategy_boundary_declared",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "strategy_requests_have_no_points",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "strategy_locked_net_excluded_from_ripup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "strategy_iteration_bounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "strategy_conflict_audit_fields",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "strategy_p0_outweighs_p2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "norm_path_cli_style",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "norm_path_diff_style_matches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "strict_diff_detects_float_tail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "strict_diff_tolerance",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "verify_c_layer_never_machine_pass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "verify_drc_convergence_recorded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "verify_honesty_note",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "verify_status_counts_consistent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case1_mcu_min:offline_run_ok",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case1_mcu_min:offline_solve_checks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case2_dcdc_sensor:offline_run_ok",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case2_dcdc_sensor:offline_solve_checks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case3_smartcar_camera:offline_run_ok",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "case3_smartcar_camera:offline_solve_checks",
       "pass": true,
       "detail": ""
     }

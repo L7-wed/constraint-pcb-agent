@@ -5,6 +5,9 @@
 1. 三层普遍性规则库字段完整性与 ID 唯一性
 2. 规范表硬门禁：低置信度 / 模糊词 / 重复 ID / 非法 eda_action 阻断
 3. A 类规则编译器：命令白名单、dry-run 与严格回读序列
+4. 三案例规范表与编译计划完整性、dry-run 能力差异如实标注
+5. AI 策略层：坐标红线、rip-up 排除已锁定网、迭代策略
+6. apply_rules 路径归一化与 verify_evidence 诚实性
 
 用法：python3 scripts/test_pipeline.py [--out evidence/phase1/pipeline-tests.json]
 """
@@ -16,8 +19,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate_spec import validate
+import strategy  # noqa: E402
+from apply_rules import norm_path, walk_diff  # noqa: E402
+from compile_plan import DRY_RUN_UNSUPPORTED, DRY_RUN_DEPENDENT  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+CASES = {"case1_mcu_min": (8, 3), "case2_dcdc_sensor": (11, 4),
+         "case3_smartcar_camera": (12, 5)}
 
 
 def load_json(p):
@@ -77,6 +85,80 @@ def main():
     results.append(check("compiler_a_count", len(a_items) == 3 and all(c.get("eda_action") for c in a_items)))
     results.append(check("compiler_all_commands_bound", all(
         c["source"] and c["verify_command"] and c["confidence"] >= 0.85 for c in spec["constraints"])))
+
+    # --- 三案例规范表与编译计划 ---
+    for case, (n_spec, n_compiled) in CASES.items():
+        cd = ROOT / "cases" / case
+        s = load_json(cd / "constraints.json")
+        v = validate(s)
+        results.append(check(f"{case}:spec_gate", v["ok"] and v["stats"]["total"] == n_spec,
+                             json.dumps(v.get("stats", {}), ensure_ascii=False)))
+        p = load_json(cd / "compile-plan.json")
+        results.append(check(f"{case}:compiled_count", len(p["compiled"]) == n_compiled))
+        results.append(check(f"{case}:no_guessed_action", not p["skipped_a"]))
+        results.append(check(f"{case}:readback_sequence", len(p["readback_commands"]) == 3
+                             and "doc" in " ".join(p["readback_commands"][1])))
+        results.append(check(f"{case}:dry_run_notes",
+                             p["dry_run_notes"]["unsupported_commands"] == sorted(DRY_RUN_UNSUPPORTED)
+                             and p["dry_run_notes"]["dependent_commands"] == sorted(DRY_RUN_DEPENDENT)))
+        for r in p["dry_run_results"] or []:
+            if r["mode"] == "help-probe":
+                results.append(check(f"{case}:probe_not_fake_dryrun",
+                                     "--dry-run" not in r["cmd"] and "能力探测" in r.get("note", "")))
+
+    # --- AI 策略层：坐标红线与重排安全性 ---
+    strat = load_json(ROOT / "evidence" / "phase1" / "case1-strategy.json")
+    results.append(check("strategy_no_coordinate_leak", strat["no_coordinate_leak"]
+                         and not strat["leaked_coordinate_keys"]))
+    results.append(check("strategy_boundary_declared", "不输出" in strat["boundary"]))
+    results.append(check("strategy_requests_have_no_points", all(
+        "points" not in r["args"] for r in strat["solve_requests"])))
+    results.append(check("strategy_locked_net_excluded_from_ripup",
+                         not set(strat["locked_nets_in_board"]) & set(strat["rip_up_order"]["candidates"])))
+    results.append(check("strategy_iteration_bounded",
+                         1 <= strat["iteration_policy"]["max_rounds"] <= 5
+                         and "人工介入" in strat["iteration_policy"]["on_no_convergence"]))
+    results.append(check("strategy_conflict_audit_fields",
+                         "constraint_id" in strat["conflict_arbitration"]["audit_fields"]))
+    # 网络权重提取：P0 网必须排在 P2 网之前
+    weights = strategy.collect_nets(spec)
+    results.append(check("strategy_p0_outweighs_p2",
+                         weights.get("GND", {}).get("max_priority") == "P0"))
+
+    # --- apply_rules 路径归一化与严格 diff ---
+    results.append(check("norm_path_cli_style",
+                         norm_path("Spacing.Safe Spacing.copperThickness1oz.tables.1.content.0.0")
+                         == "Spacing.Safe Spacing.copperThickness1oz.tables.1.content.0.0"))
+    results.append(check("norm_path_diff_style_matches",
+                         norm_path("ruleConfiguration.Spacing.Safe Spacing.copperThickness1oz.tables.1.content[0][0]")
+                         == "Spacing.Safe Spacing.copperThickness1oz.tables.1.content.0.0"))
+    d = walk_diff({"a": {"b": 0.3}}, {"a": {"b": 0.2999994}})
+    results.append(check("strict_diff_detects_float_tail", len(d) == 1 and "b" in d[0]["path"]))
+    results.append(check("strict_diff_tolerance", not walk_diff({"a": 1.0}, {"a": 1.0 + 1e-12})))
+
+    # --- verify_evidence 诚实性：C 类绝不冒充机器通过 ---
+    ver = load_json(ROOT / "evidence" / "phase1" / "case1-verification.json")
+    c_rows = [r for r in ver["constraints"] if r["enforce_layer"] == "C"]
+    results.append(check("verify_c_layer_never_machine_pass",
+                         c_rows and all(r["status"] == "human_review_required" for r in c_rows)))
+    results.append(check("verify_drc_convergence_recorded",
+                         ver["summary"]["drc_connection_error_before"] == 4
+                         and ver["summary"]["drc_connection_error_after"] == 0
+                         and ver["summary"]["drc_after"]["total"] == 1))
+    results.append(check("verify_honesty_note", "不计为通过" in ver["summary"]["honesty_note"]))
+    results.append(check("verify_status_counts_consistent",
+                         sum(ver["summary"]["by_status"].values()) == ver["summary"]["total_constraints"]))
+
+    # --- 离线三案例 run-report 存在且求解链路全绿 ---
+    for case in CASES:
+        rp = ROOT / "evidence" / case / "run-report.json"
+        if rp.is_file():
+            d = load_json(rp)
+            results.append(check(f"{case}:offline_run_ok", d["ok"] and d["solve_requests"] == 3))
+            results.append(check(f"{case}:offline_solve_checks",
+                                 len(d["solve_checks"]) == 3
+                                 and all(s["solve_exit"] == 0 and s["check_exit"] == 0
+                                         for s in d["solve_checks"])))
 
     out = {"ok": all(x["pass"] for x in results),
            "passed": sum(1 for x in results if x["pass"]),

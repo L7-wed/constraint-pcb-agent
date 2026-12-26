@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "stats": {
+    "total": 11,
+    "A": 4,
+    "B": 5,
+    "C": 2,
+    "P0": 7,
+    "P1": 4,
+    "P2": 0,
+    "blocked": 0
+  },
+  "spec": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case2_dcdc_sensor\\constraints.json"
+}

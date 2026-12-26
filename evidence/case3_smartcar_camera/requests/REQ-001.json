@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "units": "mil",
+  "net": "GND",
+  "layer": 1,
+  "widthMil": 10,
+  "from": "U1.3",
+  "to": "U2.3",
+  "stepMil": 5,
+  "maxDetourMil": 200,
+  "maxStates": 100000
+}

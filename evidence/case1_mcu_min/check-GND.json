@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "boardSha256": "c234af445e334288d90d34488db3ec8ca08f9fc03f086c21823ce5445a4bf6e3",
+  "requestSha256": "4987c42f0d2705c7a7ccdccb10d2f84122cece3cffa602c8c56f2215a02ca388",
+  "planSha256": "905bb1080b784f6f68918cfe9d02c560f5fb2bd54c27746d4b8f8b436e65a02c",
+  "preview": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case1_mcu_min\\check-GND.svg",
+  "candidate": {
+    "net": "GND",
+    "layer": 1,
+    "widthMil": 10,
+    "points": [
+      [
+        516.9,
+        840.6
+      ],
+      [
+        1716.9,
+        840.6
+      ]
+    ]
+  },
+  "lengthMil": 1200,
+  "bends": 0,
+  "limitations": [
+    "offline single-layer endpoint-pair proof only; no editor writes or saved-state evidence",
+    "no global optimality, whole-board routing, differential-pair, impedance or return-path proof"
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "ok": true,
+  "spec": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case2_dcdc_sensor\\constraints.json",
+  "project": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+  "doc": "PCB1",
+  "compiled": [
+    {
+      "id": "C-NET-201",
+      "cmd": "pcb net-class create",
+      "args": {
+        "name": "PWR_Class",
+        "net": [
+          "VIN",
+          "VOUT"
+        ]
+      },
+      "dry_run_supported": false,
+      "dry_run_dependency": null
+    },
+    {
+      "id": "C-DFM-201",
+      "cmd": "pcb config track",
+      "args": {
+        "name": "copperThickness1oz",
+        "min": 5,
+        "default": 10,
+        "unit": "mil"
+      },
+      "dry_run_supported": true,
+      "dry_run_dependency": null
+    },
+    {
+      "id": "C-DFM-203",
+      "cmd": "pcb config via",
+      "args": {
+        "name": "viaSize",
+        "min-outer": 0.5,
+        "min-hole": 0.3,
+        "unit": "mm"
+      },
+      "dry_run_supported": true,
+      "dry_run_dependency": null
+    },
+    {
+      "id": "C-DFM-202",
+      "cmd": "pcb config clearance",
+      "args": {
+        "name": "copperThickness1oz",
+        "track-to-track": 6,
+        "unit": "mil"
+      },
+      "dry_run_supported": true,
+      "dry_run_dependency": null
+    }
+  ],
+  "skipped_a": [],
+  "deferred": [
+    {
+      "id": "C-PWR-201",
+      "layer": "B",
+      "priority": "P0",
+      "verify_command": "pcb check (width-under-spec) + IPC-2152 计算记录"
+    },
+    {
+      "id": "C-PWR-202",
+      "layer": "B",
+      "priority": "P0",
+      "verify_command": "pcb net-path --through + 距离测量"
+    },
+    {
+      "id": "C-PWR-203",
+      "layer": "B",
+      "priority": "P0",
+      "verify_command": "间距测量脚本 + pcb check"
+    },
+    {
+      "id": "C-GND-201",
+      "layer": "C",
+      "priority": "P0",
+      "verify_command": "参考平面人工复核 + pcb net-path --through"
+    },
+    {
+      "id": "C-EMI-201",
+      "layer": "B",
+      "priority": "P1",
+      "verify_command": "pcb drc --json + 板边距离测量"
+    },
+    {
+      "id": "C-DFM-204",
+      "layer": "B",
+      "priority": "P1",
+      "verify_command": "pcb check + DFM 人工复核"
+    },
+    {
+      "id": "C-THM-201",
+      "layer": "C",
+      "priority": "P1",
+      "verify_command": "布局与叠层人工复核"
+    }
+  ],
+  "dry_run_notes": {
+    "unsupported_commands": [
+      "pcb net-class create"
+    ],
+    "probe_strategy": "不支持 --dry-run 的命令改用只读 --help 做能力探测，结果不冒充 dry-run",
+    "dependent_commands": [
+      "pcb config bind"
+    ],
+    "dependency_strategy": "依赖前序写操作的 dry-run 失败属已知预期，如实记录，不作为编译失败"
+  },
+  "dry_run_commands": [
+    [
+      "easyeda",
+      "pcb",
+      "net-class",
+      "create",
+      "--help"
+    ],
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "track",
+      "--name",
+      "copperThickness1oz",
+      "--min",
+      "5",
+      "--default",
+      "10",
+      "--unit",
+      "mil",
+      "--dry-run",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ],
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "via",
+      "--name",
+      "viaSize",
+      "--min-outer",
+      "0.5",
+      "--min-hole",
+      "0.3",
+      "--unit",
+      "mm",
+      "--dry-run",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ],
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "clearance",
+      "--name",
+      "copperThickness1oz",
+      "--track-to-track",
+      "6",
+      "--unit",
+      "mil",
+      "--dry-run",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ]
+  ],
+  "write_commands": [
+    [
+      "easyeda",
+      "pcb",
+      "net-class",
+      "create",
+      "--name",
+      "PWR_Class",
+      "--net",
+      "VIN",
+      "--net",
+      "VOUT",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ],
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "track",
+      "--name",
+      "copperThickness1oz",
+      "--min",
+      "5",
+      "--default",
+      "10",
+      "--unit",
+      "mil",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ],
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "via",
+      "--name",
+      "viaSize",
+      "--min-outer",
+      "0.5",
+      "--min-hole",
+      "0.3",
+      "--unit",
+      "mm",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ],
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "clearance",
+      "--name",
+      "copperThickness1oz",
+      "--track-to-track",
+      "6",
+      "--unit",
+      "mil",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ]
+  ],
+  "readback_commands": [
+    [
+      "easyeda",
+      "pcb",
+      "save",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ],
+    [
+      "easyeda",
+      "doc",
+      "reload",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+    ],
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "get",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ]
+  ],
+  "dry_run_results": [
+    {
+      "cmd": [
+        "easyeda",
+        "pcb",
+        "net-class",
+        "create",
+        "--help"
+      ],
+      "returncode": 0,
+      "stdout": "Create a real net class from explicit existing PCB nets\n\nUsage:\n  easyeda pcb net-class create [flags]\n\nExamples:\n  easyeda pcb net-class create --name PWR_Class --net +5V --net +3V3 --net GND\n\nFlags:\n  -h, --help          help for create\n      --name string   net-class name (required)\n      --net strings   existing net name; repeat or comma-separate (required)\n\nGlobal Flags:\n      --doc string                pin every mutating action to this schematic page / PCB (uuid or name): the CLI switches to it and confirms via live document.current before editing, refusing rather than land the edit on whatever page is foreground — removes the doc-switch race\n      --force-stale-read string   deprecated compatibility option; stale PCB reads now continue with staleRisk and authoritative workflows still save, reload, then read back\n      --host string               daemon host (default \"127.0.0.1\")\n      --ports string              daemon port range (start-end) (default \"60832-60841\")\n      --project string            route by project name/uuid instead of --window (survives windowId churn)\n      --skip-version-check        deprecated compatibility option; version differences are diagnostic and no longer block actions\n      --window string             EasyEDA window ID",
+      "stderr": "",
+      "mode": "help-probe",
+      "note": "该命令无 --dry-run，仅做只读能力探测"
+    },
+    {
+      "cmd": [
+        "easyeda",
+        "pcb",
+        "config",
+        "track",
+        "--name",
+        "copperThickness1oz",
+        "--min",
+        "5",
+        "--default",
+        "10",
+        "--unit",
+        "mil",
+        "--dry-run",
+        "--project",
+        "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+        "--doc",
+        "PCB1"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"id\": \"req_536\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"e17288ec-49fc-4a68-8efc-05257276b964\",\n  \"createdAt\": \"2026-12-26T16:34:56.0433339Z\",\n  \"ok\": true,\n  \"result\": {\n    \"before\": {\n      \"classes\": [],\n      \"configurationName\": \"自定义配置\",\n      \"netRules\": [\n        {\n          \"Blind/Buried Via\": \"default\",\n          \"Copper Safe Spacing\": null,\n          \"Copper Zone\": \"default\",\n          \"Creepage Distance\": null,\n          \"Net Length Range\": \"default\",\n          \"Net Length Tolerance\": null,\n          \"Paste Mask Expansion\": \"default\",\n          \"Plane Safe Spacing\": null,\n          \"Plane Zone\": \"default\",\n          \"Safe Spacing\": \"default\",\n          \"Solder Mask Expansion\": \"default\",\n          \"Track\": \"default\",\n          \"Via Size\": \"default\",\n          \"name\": \"VIN\",\n          \"targetNet\": null,\n          \"type\": \"net\"\n        },\n        {\n          \"Blind/Buried Via\": \"default\",\n          \"Copper Safe Spacing\": null,\n          \"Copper Zone\": \"default\",\n          \"Creepage Distance\": null,\n          \"Net Length Range\": \"default\",\n          \"Net Length Tolerance\": null,\n          \"Paste Mask Expansion\": \"default\",\n          \"Plane Safe Spacing\": null,\n          \"Plane Zone\": \"default\",\n          \"Safe Spacing\": \"default\",\n          \"Solder Mask Expansion\": \"default\",\n          \"Track\": \"default\",\n          \"Via Size\": \"default\",\n          \"name\": \"VOUT\",\n          \"targetNet\": null,\n          \"type\": \"net\"\n        },\n        {\n          \"Blind/Buried Via\": \"default\",\n          \"Copper Safe Spacing\": null,\n          \"Copper Zone\": \"default\",\n          \"Creepage Distance\": null,\n          \"Net Length Range\": \"default\",\n          \"Net Length Tolerance\": null,\n          \"Paste Mask Expansion\": \"default\",\n          \"Plane Safe Spacing\": null,\n          \"Plane Zone\": \"default\",\n          \"Safe Spacing\": \"default\",\n          \"Solder Mask Expansion\": \"default\",\n          \"Track\": \"default\",\n          \"Via Size\": \"default\",\n          \"name\": \"GND\",\n          \"targetNet\": null,\n          \"type\": \"net\"\n        }\n      ],\n      \"ruleConfiguration\": {\n        \"Copper Analysis\": {\n          \"Acute Angle\": [],\n          \"Bare Track Ends\": [],\n          \"Hole Falls on Pad\": [],\n          \"Minimum Copper Width\": [],\n          \"Pad Hole Ring\": [],\n          \"Short Circuit Prompt\": [],\n          \"Track Neckdown\": []\n        },\n        \"Drill Hole Analysis\": {\n          \"Hole Size\": [],\n          \"NPTH to Copper\": [],\n          \"No Connected Vias\": []\n        },\n        \"Expansion\": {\n          \"Paste Mask Expansion\": {\n            \"pasteMaskExpansion\": {\n              \"editName\": \"pasteMaskExpansion\",\n              \"form\": {\n                \"padBottomlayerExpansion\": 0,\n                \"padToplayerExpansion\": 0,\n                \"testPointBottomlayerExpansion\": -25.4,\n                \"testPointToplayerExpansion\": -25.4\n              },\n              \"isSetDefault\": true,\n              \"unit\": \"mm\"\n            }\n          },\n          \"Solder Mask Expansion\": {\n            \"solderMaskExpansion\": {\n              \"editName\": \"solderMaskExpansion\",\n              \"form\": {\n                \"padBottomlayerExpansion\": 0.0508,\n                \"padToplayerExpansion\": 0.0508,\n                \"testPointBottomlayerExpansion\": 0.0508,\n                \"testPointToplayerExpansion\": 0.0508,\n                \"viaBottomlayerExpansion\": -25.4,\n                \"viaToplayerExpansion\": -25.4\n              },\n              \"isSetDefault\": true,\n              \"unit\": \"mm\"\n            }\n          }\n        },\n        \"Physics\": {\n          \"Blind/Buried Via\": {\n            \"blindVia\": {\n              \"editName\": \"blindVia\",\n              \"isSetDefault\": true,\n              \"table\": []\n            }\n          },\n          \"Differential Pair\": {\n            \"differentialPair\": {\n              \"editName\": \"differentialPair\",\n              \"form\": {\n                \"diffPairSpacingTables\": {\n                  \"data\": {\n                    ",
+      "stderr": "",
+      "mode": "native-dry-run"
+    },
+    {
+      "cmd": [
+        "easyeda",
+        "pcb",
+        "config",
+        "via",
+        "--name",
+        "viaSize",
+        "--min-outer",
+        "0.5",
+        "--min-hole",
+        "0.3",
+        "--unit",
+        "mm",
+        "--dry-run",
+        "--project",
+        "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+        "--doc",
+        "PCB1"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"id\": \"req_541\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"e17288ec-49fc-4a68-8efc-05257276b964\",\n  \"createdAt\": \"2026-12-26T16:34:56.1605576Z\",\n  \"ok\": true,\n  \"result\": {\n    \"before\": {\n      \"classes\": [],\n      \"configurationName\": \"自定义配置\",\n      \"netRules\": [\n        {\n          \"Blind/Buried Via\": \"default\",\n          \"Copper Safe Spacing\": null,\n          \"Copper Zone\": \"default\",\n          \"Creepage Distance\": null,\n          \"Net Length Range\": \"default\",\n          \"Net Length Tolerance\": null,\n          \"Paste Mask Expansion\": \"default\",\n          \"Plane Safe Spacing\": null,\n          \"Plane Zone\": \"default\",\n          \"Safe Spacing\": \"default\",\n          \"Solder Mask Expansion\": \"default\",\n          \"Track\": \"default\",\n          \"Via Size\": \"default\",\n          \"name\": \"VIN\",\n          \"targetNet\": null,\n          \"type\": \"net\"\n        },\n        {\n          \"Blind/Buried Via\": \"default\",\n          \"Copper Safe Spacing\": null,\n          \"Copper Zone\": \"default\",\n          \"Creepage Distance\": null,\n          \"Net Length Range\": \"default\",\n          \"Net Length Tolerance\": null,\n          \"Paste Mask Expansion\": \"default\",\n          \"Plane Safe Spacing\": null,\n          \"Plane Zone\": \"default\",\n          \"Safe Spacing\": \"default\",\n          \"Solder Mask Expansion\": \"default\",\n          \"Track\": \"default\",\n          \"Via Size\": \"default\",\n          \"name\": \"VOUT\",\n          \"targetNet\": null,\n          \"type\": \"net\"\n        },\n        {\n          \"Blind/Buried Via\": \"default\",\n          \"Copper Safe Spacing\": null,\n          \"Copper Zone\": \"default\",\n          \"Creepage Distance\": null,\n          \"Net Length Range\": \"default\",\n          \"Net Length Tolerance\": null,\n          \"Paste Mask Expansion\": \"default\",\n          \"Plane Safe Spacing\": null,\n          \"Plane Zone\": \"default\",\n          \"Safe Spacing\": \"default\",\n          \"Solder Mask Expansion\": \"default\",\n          \"Track\": \"default\",\n          \"Via Size\": \"default\",\n          \"name\": \"GND\",\n          \"targetNet\": null,\n          \"type\": \"net\"\n        }\n      ],\n      \"ruleConfiguration\": {\n        \"Copper Analysis\": {\n          \"Acute Angle\": [],\n          \"Bare Track Ends\": [],\n          \"Hole Falls on Pad\": [],\n          \"Minimum Copper Width\": [],\n          \"Pad Hole Ring\": [],\n          \"Short Circuit Prompt\": [],\n          \"Track Neckdown\": []\n        },\n        \"Drill Hole Analysis\": {\n          \"Hole Size\": [],\n          \"NPTH to Copper\": [],\n          \"No Connected Vias\": []\n        },\n        \"Expansion\": {\n          \"Paste Mask Expansion\": {\n            \"pasteMaskExpansion\": {\n              \"editName\": \"pasteMaskExpansion\",\n              \"form\": {\n                \"padBottomlayerExpansion\": 0,\n                \"padToplayerExpansion\": 0,\n                \"testPointBottomlayerExpansion\": -25.4,\n                \"testPointToplayerExpansion\": -25.4\n              },\n              \"isSetDefault\": true,\n              \"unit\": \"mm\"\n            }\n          },\n          \"Solder Mask Expansion\": {\n            \"solderMaskExpansion\": {\n              \"editName\": \"solderMaskExpansion\",\n              \"form\": {\n                \"padBottomlayerExpansion\": 0.0508,\n                \"padToplayerExpansion\": 0.0508,\n                \"testPointBottomlayerExpansion\": 0.0508,\n                \"testPointToplayerExpansion\": 0.0508,\n                \"viaBottomlayerExpansion\": -25.4,\n                \"viaToplayerExpansion\": -25.4\n              },\n              \"isSetDefault\": true,\n              \"unit\": \"mm\"\n            }\n          }\n        },\n        \"Physics\": {\n          \"Blind/Buried Via\": {\n            \"blindVia\": {\n              \"editName\": \"blindVia\",\n              \"isSetDefault\": true,\n              \"table\": []\n            }\n          },\n          \"Differential Pair\": {\n            \"differentialPair\": {\n              \"editName\": \"differentialPair\",\n              \"form\": {\n                \"diffPairSpacingTables\": {\n                  \"data\": {\n                    ",
+      "stderr": "",
+      "mode": "native-dry-run"
+    },
+    {
+      "cmd": [
+        "easyeda",
+        "pcb",
+        "config",
+        "clearance",
+        "--name",
+        "copperThickness1oz",
+        "--track-to-track",
+        "6",
+        "--unit",
+        "mil",
+        "--dry-run",
+        "--project",
+        "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+        "--doc",
+        "PCB1"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"id\": \"req_546\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"e17288ec-49fc-4a68-8efc-05257276b964\",\n  \"createdAt\": \"2026-12-26T16:34:56.286165Z\",\n  \"ok\": true,\n  \"result\": {\n    \"before\": {\n      \"classes\": [],\n      \"configurationName\": \"自定义配置\",\n      \"netRules\": [\n        {\n          \"Blind/Buried Via\": \"default\",\n          \"Copper Safe Spacing\": null,\n          \"Copper Zone\": \"default\",\n          \"Creepage Distance\": null,\n          \"Net Length Range\": \"default\",\n          \"Net Length Tolerance\": null,\n          \"Paste Mask Expansion\": \"default\",\n          \"Plane Safe Spacing\": null,\n          \"Plane Zone\": \"default\",\n          \"Safe Spacing\": \"default\",\n          \"Solder Mask Expansion\": \"default\",\n          \"Track\": \"default\",\n          \"Via Size\": \"default\",\n          \"name\": \"VIN\",\n          \"targetNet\": null,\n          \"type\": \"net\"\n        },\n        {\n          \"Blind/Buried Via\": \"default\",\n          \"Copper Safe Spacing\": null,\n          \"Copper Zone\": \"default\",\n          \"Creepage Distance\": null,\n          \"Net Length Range\": \"default\",\n          \"Net Length Tolerance\": null,\n          \"Paste Mask Expansion\": \"default\",\n          \"Plane Safe Spacing\": null,\n          \"Plane Zone\": \"default\",\n          \"Safe Spacing\": \"default\",\n          \"Solder Mask Expansion\": \"default\",\n          \"Track\": \"default\",\n          \"Via Size\": \"default\",\n          \"name\": \"VOUT\",\n          \"targetNet\": null,\n          \"type\": \"net\"\n        },\n        {\n          \"Blind/Buried Via\": \"default\",\n          \"Copper Safe Spacing\": null,\n          \"Copper Zone\": \"default\",\n          \"Creepage Distance\": null,\n          \"Net Length Range\": \"default\",\n          \"Net Length Tolerance\": null,\n          \"Paste Mask Expansion\": \"default\",\n          \"Plane Safe Spacing\": null,\n          \"Plane Zone\": \"default\",\n          \"Safe Spacing\": \"default\",\n          \"Solder Mask Expansion\": \"default\",\n          \"Track\": \"default\",\n          \"Via Size\": \"default\",\n          \"name\": \"GND\",\n          \"targetNet\": null,\n          \"type\": \"net\"\n        }\n      ],\n      \"ruleConfiguration\": {\n        \"Copper Analysis\": {\n          \"Acute Angle\": [],\n          \"Bare Track Ends\": [],\n          \"Hole Falls on Pad\": [],\n          \"Minimum Copper Width\": [],\n          \"Pad Hole Ring\": [],\n          \"Short Circuit Prompt\": [],\n          \"Track Neckdown\": []\n        },\n        \"Drill Hole Analysis\": {\n          \"Hole Size\": [],\n          \"NPTH to Copper\": [],\n          \"No Connected Vias\": []\n        },\n        \"Expansion\": {\n          \"Paste Mask Expansion\": {\n            \"pasteMaskExpansion\": {\n              \"editName\": \"pasteMaskExpansion\",\n              \"form\": {\n                \"padBottomlayerExpansion\": 0,\n                \"padToplayerExpansion\": 0,\n                \"testPointBottomlayerExpansion\": -25.4,\n                \"testPointToplayerExpansion\": -25.4\n              },\n              \"isSetDefault\": true,\n              \"unit\": \"mm\"\n            }\n          },\n          \"Solder Mask Expansion\": {\n            \"solderMaskExpansion\": {\n              \"editName\": \"solderMaskExpansion\",\n              \"form\": {\n                \"padBottomlayerExpansion\": 0.0508,\n                \"padToplayerExpansion\": 0.0508,\n                \"testPointBottomlayerExpansion\": 0.0508,\n                \"testPointToplayerExpansion\": 0.0508,\n                \"viaBottomlayerExpansion\": -25.4,\n                \"viaToplayerExpansion\": -25.4\n              },\n              \"isSetDefault\": true,\n              \"unit\": \"mm\"\n            }\n          }\n        },\n        \"Physics\": {\n          \"Blind/Buried Via\": {\n            \"blindVia\": {\n              \"editName\": \"blindVia\",\n              \"isSetDefault\": true,\n              \"table\": []\n            }\n          },\n          \"Differential Pair\": {\n            \"differentialPair\": {\n              \"editName\": \"differentialPair\",\n              \"form\": {\n                \"diffPairSpacingTables\": {\n                  \"data\": {\n                    \"",
+      "stderr": "",
+      "mode": "native-dry-run"
+    }
+  ],
+  "write_results": null,
+  "note": "严格回读必须逐字段比对；禁止放宽数值容差消除 verified:false（参见 bug #258）"
+}

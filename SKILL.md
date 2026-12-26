@@ -27,11 +27,15 @@ description: 面向嘉立创 EDA Pro 的约束驱动型 PCB 质量管控 Agent S
 0. **运行时资料收集（项目专属）**：从需求或 BOM 识别本次用到的器件与 LCSC 料号，用 `easyeda lib by-lcsc` / `lib search` 核实真实库身份与封装；针对不熟悉的器件主动收集其 datasheet、官方参考设计与应用笔记，记录文档名、版本、章节/页码。若某关键器件查不到权威资料，明确报「资料不足，需人工提供 datasheet」，禁止凭模型记忆编造电气参数。
 1. **资料与需求输入**：接收自然语言需求与第 0 步收集的器件资料，叠加 `rules/` 中的普遍性规则库；所有来源均记录文件、章节/页码与版本。
 2. **约束提取与分级**：按 `schema/constraint_spec.schema.json` 输出 JSON 规范表，每条约束必带来源、量化值、优先级（P0/P1/P2）、可执行层级（A/B/C）、置信度与验证命令。低置信度（<0.85）或来源缺失的条目强制阻断并转人工复核。
-3. **规则注入（A 类）**：由 `scripts/compile_plan.py` 把 A 类约束编译为 easyeda CLI 命令（`pcb config` / `net-class` / `diff-pair` / `eq-group` / `region`），执行 `--dry-run` 后写入，并做 `save → doc reload → 严格回读`。
-4. **AI 策略调度**：AI 依据规范表决定 P0 关键网拓扑与出线约束、P1/P2 布线顺序、冲突仲裁与失败重排顺序；不直接输出走线坐标。
-5. **确定性求解（几何）**：`pcb dump --include-copper` 导出真实板快照 → `pcb route solve` 计算候选路径 → `pcb route check` 按独立需求复验端点、网、层、线宽、45° 转向与整段净距。首版限定 TOP/BOTTOM 两层、单网最多 2 过孔。
-6. **写回与举证**：复验通过的路径经 typed action 批量写入 track/via，对 P0 关键网执行 `pcb track-lock`；每轮 `save → doc reload → fresh readback`，再运行 `pcb drc --json`、`pcb check --strict`、`pcb report`、`pcb net-path --through` 逐项对照规范表。
-7. **迭代与边界**：失败网由 AI 调整顺序后调用 `pcb route.rip_up` 按网拆除未锁定铜并重解；最多 3–5 轮，不收敛时输出人工介入清单与当前最佳快照，不静默降级 P0。
+3. **规范表硬门禁**：`scripts/validate_spec.py` 校验 Schema 与来源/置信度/模糊词/重复 ID/非法命令；任一失败即阻断，A 类未声明 `eda_action` 的条目显式跳过、绝不从中文猜参数。
+4. **规则注入（A 类）**：`scripts/compile_plan.py` 把显式声明 `eda_action` 的 A 类约束编译为实测支持的 CLI 命令白名单（`pcb config track / via / clearance / bind`、`pcb net-class create`），默认只出 dry-run；`scripts/apply_rules.py --execute` 执行写入并做 `save → doc reload → 严格逐字段回读`（容差 1e-9），比对声明变更与实际 diff。
+   - 已实测的平台差异如实标注：`net-class create` 无 `--dry-run`，改用只读 `--help` 能力探测；`config bind` 的 dry-run 依赖前序类创建，标为 `dependent-dry-run`，不隐藏失败。
+5. **AI 策略调度**：`scripts/strategy.py` 依据规范表 scope 与优先级推导网络权重，输出布线顺序、拓扑要求、锁定策略、冲突裁决留痕字段、rip-up 重排候选与迭代上限；产物自检 `no_coordinate_leak=true`，**不直接输出走线坐标**。
+6. **确定性求解（几何）**：`pcb dump --include-copper` 导出真实板快照（或离线复用 `cases/*/board.json`）→ `pcb route solve` 计算候选路径 → `pcb route check` 按独立需求复验端点、网、层、线宽、45° 转向与整段净距；board/request/plan 三方 SHA256 绑定。首版限定 TOP/BOTTOM 两层、单网最多 2 过孔。
+7. **写回与举证**：`scripts/apply_plan.py` 将复验通过的路径经 typed action 写入 track/via，P0 关键网执行 `pcb track-lock`（非 P0 可用 `--no-lock` 保留重排余地）；每轮 `save → doc reload → fresh readback`，再运行 `pcb drc --json`、`pcb check`、`pcb report`、`pcb net-path --through` 逐项对照规范表。
+8. **逐条举证聚合**：`scripts/verify_evidence.py` 把每条约束映射到机器证据：A 类须严格回读通过才记 `machine_verified`，B 类有原始校验输出记 `machine_measured`，C 类明确记 `human_review_required`，缺证据记 `evidence_missing`，绝不静默算通过。
+9. **迭代与边界**：失败网由 AI 调整顺序后调用 `pcb route.rip_up` 按网拆除未锁定铜并重解；最多 4 轮，每轮记录违反项收敛曲线；不收敛时输出人工介入清单与当前最佳快照，不静默降级 P0。
+10. **一键复现**：`scripts/run_case.py --case <案例名> --project <UUID> [--board <快照> | --doc PCB1] [--execute]` 串联以上全部阶段并产出 `run-report.json`；`--board` 为离线复现档（无需 EDA 窗口），`--execute` 为在线写回档（不可与 `--board` 同用）。
 
 ## 求解器与 Skill 的关系
 
@@ -49,7 +53,8 @@ description: 面向嘉立创 EDA Pro 的约束驱动型 PCB 质量管控 Agent S
 
 - `schema/` 约束规范表 JSON Schema
 - `rules/` 分层规则库（通用层 / 器件层 / 系统层）
-- `scripts/` 探针、编译器、校验脚本
-- `cases/` 3 个可运行测试案例
-- `evidence/` 真实运行日志与原始 JSON
-- `acceptance.md` 目标验收表
+- `scripts/` 9 个脚本：探针、校验、编译、策略、写回、举证、自检、一键运行
+- `cases/` 3 个可运行测试案例（规范表 + 真实板快照 + README + 校验/编译报告）
+- `evidence/phase0`、`evidence/phase1`、`evidence/<case>/` 真实运行日志与原始 JSON
+- `docs/demo-script.md` 演示视频脚本、`docs/experiment.md` 对照实验设计
+- `acceptance.md` 目标验收表、`HANDOFF.md` 完整交接信息

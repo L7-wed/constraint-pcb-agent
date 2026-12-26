@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "project": "demo_low_confidence",
+  "scenario": "演示用负例：某不熟悉器件查不到权威 datasheet，置信度被降到 0.6，应被硬门禁阻断",
+  "constraints": [
+    {
+      "id": "C-DEMO-001",
+      "source": "未核实的器件资料（无版本、无页码、无日期）",
+      "scope": "ref:U9",
+      "quantified_rule": "去耦电容距 U9 电源引脚 ≤5 mm",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb net-path --through",
+      "confidence": 0.6,
+      "human_confirmed": false
+    }
+  ]
+}

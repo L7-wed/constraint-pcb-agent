@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "project": "case2_dcdc_sensor",
+  "scenario": "两层 1oz DC-DC 降压电源 + I2C 传感器接口板；中低速、含开关节点与模拟测量地",
+  "sourceDocuments": [
+    {"name": "嘉立创 PCB 板工艺要求（制造能力表）", "version": "2026-12-26 获取", "pages": "线路/最小线宽线距、钻孔/最小过孔·焊盘、阻焊"},
+    {"name": "《嘉立创制造工艺要求》", "version": "2022-03-03", "pages": "§1 孔要求、§2 线路操作、§3 阻焊制作"},
+    {"name": "TI SNVA054C / AN1229 SIMPLE SWITCHER PCB Layout Guidelines", "version": "June 2002, Revised April 2013", "pages": "§2 Quick-Set of Rules、载流与铜厚经验公式"},
+    {"name": "TI SNVA021C Switching Supply Layout", "version": "公开应用笔记", "pages": "反馈与补偿元件布局"},
+    {"name": "ADI MT-031 Grounding Data Converters (CN)", "version": "公开应用笔记", "pages": "AGND/DGND 单点星型接地"},
+    {"name": "Signal and Power Integrity - Simplified (3rd Ed.)", "version": "Eric Bogatin", "pages": "Appendix A.34, A.81"}
+  ],
+  "constraints": [
+    {
+      "id": "C-DFM-201",
+      "source": "嘉立创 PCB 板工艺要求 2026-12-26 线路/最小线宽线距；嘉立创制造工艺要求 §2 2022-03-03",
+      "scope": "global",
+      "quantified_rule": "1oz 双层板最小线宽 ≥0.127 mm (5 mil)，默认线宽 0.254 mm (10 mil)",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true,
+      "eda_action": {"cmd": "pcb config track", "args": {"name": "copperThickness1oz", "min": 5, "default": 10, "unit": "mil"}}
+    },
+    {
+      "id": "C-DFM-202",
+      "source": "嘉立创制造工艺要求 §2 线路操作 2022-03-03；IPC-2221B §6.3 Table 6-1 (p.57)",
+      "scope": "global",
+      "quantified_rule": "电源板线到线最小间距 ≥0.1524 mm (6 mil)，高于 1oz 工艺底线 0.10 mm",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true,
+      "eda_action": {"cmd": "pcb config clearance", "args": {"name": "copperThickness1oz", "track-to-track": 6, "unit": "mil"}}
+    },
+    {
+      "id": "C-DFM-203",
+      "source": "嘉立创 PCB 板工艺要求 2026-12-26 钻孔/最小过孔·焊盘；嘉立创制造工艺要求 §1 2022-03-03",
+      "scope": "global",
+      "quantified_rule": "过孔外径 ≥0.50 mm、内径 ≥0.30 mm，过孔到线路边 ≥0.20 mm",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true,
+      "eda_action": {"cmd": "pcb config via", "args": {"name": "viaSize", "min-outer": 0.5, "min-hole": 0.3, "unit": "mm"}}
+    },
+    {
+      "id": "C-NET-201",
+      "source": "嘉立创 EDA 专业版 CLI v1.16.0 pcb net-class create 实测帮助；TI SNVA054C §2 2013",
+      "scope": "net:VIN,net:VOUT",
+      "quantified_rule": "将 2 条电源网络归入同一网络类 PWR_Class，以便统一绑定线宽规则",
+      "priority": "P1",
+      "enforce_layer": "A",
+      "verify_command": "pcb report (netClasses) + pcb config get",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "eda_action": {"cmd": "pcb net-class create", "args": {"name": "PWR_Class", "net": ["VIN", "VOUT"]}}
+    },
+    {
+      "id": "C-PWR-201",
+      "source": "TI SNVA054C / AN1229 载流经验公式 (Revised April 2013)；IPC-2152 / Saturn PCB Toolkit v8.48",
+      "scope": "net:VIN,net:VOUT",
+      "quantified_rule": "1oz 铜电源主回路线宽 ≥12 mil/A，2oz 铜 ≥7 mil/A；温升 <30°C 且电流 <5 A 时适用",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb check (width-under-spec) + IPC-2152 计算记录",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-PWR-202",
+      "source": "TI SNVA054C / AN1229 §2 Quick-Set of Rules for Buck PCB Layout 2013",
+      "scope": "ref:C1,ref:U1",
+      "quantified_rule": "高速开关器件输入旁路陶瓷电容 0.1–0.47 µF 置于 IC 电源引脚 5 mm 内；10–100 µF  bulk 电容 ≤2 in",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb net-path --through + 距离测量",
+      "confidence": 0.96,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-PWR-203",
+      "source": "TI SNVA021C 反馈与补偿元件布局；Bogatin Appendix A.34 第3版",
+      "scope": "net:FB",
+      "quantified_rule": "反馈信号与开关节点并行间距 ≥2× 线宽；补偿元件与 IC 引脚距离 ≤5 mm",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "间距测量脚本 + pcb check",
+      "confidence": 0.92,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-GND-201",
+      "source": "ADI MT-031 Grounding Data Converters (CN) 公开应用笔记；Bogatin Appendix A.10 第3版",
+      "scope": "net:GND",
+      "quantified_rule": "AGND 与 DGND 采用单点星型连接；关键信号下方回流路径宽度 ≥3× 信号线宽",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "参考平面人工复核 + pcb net-path --through",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-EMI-201",
+      "source": "Bogatin, Appendix A.81 第3版；嘉立创 PCB 板工艺要求 2026-12-26 成品/锣边成型",
+      "scope": "global",
+      "quantified_rule": "所有走线距板边 ≥5× 线宽且 ≥0.20 mm，V-CUT 处 ≥0.40 mm",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "pcb drc --json + 板边距离测量",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-DFM-204",
+      "source": "嘉立创 PCB 板工艺要求 2026-12-26 阻焊/最小阻焊桥；IPC-2221B §4.6.1.2 Table 4-16 (2012)",
+      "scope": "global",
+      "quantified_rule": "1oz 铜绿/红/黄/蓝/紫阻焊桥 ≥0.10 mm，黑/白 ≥0.13 mm；阻焊开窗单边扩 0.10 mm",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "pcb check + DFM 人工复核",
+      "confidence": 0.98,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-THM-201",
+      "source": "TI SNVA054C / AN1229 热过孔与板材温度 2013",
+      "scope": "ref:U1",
+      "quantified_rule": "SMT 功率器件散热过孔贴近但不居中于焊盘；FR4 基板工作温度 ≤120°C",
+      "priority": "P1",
+      "enforce_layer": "C",
+      "verify_command": "布局与叠层人工复核",
+      "confidence": 0.92,
+      "human_confirmed": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "boardSha256": "c234af445e334288d90d34488db3ec8ca08f9fc03f086c21823ce5445a4bf6e3",
+  "requestSha256": "fabb434c7d007dbd86ee5477b24cbd2c3e838768d3cf4fcaf4805bc633c79aa4",
+  "planSha256": "2bc90117e9ee1b76cb47b3f55833d4cec9f596d44f0161997d0fbcee1b90f6cf",
+  "preview": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\evidence\\case1_mcu_min\\check-VIN.svg",
+  "candidate": {
+    "net": "VIN",
+    "layer": 1,
+    "widthMil": 10,
+    "points": [
+      [
+        516.9,
+        659.4
+      ],
+      [
+        1716.9,
+        659.4
+      ]
+    ]
+  },
+  "lengthMil": 1200,
+  "bends": 0,
+  "limitations": [
+    "offline single-layer endpoint-pair proof only; no editor writes or saved-state evidence",
+    "no global optimality, whole-board routing, differential-pair, impedance or return-path proof"
+  ]
+}

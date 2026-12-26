@@ -1,0 +1,160 @@
+{
+  "summary": {
+    "ok": true,
+    "spec": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case1_mcu_min\\constraints.json",
+    "total_constraints": 8,
+    "by_layer": {
+      "A": 3,
+      "B": 4,
+      "C": 1
+    },
+    "by_priority": {
+      "P0": 6,
+      "P1": 1,
+      "P2": 1
+    },
+    "by_status": {
+      "machine_verified": 3,
+      "machine_measured": 4,
+      "human_review_required": 1,
+      "evidence_missing": 0
+    },
+    "p0_total": 6,
+    "p0_with_machine_evidence": 5,
+    "p0_machine_evidence_rate": 0.8333,
+    "a_class_strict_readback": {
+      "all_write_ok": true,
+      "no_verified_false": true,
+      "fresh_readback_ok": true,
+      "no_undeclared_field_change": true,
+      "declared_values_match_readback": true,
+      "total_diffs": 1,
+      "declared_changes": 1
+    },
+    "drc_before": {
+      "passed": false,
+      "total": 5,
+      "counts": {
+        "Connection Error": 4,
+        "Netlist Error": 1
+      }
+    },
+    "drc_after": {
+      "passed": false,
+      "total": 1,
+      "counts": {
+        "Netlist Error": 1
+      }
+    },
+    "drc_connection_error_before": 4,
+    "drc_connection_error_after": 0,
+    "pcb_check_summary": "PCB check (DFM): 3 track(s), 0 via(s), 8 pad(s) — 3 issue(s)\n  ERROR=0 WARN=3  |  dangling=0 acute=0 nonOrtho=0 overPad=0 clearance=0 silkFlipped=0 overlapVia=0 singleLayerVia=0 widthMismatch=0 dupSegment=0 coupling=0 antennaKeepout=0 netlessPour=0 viaCrossesPlane=0 floatingIsland=0 powerNotPoured=3 netlessViaInPad=0 widthUnderSpec=0 silkOverPad=0 silkOffBoard=0 decapTooFar=0 viaInPad=0 copperNear",
+    "net_path_proofs": [
+      {
+        "file": "apply-GND.json",
+        "net": "GND",
+        "ok": true,
+        "stdout": "PCB net path: PASS  net=GND  U1.3 -> U2.3\nscope: placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded\nrequested layer: TOP(1) (physical vias excluded)\nlayers: TOP(1); sequence: TOP(1); widths: 10mil; vias: 0; copper primitives: 1; length: 1170.0000mil; turns: 0\nleg 1 PASS  U1.3 -> U2.3  layers=TOP(1) widths=10mil vias=0 "
+      },
+      {
+        "file": "apply-VIN.json",
+        "net": "VIN",
+        "ok": true,
+        "stdout": "PCB net path: PASS  net=VIN  U1.1 -> U2.1\nscope: placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded\nrequested layer: TOP(1) (physical vias excluded)\nlayers: TOP(1); sequence: TOP(1); widths: 10mil; vias: 0; copper primitives: 1; length: 1200.0000mil; turns: 0\nleg 1 PASS  U1.1 -> U2.1  layers=TOP(1) widths=10mil vias=0 "
+      }
+    ],
+    "honesty_note": "C 类约束与缺少证据的条目均不计为通过；DRC 剩余 Netlist Error 来自测试夹具未同步原理图，如实保留"
+  },
+  "constraints": [
+    {
+      "id": "C-DFM-001",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "status": "machine_verified",
+      "evidence": [
+        "C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent/cases/case1_mcu_min/compile-plan.json",
+        "C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent/evidence/phase1/case1-apply.json"
+      ],
+      "note": "已编译为 CLI 命令，且经 save → reload → fresh readback 严格逐字段回读通过"
+    },
+    {
+      "id": "C-DFM-002",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "status": "machine_verified",
+      "evidence": [
+        "C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent/cases/case1_mcu_min/compile-plan.json",
+        "C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent/evidence/phase1/case1-apply.json"
+      ],
+      "note": "已编译为 CLI 命令，且经 save → reload → fresh readback 严格逐字段回读通过"
+    },
+    {
+      "id": "C-DFM-003",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "status": "machine_verified",
+      "evidence": [
+        "C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent/cases/case1_mcu_min/compile-plan.json",
+        "C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent/evidence/phase1/case1-apply.json"
+      ],
+      "note": "已编译为 CLI 命令，且经 save → reload → fresh readback 严格逐字段回读通过"
+    },
+    {
+      "id": "C-PWR-001",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb check (width-under-spec) + IPC-2152 计算记录",
+      "status": "machine_measured",
+      "evidence": [
+        "C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent/evidence/phase1/case1-check.json"
+      ],
+      "note": "已有原始机器校验输出；数值需按规范表阈值解读，不做自动通过判定"
+    },
+    {
+      "id": "C-DEC-001",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb net-path --through + 距离测量",
+      "status": "machine_measured",
+      "evidence": [
+        "C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent/evidence/phase1/apply-GND.json",
+        "C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent/evidence/phase1/apply-VIN.json"
+      ],
+      "note": "已有原始机器校验输出；数值需按规范表阈值解读，不做自动通过判定"
+    },
+    {
+      "id": "C-GND-001",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "参考平面人工复核 + pcb net-path --through",
+      "status": "human_review_required",
+      "evidence": [],
+      "note": "C 类约束只能人工复核，Skill 明确不冒充机器通过"
+    },
+    {
+      "id": "C-EMI-001",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "pcb drc --json + 板边距离测量",
+      "status": "machine_measured",
+      "evidence": [
+        "C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent/evidence/phase1/case1-drc-final.json"
+      ],
+      "note": "已有原始机器校验输出；数值需按规范表阈值解读，不做自动通过判定"
+    },
+    {
+      "id": "C-DFM-004",
+      "priority": "P2",
+      "enforce_layer": "B",
+      "verify_command": "pcb check --strict (silkscreen)",
+      "status": "machine_measured",
+      "evidence": [
+        "C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent/evidence/phase1/case1-check.json"
+      ],
+      "note": "已有原始机器校验输出；数值需按规范表阈值解读，不做自动通过判定"
+    }
+  ]
+}
