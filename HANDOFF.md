@@ -39,7 +39,7 @@ constraint-pcb-agent/
 ├── acceptance.md                     # 目标验收表 A1-A10，含已完成状态与证据路径
 ├── HANDOFF.md                        # 本文件
 ├── schema/constraint_spec.schema.json # 约束规范表 JSON Schema（9 个必填字段）
-├── rules/                            # 普遍性规则库（待填：general_dfm / device_templates / system_scenarios）
+├── rules/                            # 普遍性规则库：已填 16 条规则（general_dfm 5 / device_templates 7 / system_scenarios 4），见 rules/README.md
 ├── scripts/
 │   ├── phase0_probe.py               # 只读能力探针
 │   └── apply_plan.py                 # 求解候选路径 → typed 写回 → 锁定 → 重载 → DRC/net-path 举证
@@ -80,7 +80,7 @@ constraint-pcb-agent/
   - 新建未重载的 PCB 存在规则快照陷阱，规则写入不立即影响铺铜回流，须先 `doc reload` 再 `pour-rebuild`；
   - `pcb drc` 需窗口在前台，超时后切前台执行一次，不循环重试；
   - `getDsnFile` 丢禁布区；`pcb autoroute --router '<dsn→ses cmd> {in} {out}'` 是可选外部引擎通道，仅作第二阶段备选。
-- **版权红线**：GitHub 公开仓库不得上传任何电子书或标准全文 PDF；规则库只记录「标准编号 + 章节/页码 + 版本」引用，不大段摘抄。
+- **版权红线**：GitHub 公开仓库不得上传任何电子书或标准全文 PDF；规则库只记录「标准编号 + 章节/页码 + 版本」引用，不大段摘抄。已通过 `.gitignore` 排除 `*.pdf` / `*.jpg` / `docs/appnotes/`，并将此前误跟踪的 4 份应用笔记 PDF 从索引移除（本地文件保留），详见 `rules/README.md`。
 
 ## 7. 赛事硬性提交物与红线
 
@@ -91,7 +91,7 @@ constraint-pcb-agent/
 
 ## 8. 待办与优先级
 
-1. **[进行中] 主链路代码**：`rules/` 三层普遍性规则库填充（用户正在下载嘉立创 DFM、IPC-2221B/7351/2141A/A-600 等通用资料，拿到版本号后填入）；`scripts/validate_spec.py` 规范表 Schema 校验；约束提取与规范表生成；规范表 → A 类规则注入编译器；AI 策略调度层（顺序、拓扑、冲突仲裁、失败重排）。
+1. **[进行中] 主链路代码**：`rules/` 三层普遍性规则库已建立 16 条规则（`7039a3a`），待补两张嘉立创工艺 jpg、IPC-A-600H、IPC-7351、Bogatin、TI SNVA054C 的量化条款；下一步做 `scripts/validate_spec.py` 规范表 Schema 校验、约束提取与规范表生成、规范表 → A 类规则注入编译器、AI 策略调度层（顺序、拓扑、冲突仲裁、失败重排）。
 2. **[待做] 3 个可运行测试案例**：每案例补齐输入、命令、预期结果与真实证据，更新 README 与 `acceptance.md` A7-A10。
 3. **[待做] 对照实验与演示材料**：2×2 析因 + 官方基线数据；`docs/demo_script.md` 演示视频脚本，含「低置信度阻断 / 布线冲突迭代修复」异常片段。
 4. **[用户侧] 报名、录视频、必要时打样 1–2 块板**。
