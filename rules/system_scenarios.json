@@ -1,0 +1,56 @@
+{
+  "layer": "system",
+  "description": "系统级分级标准、冲突裁决与验证方法学；来源于立项方案设计决策与公开计算工具说明，跨项目复用。",
+  "sources": [
+    {"name": "约束驱动型PCB设计Agent获奖立项方案 v1.2", "version": "2026-12-26", "file": "第三章（三）（四）"},
+    {"name": "IPC-2221B §6.4 Impedance Controls", "version": "November 2012"},
+    {"name": "嘉立创阻抗计算神器 / JLCPCB Impedance Calculator User Guide", "version": "2026-12-26 访问"},
+    {"name": "Saturn PCB Toolkit", "version": "v8.48 / IPC-2152"}
+  ],
+  "rules": [
+    {
+      "id": "S-PRI-001",
+      "source": "立项方案 v1.2 第三章（三）",
+      "scope": "全部网络",
+      "quantified_rule": "P0 = 电源主回路、差分对、高速时钟、敏感模拟信号及其回流路径；P1 = 普通时钟、控制总线、复位与接口信号；P2 = 普通 GPIO、LED 与一般连线",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "规范表分级字段核对",
+      "confidence": 1.0,
+      "human_confirmed": true
+    },
+    {
+      "id": "S-PRI-002",
+      "source": "立项方案 v1.2 第三章（四）",
+      "scope": "约束冲突场景",
+      "quantified_rule": "冲突裁决顺序 P0 > P1 > P2；每次降级必须记录约束 id、裁决主体、原因、轮次与人工确认状态，不得静默降级",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "apply journal 与质量报告核对",
+      "confidence": 1.0,
+      "human_confirmed": true
+    },
+    {
+      "id": "S-IMP-001",
+      "source": "IPC-2221B §6.4 + 嘉立创阻抗计算神器用户指南",
+      "scope": "受控阻抗网络（差分对/单端高速）",
+      "quantified_rule": "受控阻抗由外部计算器按目标叠层确定线宽/线距（嘉立创下单阻抗公差 ±10%），EDA 规则层不自动保证阻抗；标为 B 类并需实板验证",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "阻抗计算记录 + pcb report (skew/spread) + 实板阻抗测试",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "S-CUR-001",
+      "source": "Saturn PCB Toolkit v8.48 官方说明（IPC-2152）",
+      "scope": "电源与高电流网络",
+      "quantified_rule": "载流能力按 IPC-2152（Saturn PCB Toolkit v8.48 Conductor/Via Current）计算；不使用已过时的 IPC-2221 载流公式",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "计算记录 + pcb check (width-under-spec) + pcb drc --json",
+      "confidence": 0.95,
+      "human_confirmed": true
+    }
+  ]
+}

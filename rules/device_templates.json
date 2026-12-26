@@ -1,0 +1,88 @@
+{
+  "layer": "device",
+  "description": "器件类通用约束模板：来源于 ADI/TI 公开应用笔记，描述一类器件的通用布局规则；具体型号参数由 Skill 第 0 步运行时从 datasheet 收集，不写死在此文件。",
+  "sources": [
+    {"name": "ADI MT-101 Decoupling Techniques (CN)", "version": "公开应用笔记", "file": "docs/appnotes/ADI_MT-101_DecouplingTechniques_cn.pdf"},
+    {"name": "ADI MT-031 Grounding Data Converters (CN)", "version": "公开应用笔记", "file": "docs/appnotes/ADI_MT-031_GroundingDataConverters_cn.pdf"},
+    {"name": "TI SNVA021C Switching Supply Layout", "version": "公开应用笔记", "file": "docs/appnotes/TI_SNVA021C_SwitchingSupplyLayout.pdf"}
+  ],
+  "rules": [
+    {
+      "id": "D-DEC-001",
+      "source": "ADI MT-101 图2 / ADI MT-031 图2",
+      "scope": "IC 电源引脚高频去耦电容",
+      "quantified_rule": "0.01–0.1 µF 低电感陶瓷电容尽可能靠近电源引脚，电源与接地连线尽可能短",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb net-path --through + 距离测量",
+      "confidence": 0.98,
+      "human_confirmed": true
+    },
+    {
+      "id": "D-DEC-002",
+      "source": "ADI MT-101 图2",
+      "scope": "板级/芯片储能电容",
+      "quantified_rule": "10–100 µF 大容量电解电容距芯片不超过 2 in (≈50.8 mm)",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "距离测量 + 人工复核",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "D-DEC-003",
+      "source": "ADI MT-031 图2",
+      "scope": "去耦电容接地端",
+      "quantified_rule": "0.1 µF 去耦电容地端经独立过孔直连背面接地层，避免额外 PCB 走线电感",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "pcb net-path + 过孔位置检查",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "D-GND-001",
+      "source": "ADI MT-031 图9",
+      "scope": "混合信号器件 AGND/DGND",
+      "quantified_rule": "低数字电流混合信号器件整体参考模拟地，AGND/DGND 单点接至模拟地；数字地返回系统星型地的噪声应保持在 300 mV 以下",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "人工复核接地拓扑与分区",
+      "confidence": 0.9,
+      "human_confirmed": true
+    },
+    {
+      "id": "D-PWR-001",
+      "source": "TI SNVA021C",
+      "scope": "开关电源反馈走线",
+      "quantified_rule": "反馈走线远离电感与噪声功率线，路径尽量直接且适当加粗；优先布置在电感反面并以地平面隔开",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "人工复核布局与路径",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "D-PWR-002",
+      "source": "TI SNVA021C",
+      "scope": "开关电源外部补偿元件",
+      "quantified_rule": "外部补偿元件靠近 IC 放置，且不紧贴电感",
+      "priority": "P1",
+      "enforce_layer": "C",
+      "verify_command": "距离测量 + 人工复核",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "D-PWR-003",
+      "source": "TI SNVA021C",
+      "scope": "开关电源功率电感选型与摆放",
+      "quantified_rule": "优先低 EMI 闭合磁芯（环形/包封 E 芯）；开芯电感须远离低功率走线并使磁极垂直于 PCB",
+      "priority": "P1",
+      "enforce_layer": "C",
+      "verify_command": "BOM 与布局人工复核",
+      "confidence": 0.92,
+      "human_confirmed": true
+    }
+  ]
+}

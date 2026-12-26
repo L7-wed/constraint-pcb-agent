@@ -1,0 +1,65 @@
+{
+  "layer": "general",
+  "description": "通用层硬约束：嘉立创制造能力底线与 IPC-2221B 通用电气/阻焊/丝印规范；跨项目复用，随 EDA 实测基线与标准版本更新。",
+  "sources": [
+    {"name": "JLCPCB Capability(Two Layers Board)", "version": "EDA 4.1.60 实测基线 2026-12-26", "file": "evidence/phase0/config-before.json"},
+    {"name": "IPC-2221B Generic Standard on Printed Board Design", "version": "November 2012", "file": "IPC-2221 Generic Standard on Printed Board Design (IPC-2221B).pdf"}
+  ],
+  "rules": [
+    {
+      "id": "G-DFM-001",
+      "source": "JLCPCB Capability(Two Layers Board) / EDA 4.1.60 config-before.json, 2026-12-26",
+      "scope": "所有导线/过孔/间距",
+      "quantified_rule": "Safe Spacing(Track→Track) ≥ 0.10199878 mm；Track min ≥ 0.127 mm、default 0.254 mm；Via outer ≥ 0.499999 mm、hole ≥ 0.2999994 mm",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-DFM-002",
+      "source": "IPC-2221B §6.3 Table 6-1 (p.57), B4/A6 商用阻焊板",
+      "scope": "不同电位导体间电气间距",
+      "quantified_rule": "0–15V: B4 ≥ 0.05 mm, A6 ≥ 0.13 mm；16–30V: B4 ≥ 0.05 mm, A6 ≥ 0.25 mm；31–50V: B4 ≥ 0.13 mm, A6 ≥ 0.4 mm；≥500V 按 0.00305 mm/V 增量计算",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb drc --json + 按电压对人工核对",
+      "confidence": 0.98,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-DFM-003",
+      "source": "IPC-2221B §4.6.1.2 Table 4-16 (p.37)",
+      "scope": "阻焊开窗与阻焊桥",
+      "quantified_rule": "LPI 阻焊：clearance ≥ 0.051 mm、dam ≥ 0.1 mm；液态丝印型：clearance ≥ 0.25 mm、dam ≥ 0.25 mm",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "pcb check + DFM 人工复核",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-DFM-004",
+      "source": "IPC-2221B §4.6.2 (p.37 附近)",
+      "scope": "丝印文字/图形与可焊面",
+      "quantified_rule": "液态丝印距可焊面 ≥ 0.4–0.5 mm；喷墨丝印距可焊面 ≥ 0.127–0.20 mm",
+      "priority": "P2",
+      "enforce_layer": "B",
+      "verify_command": "pcb check --strict (silkscreen 规则)",
+      "confidence": 0.93,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-DFM-005",
+      "source": "IPC-2221B §6.3 (p.57)",
+      "scope": "同层导体布局",
+      "quantified_rule": "同层导体间距在满足表 6-1 最小值的前提下应尽可能最大化；高阻抗/高电压外层铜区应规划最大间距",
+      "priority": "P1",
+      "enforce_layer": "C",
+      "verify_command": "人工复核布局与间距",
+      "confidence": 0.9,
+      "human_confirmed": true
+    }
+  ]
+}

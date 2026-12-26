@@ -1,0 +1,11 @@
+# 第三方电子书、标准全文与应用笔记 PDF（版权原因不进公开仓库，仅本地学习引用）
+*.pdf
+*.jpg
+*.jpeg
+docs/appnotes/
+
+# 本地提取与临时产物
+output/
+__pycache__/
+*.pyc
+.DS_Store
