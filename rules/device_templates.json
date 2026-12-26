@@ -2,9 +2,26 @@
   "layer": "device",
   "description": "器件类通用约束模板：来源于 ADI/TI 公开应用笔记，描述一类器件的通用布局规则；具体型号参数由 Skill 第 0 步运行时从 datasheet 收集，不写死在此文件。",
   "sources": [
-    {"name": "ADI MT-101 Decoupling Techniques (CN)", "version": "公开应用笔记", "file": "docs/appnotes/ADI_MT-101_DecouplingTechniques_cn.pdf"},
-    {"name": "ADI MT-031 Grounding Data Converters (CN)", "version": "公开应用笔记", "file": "docs/appnotes/ADI_MT-031_GroundingDataConverters_cn.pdf"},
-    {"name": "TI SNVA021C Switching Supply Layout", "version": "公开应用笔记", "file": "docs/appnotes/TI_SNVA021C_SwitchingSupplyLayout.pdf"}
+    {
+      "name": "ADI MT-101 Decoupling Techniques (CN)",
+      "version": "公开应用笔记",
+      "file": "docs/appnotes/ADI_MT-101_DecouplingTechniques_cn.pdf"
+    },
+    {
+      "name": "ADI MT-031 Grounding Data Converters (CN)",
+      "version": "公开应用笔记",
+      "file": "docs/appnotes/ADI_MT-031_GroundingDataConverters_cn.pdf"
+    },
+    {
+      "name": "TI SNVA021C Switching Supply Layout",
+      "version": "公开应用笔记",
+      "file": "docs/appnotes/TI_SNVA021C_SwitchingSupplyLayout.pdf"
+    },
+    {
+      "name": "TI SNVA054C / AN1229 SIMPLE SWITCHER PCB Layout Guidelines",
+      "version": "June 2002, Revised April 2013",
+      "file": "docs/appnotes/TI_SNVA054C_AN1229_PCBLayout.pdf"
+    }
   ],
   "rules": [
     {
@@ -81,6 +98,39 @@
       "priority": "P1",
       "enforce_layer": "C",
       "verify_command": "BOM 与布局人工复核",
+      "confidence": 0.92,
+      "human_confirmed": true
+    },
+    {
+      "id": "D-PWR-004",
+      "source": "TI SNVA054C / AN1229 §2 Quick-Set of Rules for Buck PCB Layout",
+      "scope": "Buck 开关电源输入去耦与开关节点",
+      "quantified_rule": "高速开关器件输入旁路陶瓷电容 0.1–0.47 µF 紧靠 IC；反馈走线远离电感与二极管；开关节点铜皮不得无依据加大；关键路径避免过孔引入附加电感",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "布局人工复核 + pcb net-path --through",
+      "confidence": 0.96,
+      "human_confirmed": true
+    },
+    {
+      "id": "D-PWR-005",
+      "source": "TI SNVA054C / AN1229 载流与铜厚经验公式",
+      "scope": "电源走线宽度快速估算",
+      "quantified_rule": "温升 <30°C、电流 <5 A：1oz 铜 ≥12 mil/A，2oz 铜 ≥7 mil/A；1oz 铜 4 A / 20°C 温升示例需 54 mil (1.4 mm)；精确值以 IPC-2152 / Saturn PCB Toolkit 复核为准",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb check (width-under-spec) + IPC-2152 计算记录",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "D-PWR-006",
+      "source": "TI SNVA054C / AN1229 热过孔与板材温度",
+      "scope": "功率器件散热过孔与 FR4 温升",
+      "quantified_rule": "SMT 功率器件散热过孔须按工艺尺寸设计，避免直接置于焊盘下造成生产问题（可贴近但不居中）；FR4 基板工作温度建议控制在 120°C 以下",
+      "priority": "P1",
+      "enforce_layer": "C",
+      "verify_command": "布局与叠层人工复核",
       "confidence": 0.92,
       "human_confirmed": true
     }

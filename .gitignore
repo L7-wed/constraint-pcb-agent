@@ -2,7 +2,9 @@
 *.pdf
 *.jpg
 *.jpeg
+*.epub
 docs/appnotes/
+docs/process/
 
 # 本地提取与临时产物
 output/

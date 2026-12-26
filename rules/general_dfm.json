@@ -1,9 +1,32 @@
 {
   "layer": "general",
-  "description": "通用层硬约束：嘉立创制造能力底线与 IPC-2221B 通用电气/阻焊/丝印规范；跨项目复用，随 EDA 实测基线与标准版本更新。",
+  "description": "通用层硬约束：嘉立创制造能力底线与工艺要求、IPC-2221B 通用电气/阻焊/丝印规范、Bogatin 通用 SI/EMI 设计准则；跨项目复用，随 EDA 实测基线与标准版本更新。",
   "sources": [
-    {"name": "JLCPCB Capability(Two Layers Board)", "version": "EDA 4.1.60 实测基线 2026-12-26", "file": "evidence/phase0/config-before.json"},
-    {"name": "IPC-2221B Generic Standard on Printed Board Design", "version": "November 2012", "file": "IPC-2221 Generic Standard on Printed Board Design (IPC-2221B).pdf"}
+    {
+      "name": "JLCPCB Capability(Two Layers Board)",
+      "version": "EDA 4.1.60 实测基线 2026-12-26",
+      "file": "evidence/phase0/config-before.json"
+    },
+    {
+      "name": "IPC-2221B Generic Standard on Printed Board Design",
+      "version": "November 2012",
+      "file": "IPC-2221 Generic Standard on Printed Board Design (IPC-2221B).pdf"
+    },
+    {
+      "name": "《嘉立创制造工艺要求》",
+      "version": "2022-03-03 嘉立创公告",
+      "file": "docs/process/《嘉立创制造工艺要求》.pdf"
+    },
+    {
+      "name": "嘉立创 PCB 板工艺要求（制造能力表）",
+      "version": "下单平台现行能力表，2026-12-26 获取",
+      "file": "docs/process/嘉立创pcb工艺要求.pdf"
+    },
+    {
+      "name": "Signal and Power Integrity - Simplified (3rd Ed.)",
+      "version": "Eric Bogatin, Appendix A / Appendix B",
+      "file": "本地学习资料（EPUB/PDF，不进仓库）"
+    }
   ],
   "rules": [
     {
@@ -58,6 +81,171 @@
       "priority": "P1",
       "enforce_layer": "C",
       "verify_command": "人工复核布局与间距",
+      "confidence": 0.9,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-DFM-006",
+      "source": "嘉立创 PCB 板工艺要求（制造能力表）线路/最小线宽线距；嘉立创制造工艺要求 §2 线路操作 2022-03-03",
+      "scope": "信号线宽与线距（按铜厚/层数）",
+      "quantified_rule": "1oz 单/双面最小 0.10/0.10 mm（4/4 mil，推荐 0.127/0.127 mm），多层 0.09/0.09 mm；1.5oz 双面 0.13/0.13 mm；2oz 双面 0.16/0.16 mm、多层 0.15/0.15 mm；线宽公差 ±20%",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config net-class + pcb drc --json + pcb check",
+      "confidence": 1.0,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-DFM-007",
+      "source": "嘉立创 PCB 板工艺要求 钻孔/最小过孔·焊盘；嘉立创制造工艺要求 §1 孔要求",
+      "scope": "过孔内径/外径与孔间距",
+      "quantified_rule": "双面板最小 0.15 mm 内径 / 0.30 mm 外径（常规推荐 0.30/0.50 mm），多层板 0.15/0.25 mm；孔边到孔内边 ≥0.10 mm（推荐 ≥0.15 mm）；过孔到线路边 ≥0.20 mm，过孔边缘到线路 ≥0.254 mm（插件孔 0.45 mm）",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-DFM-008",
+      "source": "嘉立创 PCB 板工艺要求 成品/锣边成型·V刻拼板；嘉立创制造工艺要求 §2 线路操作",
+      "scope": "铜到板边与异形边间距",
+      "quantified_rule": "锣边走线和焊盘距板边 ≥0.20 mm；V-CUT 处主线/焊盘距板边 ≥0.40 mm；插件孔边到板边 ≥0.45 mm；V-CUT 与热焊盘/孔间距 ≥0.30 mm、热焊盘距 V-CUT 孔 >0.50 mm",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config (copper-to-edge) + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-DFM-009",
+      "source": "嘉立创 PCB 板工艺要求 钻孔/有铜插件孔焊环·孔径公差",
+      "scope": "插件孔焊环与孔径公差",
+      "quantified_rule": "有铜插件孔焊环：双面板 ≥0.25 mm（极限 0.18 mm），多层板 ≥0.20 mm（极限 0.15 mm）；无铜插件孔焊环 ≥0.45 mm；插件孔孔径公差 +0.13/-0.08 mm",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb check + 封板前人工复核",
+      "confidence": 1.0,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-DFM-010",
+      "source": "嘉立创 PCB 板工艺要求 阻焊/最小阻焊桥·油膜厚度；嘉立创制造工艺要求 §3 阻焊制作",
+      "scope": "阻焊桥与阻焊开窗",
+      "quantified_rule": "1oz 成品铜厚：绿/红/黄/蓝/紫焊盘间距 ≥0.10 mm，黑/白 ≥0.13 mm；2oz 所有颜色 ≥0.20 mm；阻焊油膜厚 ≥10 µm；阻焊开窗单边扩 0.10 mm",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "pcb check + DFM 人工复核",
+      "confidence": 0.98,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-DFM-011",
+      "source": "嘉立创 PCB 板工艺要求 字符；嘉立创制造工艺要求 §4 文字制作",
+      "scope": "丝印字符尺寸与间距",
+      "quantified_rule": "常规字高 ≥1.0 mm、字粗 ≥0.10 mm；镂空字线宽 ≥0.20 mm、字高 ≥1.5 mm；字符到焊盘/阻焊开窗间距 ≥0.15 mm",
+      "priority": "P2",
+      "enforce_layer": "B",
+      "verify_command": "pcb check --strict (silkscreen)",
+      "confidence": 0.98,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-DFM-012",
+      "source": "嘉立创 PCB 板工艺要求 整体制程/板厚公差·成品；嘉立创制造工艺要求 §5 外形加工",
+      "scope": "板厚与外形加工公差",
+      "quantified_rule": "板厚 0.4–4.8 mm；≥1.0 mm 公差 ±10%，<1.0 mm 公差 ±0.1 mm；锣板外形 ±0.20 mm，V-CUT 外形 ±0.4 mm；阻抗公差 ±10%（收费）",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "下单参数核对 + 人工复核",
+      "confidence": 0.98,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-DFM-013",
+      "source": "嘉立创 PCB 板工艺要求 成品/V刻拼板·邮票孔拼板；嘉立创制造工艺要求 §5 外形加工",
+      "scope": "拼板与工艺边约束",
+      "quantified_rule": "V-CUT 拼板长度 70–475 mm、V 刻余厚 0.4 mm（板厚 2.0 mm）、V 割两边无铜 ≥0.40 mm；工艺边 5–8 mm（需 SMT 时 5 mm、光点 1 mm）；邮票孔最小连接位 3×3 mm / 3.5 mm，最少相对 2 边 5 mm 位置放置",
+      "priority": "P1",
+      "enforce_layer": "C",
+      "verify_command": "拼板图人工复核",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-SI-001",
+      "source": "Bogatin, Signal and Power Integrity - Simplified 3rd Ed., Appendix A.10 / A.11 / A.35",
+      "scope": "关键信号回流路径",
+      "quantified_rule": "信号下方回流路径宽度 ≥ 信号线宽，最好 ≥3× 信号线宽；信号绕开而非跨越回流路径不连续处，禁止跨分割（单端信号）",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "参考平面人工复核 + pcb net-path --through",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-SI-002",
+      "source": "Bogatin, Appendix A.34 / A.42（微带线与带状线串扰）",
+      "scope": "相邻并行信号间距",
+      "quantified_rule": "相邻信号路径中心/边到边间距 ≥2× 线宽；时序敏感总线优先满足 2W 间距或改走带状线",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "间距测量脚本 + pcb check",
+      "confidence": 0.93,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-SI-003",
+      "source": "Bogatin, Appendix A.81（EMI 最小线宽）与嘉立创板边间距取严者",
+      "scope": "走线到板边距离（EMI）",
+      "quantified_rule": "所有走线距板边 ≥5× 线宽，且不小于嘉立创工艺底线 0.20 mm（V-CUT 处 ≥0.40 mm）",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "pcb drc --json + 板边距离测量",
+      "confidence": 0.93,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-SI-004",
+      "source": "Bogatin, Appendix A.7（stub 时延）与 Appendix B.3（BW=0.35/RT）",
+      "scope": "分支 stub 长度与带宽估算",
+      "quantified_rule": "stub 时延 < 最快信号上升时间的 20%；未知上升时间时按 BW≈0.35/RT、BW≈5×fclk 估算适用边界；两层板中低速场景优先消除长 stub",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "走线长度测量 + 人工复核",
+      "confidence": 0.92,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-SI-005",
+      "source": "Bogatin, Appendix A.55 / A.57（信号换参考平面）",
+      "scope": "换层与跨参考平面",
+      "quantified_rule": "信号切换同电压参考平面时，在信号过孔就近放置短接回流过孔；切换到不同电压平面时，就近放置低回路电感去耦电容，避免回流路径中断",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "换层过孔邻域人工复核 + 规范表核对",
+      "confidence": 0.93,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-SI-006",
+      "source": "Bogatin, Appendix A.63（电源/地过孔耦合）",
+      "scope": "电源过孔与地过孔配对",
+      "quantified_rule": "电源过孔与地过孔间距 ≤ 板厚（过孔长度）时才具备有效耦合；应尽量就近成对布置，多个同网过孔分散布置",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "过孔邻域距离测量 + 人工复核",
+      "confidence": 0.9,
+      "human_confirmed": true
+    },
+    {
+      "id": "G-SI-007",
+      "source": "Bogatin, Appendix A.27（损耗敏感线宽下限）",
+      "scope": "损耗敏感信号线宽",
+      "quantified_rule": "损耗不可忽略时信号线宽 ≥5 mil（0.127 mm）且尽量短；本 Skill 首版适用范围限定为中低速两层板，高速射频/板级高速总线不在自动求解范围",
+      "priority": "P2",
+      "enforce_layer": "B",
+      "verify_command": "pcb check (width-under-spec) + 范围核对",
       "confidence": 0.9,
       "human_confirmed": true
     }

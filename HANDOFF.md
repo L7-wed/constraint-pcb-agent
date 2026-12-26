@@ -17,7 +17,7 @@
 
 ## 2. Git 状态与提交记录
 
-当前 4 个连续 Commit，均已推送到 `origin/main`，工作区干净：
+当前 7 个连续 Commit，均已推送到 `origin/main`：
 
 | Commit | 内容 |
 | --- | --- |
@@ -25,6 +25,9 @@
 | `f8a4526` | 第 0 阶段真实能力验证证据（规则注入、求解器链路、bug #258 复现） |
 | `6dcfbd5` | 求解候选路径写回、锁定、重载回读与连通举证闭环（`scripts/apply_plan.py`） |
 | `f741c62` | Skill 新增「运行时资料收集」第 0 步，明确与普遍性规则库分工 |
+| `edb5a1d` | 新增完整交接信息文档 `HANDOFF.md` |
+| `7039a3a` | 填充三层普遍性规则库（16 条）并移除公开仓库中的第三方 PDF |
+| `e892243` | 同步 HANDOFF 规则库状态与版权处理说明 |
 
 **git 环境注意**：本机代理 MITM 证书导致 Windows schannel 吊销检查失败（`CRYPT_E_NO_REVOCATION_CHECK`），已在仓库 local config 设置 `http.sslverify=false` 解决；GitHub 凭据已由用户在本机登录并缓存，后续 `git push origin main` 可直接执行（建议带 `GIT_TERMINAL_PROMPT=0` 防止弹窗挂起）。提交身份：`L7-wed` / `L7-wed@users.noreply.github.com`。
 
@@ -39,7 +42,7 @@ constraint-pcb-agent/
 ├── acceptance.md                     # 目标验收表 A1-A10，含已完成状态与证据路径
 ├── HANDOFF.md                        # 本文件
 ├── schema/constraint_spec.schema.json # 约束规范表 JSON Schema（9 个必填字段）
-├── rules/                            # 普遍性规则库：已填 16 条规则（general_dfm 5 / device_templates 7 / system_scenarios 4），见 rules/README.md
+├── rules/                            # 普遍性规则库：34 条规则（general_dfm 20 / device_templates 10 / system_scenarios 4），见 rules/README.md
 ├── scripts/
 │   ├── phase0_probe.py               # 只读能力探针
 │   └── apply_plan.py                 # 求解候选路径 → typed 写回 → 锁定 → 重载 → DRC/net-path 举证
@@ -80,7 +83,7 @@ constraint-pcb-agent/
   - 新建未重载的 PCB 存在规则快照陷阱，规则写入不立即影响铺铜回流，须先 `doc reload` 再 `pour-rebuild`；
   - `pcb drc` 需窗口在前台，超时后切前台执行一次，不循环重试；
   - `getDsnFile` 丢禁布区；`pcb autoroute --router '<dsn→ses cmd> {in} {out}'` 是可选外部引擎通道，仅作第二阶段备选。
-- **版权红线**：GitHub 公开仓库不得上传任何电子书或标准全文 PDF；规则库只记录「标准编号 + 章节/页码 + 版本」引用，不大段摘抄。已通过 `.gitignore` 排除 `*.pdf` / `*.jpg` / `docs/appnotes/`，并将此前误跟踪的 4 份应用笔记 PDF 从索引移除（本地文件保留），详见 `rules/README.md`。
+- **版权红线**：GitHub 公开仓库不得上传任何电子书或标准全文 PDF；规则库只记录「标准编号 + 章节/页码 + 版本」引用，不大段摘抄。已通过 `.gitignore` 排除 `*.pdf` / `*.jpg` / `*.epub` / `docs/appnotes/` / `docs/process/`，并将此前误跟踪的 4 份应用笔记 PDF 从索引移除（本地文件保留），详见 `rules/README.md`。
 
 ## 7. 赛事硬性提交物与红线
 
@@ -91,7 +94,7 @@ constraint-pcb-agent/
 
 ## 8. 待办与优先级
 
-1. **[进行中] 主链路代码**：`rules/` 三层普遍性规则库已建立 16 条规则（`7039a3a`），待补两张嘉立创工艺 jpg、IPC-A-600H、IPC-7351、Bogatin、TI SNVA054C 的量化条款；下一步做 `scripts/validate_spec.py` 规范表 Schema 校验、约束提取与规范表生成、规范表 → A 类规则注入编译器、AI 策略调度层（顺序、拓扑、冲突仲裁、失败重排）。
+1. **[进行中] 主链路代码**：`rules/` 三层普遍性规则库已完善为 34 条带出处规则（嘉立创两份工艺文件 + IPC-2221B + Bogatin 第 3 版 Appendix A/B + ADI/TI 应用笔记 + 公开计算工具；IPC-A-600H/IPC-7351 与两本立创 EDA 教材仅作背景参考，见 `rules/README.md`）。下一步做 `scripts/validate_spec.py` 规范表 Schema 校验、约束提取与规范表生成、规范表 → A 类规则注入编译器、AI 策略调度层（顺序、拓扑、冲突仲裁、失败重排）。
 2. **[待做] 3 个可运行测试案例**：每案例补齐输入、命令、预期结果与真实证据，更新 README 与 `acceptance.md` A7-A10。
 3. **[待做] 对照实验与演示材料**：2×2 析因 + 官方基线数据；`docs/demo_script.md` 演示视频脚本，含「低置信度阻断 / 布线冲突迭代修复」异常片段。
 4. **[用户侧] 报名、录视频、必要时打样 1–2 块板**。
@@ -101,7 +104,7 @@ constraint-pcb-agent/
 ```
 请接手项目 C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent，
 先完整阅读 HANDOFF.md、SKILL.md、acceptance.md 和 evidence/phase0/REPORT.md，
-仓库为 https://github.com/L7-wed/constraint-pcb-agent.git，main 分支已有 4 个连续 Commit。
+仓库为 https://github.com/L7-wed/constraint-pcb-agent.git，main 分支已有 8 个连续 Commit。
 继续实现主链路：普遍性规则库 rules/ → 约束提取与规范表校验 → A 类规则编译注入 →
 AI 策略调度 + pcb route solve/check → scripts/apply_plan.py 写回举证。
 所有写操作带 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1，
