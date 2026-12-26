@@ -1,0 +1,43 @@
+{
+  "id": "req_160",
+  "type": "response",
+  "version": "v1",
+  "windowId": "93119c81-364d-4901-99a9-8cfbc4dc228f",
+  "createdAt": "2026-12-26T14:09:38.4706152Z",
+  "ok": true,
+  "result": {
+    "components": [
+      {
+        "footprintName": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+        "lcsc": "C6186",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "Advanced Monolithic Systems",
+        "manufacturerId": "AMS1117-3.3",
+        "uuid": "9f9c6cb41c7449fd8acf96aceed2661a"
+      }
+    ],
+    "count": 1,
+    "requested": [
+      "C6186"
+    ]
+  },
+  "context": {
+    "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+    "projectName": "嘉立创skills专用测试01",
+    "documentUuid": "e76e6f18ffc50f0f",
+    "documentType": "pcb",
+    "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+    "projectName": "嘉立创skills专用测试01",
+    "documentUuid": "e76e6f18ffc50f0f",
+    "documentType": "pcb",
+    "tabId": "e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "seq": 103,
+  "seqAbandoned": 0
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "boardSha256": "c234af445e334288d90d34488db3ec8ca08f9fc03f086c21823ce5445a4bf6e3",
+  "requestSha256": "06d084723579d791152e09069ad0cfe8ab73490eb2a65f336f42728d243d6847",
+  "planSha256": "6a7e3997e8e6efa000513e5596ae4589eaf2762bf68f930c71c22ad44323887c",
+  "preview": "C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent/evidence/phase0/check.svg",
+  "candidate": {
+    "net": "VOUT",
+    "layer": 1,
+    "widthMil": 10,
+    "points": [
+      [
+        516.9,
+        750
+      ],
+      [
+        601.9,
+        835
+      ],
+      [
+        1631.9,
+        835
+      ],
+      [
+        1716.9,
+        750
+      ]
+    ]
+  },
+  "lengthMil": 1270.4163056034263,
+  "bends": 2,
+  "limitations": [
+    "offline single-layer endpoint-pair proof only; no editor writes or saved-state evidence",
+    "no global optimality, whole-board routing, differential-pair, impedance or return-path proof"
+  ]
+}
