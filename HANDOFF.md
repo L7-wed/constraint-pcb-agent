@@ -17,7 +17,7 @@
 
 ## 2. Git 状态与提交记录
 
-当前 7 个连续 Commit，均已推送到 `origin/main`：
+当前 8 个连续 Commit，均已推送到 `origin/main`：
 
 | Commit | 内容 |
 | --- | --- |
@@ -28,6 +28,7 @@
 | `edb5a1d` | 新增完整交接信息文档 `HANDOFF.md` |
 | `7039a3a` | 填充三层普遍性规则库（16 条）并移除公开仓库中的第三方 PDF |
 | `e892243` | 同步 HANDOFF 规则库状态与版权处理说明 |
+| `5a7d480` | 规则库补入嘉立创工艺能力、Bogatin SI/EMI 与 TI SNVA054C 共 18 条量化规则（总计 34 条） |
 
 **git 环境注意**：本机代理 MITM 证书导致 Windows schannel 吊销检查失败（`CRYPT_E_NO_REVOCATION_CHECK`），已在仓库 local config 设置 `http.sslverify=false` 解决；GitHub 凭据已由用户在本机登录并缓存，后续 `git push origin main` 可直接执行（建议带 `GIT_TERMINAL_PROMPT=0` 防止弹窗挂起）。提交身份：`L7-wed` / `L7-wed@users.noreply.github.com`。
 
@@ -45,9 +46,16 @@ constraint-pcb-agent/
 ├── rules/                            # 普遍性规则库：34 条规则（general_dfm 20 / device_templates 10 / system_scenarios 4），见 rules/README.md
 ├── scripts/
 │   ├── phase0_probe.py               # 只读能力探针
-│   └── apply_plan.py                 # 求解候选路径 → typed 写回 → 锁定 → 重载 → DRC/net-path 举证
-├── cases/                            # 3 个可运行测试案例目录（待填）
+│   ├── apply_plan.py                 # 求解候选路径 → typed 写回 → 锁定 → 重载 → DRC/net-path 举证
+│   ├── validate_spec.py              # 规范表硬门禁校验（低置信度/模糊词/来源缺失/重复ID/命令白名单）
+│   ├── compile_plan.py               # A 类约束 → easyeda CLI dry-run 计划 + 严格回读序列
+│   └── test_pipeline.py              # 离线流水线自检（76 项断言，无需 EDA 窗口）
+├── cases/
+│   ├── case1_mcu_min/                # 案例1：8 条规范表 + 校验报告 + 3 条 A 类注入计划
+│   ├── case2_dcdc_sensor/            # 待填
+│   └── case3_smartcar_camera/        # 待填
 ├── evidence/phase0/                  # 第 0 阶段全部真实运行证据与 REPORT.md
+├── evidence/phase1/                  # 主链路离线自检证据
 └── docs/                             # 待填：演示视频脚本
 ```
 
@@ -94,7 +102,7 @@ constraint-pcb-agent/
 
 ## 8. 待办与优先级
 
-1. **[进行中] 主链路代码**：`rules/` 三层普遍性规则库已完善为 34 条带出处规则（嘉立创两份工艺文件 + IPC-2221B + Bogatin 第 3 版 Appendix A/B + ADI/TI 应用笔记 + 公开计算工具；IPC-A-600H/IPC-7351 与两本立创 EDA 教材仅作背景参考，见 `rules/README.md`）。下一步做 `scripts/validate_spec.py` 规范表 Schema 校验、约束提取与规范表生成、规范表 → A 类规则注入编译器、AI 策略调度层（顺序、拓扑、冲突仲裁、失败重排）。
+1. **[进行中] 主链路代码**：`rules/` 三层普遍性规则库已完善为 34 条带出处规则（嘉立创两份工艺文件 + IPC-2221B + Bogatin 第 3 版 Appendix A/B + ADI/TI 应用笔记 + 公开计算工具；IPC-A-600H/IPC-7351 与两本立创 EDA 教材仅作背景参考，见 `rules/README.md`）。已完成 `scripts/validate_spec.py`（硬门禁）、`scripts/compile_plan.py`（A 类 dry-run 编译器 + 严格回读序列）、`scripts/test_pipeline.py`（76 项离线自检全通过）及案例 1 规范表；下一步做约束提取自动化、A 类写入工程实测（需 EDA 窗口恢复）、AI 策略调度层（顺序、拓扑、冲突仲裁、失败重排）。
 2. **[待做] 3 个可运行测试案例**：每案例补齐输入、命令、预期结果与真实证据，更新 README 与 `acceptance.md` A7-A10。
 3. **[待做] 对照实验与演示材料**：2×2 析因 + 官方基线数据；`docs/demo_script.md` 演示视频脚本，含「低置信度阻断 / 布线冲突迭代修复」异常片段。
 4. **[用户侧] 报名、录视频、必要时打样 1–2 块板**。
@@ -104,7 +112,7 @@ constraint-pcb-agent/
 ```
 请接手项目 C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent，
 先完整阅读 HANDOFF.md、SKILL.md、acceptance.md 和 evidence/phase0/REPORT.md，
-仓库为 https://github.com/L7-wed/constraint-pcb-agent.git，main 分支已有 8 个连续 Commit。
+仓库为 https://github.com/L7-wed/constraint-pcb-agent.git，main 分支已有 9 个连续 Commit。
 继续实现主链路：普遍性规则库 rules/ → 约束提取与规范表校验 → A 类规则编译注入 →
 AI 策略调度 + pcb route solve/check → scripts/apply_plan.py 写回举证。
 所有写操作带 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1，

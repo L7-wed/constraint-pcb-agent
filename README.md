@@ -24,15 +24,23 @@ python3 scripts/apply_plan.py --plan evidence/phase0/plan.json \
   --project <工程UUID> --doc PCB1 --from U1.2 --to U2.2 \
   --out evidence/phase0/apply-summary.json
 
-# 约束规范表 Schema 校验（待接入提取脚本后启用）
-python3 scripts/validate_spec.py --spec cases/case1_mcu_min/constraints.json
+# 约束规范表硬门禁校验（置信度 <0.85 / 模糊词 / 来源缺失 / 重复 ID 阻断）
+python3 scripts/validate_spec.py --spec cases/case1_mcu_min/constraints.json \
+  --out cases/case1_mcu_min/validation.json
+
+# A 类约束 → easyeda CLI 规则注入计划（默认只生成 dry-run 命令，不写工程）
+python3 scripts/compile_plan.py --spec cases/case1_mcu_min/constraints.json \
+  --out cases/case1_mcu_min/compile-plan.json --project <工程UUID> --doc PCB1
+
+# 离线流水线自检（无需 EDA 窗口，76 项断言）
+python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
 ```
 
 ## 测试案例与预期结果
 
 | 案例 | 目录 | 输入 | 运行命令 | 预期结果 |
 | --- | --- | --- | --- | --- |
-| 案例 1：STM32/51 最小系统板 | `cases/case1_mcu_min/` | 需求描述 + 器件资料 | 【待填：接入主链路后补充】 | 规范表 A 类约束 100% 写入并经 reload 严格回读；DRC 0 违规；去耦与晶振约束逐项有证据 |
+| 案例 1：STM32/51 最小系统板 | `cases/case1_mcu_min/` | `cases/case1_mcu_min/constraints.json`（8 条，含 34 条规则库出处） | `python3 scripts/validate_spec.py --spec cases/case1_mcu_min/constraints.json` → `python3 scripts/compile_plan.py --spec cases/case1_mcu_min/constraints.json --out cases/case1_mcu_min/compile-plan.json --project <工程UUID> --doc PCB1` | 校验 ok=true、编译 3 条 A 类命令（track/via/clearance）并附严格回读序列；`test_pipeline.py` 76 项断言全通过；A 类写入工程后的 reload 严格回读与 DRC 待主链路接入后补齐 |
 | 案例 2：DC-DC 电源板 + 传感器接口 | `cases/case2_dcdc_sensor/` | 需求描述 + 电源与接口资料 | 【待填：接入主链路后补充】 | 电源主干线宽、分区与回流约束满足率 100%；与官方自动布线基线对比有实测数据 |
 | 案例 3：智能车摄像头主控板 | `cases/case3_smartcar_camera/` | 需求描述 + 摄像头与主控资料 | 【待填：接入主链路后补充】 | P0 关键网逐条有 `route check` 独立复验报告；不收敛时输出人工介入清单 |
 

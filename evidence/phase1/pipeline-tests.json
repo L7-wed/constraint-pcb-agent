@@ -1,0 +1,388 @@
+{
+  "ok": true,
+  "passed": 76,
+  "failed": 0,
+  "total": 76,
+  "results": [
+    {
+      "name": "rule_fields:G-DFM-001",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-DFM-001",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-DFM-002",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-DFM-002",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-DFM-003",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-DFM-003",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-DFM-004",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-DFM-004",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-DFM-005",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-DFM-005",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-DFM-006",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-DFM-006",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-DFM-007",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-DFM-007",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-DFM-008",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-DFM-008",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-DFM-009",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-DFM-009",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-DFM-010",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-DFM-010",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-DFM-011",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-DFM-011",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-DFM-012",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-DFM-012",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-DFM-013",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-DFM-013",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-SI-001",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-SI-001",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-SI-002",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-SI-002",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-SI-003",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-SI-003",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-SI-004",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-SI-004",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-SI-005",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-SI-005",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-SI-006",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-SI-006",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:G-SI-007",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_unique:G-SI-007",
+      "pass": true,
+      "detail": "general_dfm.json"
+    },
+    {
+      "name": "rule_fields:D-DEC-001",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_unique:D-DEC-001",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_fields:D-DEC-002",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_unique:D-DEC-002",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_fields:D-DEC-003",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_unique:D-DEC-003",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_fields:D-GND-001",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_unique:D-GND-001",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_fields:D-PWR-001",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_unique:D-PWR-001",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_fields:D-PWR-002",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_unique:D-PWR-002",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_fields:D-PWR-003",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_unique:D-PWR-003",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_fields:D-PWR-004",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_unique:D-PWR-004",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_fields:D-PWR-005",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_unique:D-PWR-005",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_fields:D-PWR-006",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_unique:D-PWR-006",
+      "pass": true,
+      "detail": "device_templates.json"
+    },
+    {
+      "name": "rule_fields:S-PRI-001",
+      "pass": true,
+      "detail": "system_scenarios.json"
+    },
+    {
+      "name": "rule_unique:S-PRI-001",
+      "pass": true,
+      "detail": "system_scenarios.json"
+    },
+    {
+      "name": "rule_fields:S-PRI-002",
+      "pass": true,
+      "detail": "system_scenarios.json"
+    },
+    {
+      "name": "rule_unique:S-PRI-002",
+      "pass": true,
+      "detail": "system_scenarios.json"
+    },
+    {
+      "name": "rule_fields:S-IMP-001",
+      "pass": true,
+      "detail": "system_scenarios.json"
+    },
+    {
+      "name": "rule_unique:S-IMP-001",
+      "pass": true,
+      "detail": "system_scenarios.json"
+    },
+    {
+      "name": "rule_fields:S-CUR-001",
+      "pass": true,
+      "detail": "system_scenarios.json"
+    },
+    {
+      "name": "rule_unique:S-CUR-001",
+      "pass": true,
+      "detail": "system_scenarios.json"
+    },
+    {
+      "name": "rules_total>=30",
+      "pass": true,
+      "detail": "total=34"
+    },
+    {
+      "name": "case1_spec_pass",
+      "pass": true,
+      "detail": "{\"total\": 8, \"A\": 3, \"B\": 4, \"C\": 1, \"P0\": 6, \"P1\": 1, \"P2\": 1, \"blocked\": 0}"
+    },
+    {
+      "name": "gate_low_confidence_blocks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gate_vague_wording_blocks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gate_duplicate_id_blocks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gate_unknown_cmd_blocks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "compiler_a_count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "compiler_all_commands_bound",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

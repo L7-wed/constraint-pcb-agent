@@ -1,0 +1,212 @@
+{
+  "ok": true,
+  "spec": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case1_mcu_min\\constraints.json",
+  "project": "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+  "doc": "PCB1",
+  "compiled": [
+    {
+      "id": "C-DFM-001",
+      "cmd": "pcb config track",
+      "args": {
+        "name": "copperThickness1oz",
+        "min": 5,
+        "default": 10,
+        "unit": "mil"
+      }
+    },
+    {
+      "id": "C-DFM-003",
+      "cmd": "pcb config via",
+      "args": {
+        "name": "viaSize",
+        "min-outer": 0.5,
+        "min-hole": 0.3,
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "C-DFM-002",
+      "cmd": "pcb config clearance",
+      "args": {
+        "name": "copperThickness1oz",
+        "track-to-track": 5,
+        "unit": "mil"
+      }
+    }
+  ],
+  "skipped_a": [],
+  "deferred": [
+    {
+      "id": "C-PWR-001",
+      "layer": "B",
+      "priority": "P0",
+      "verify_command": "pcb check (width-under-spec) + IPC-2152 计算记录"
+    },
+    {
+      "id": "C-DEC-001",
+      "layer": "B",
+      "priority": "P0",
+      "verify_command": "pcb net-path --through + 距离测量"
+    },
+    {
+      "id": "C-GND-001",
+      "layer": "C",
+      "priority": "P0",
+      "verify_command": "参考平面人工复核 + pcb net-path --through"
+    },
+    {
+      "id": "C-EMI-001",
+      "layer": "B",
+      "priority": "P1",
+      "verify_command": "pcb drc --json + 板边距离测量"
+    },
+    {
+      "id": "C-DFM-004",
+      "layer": "B",
+      "priority": "P2",
+      "verify_command": "pcb check --strict (silkscreen)"
+    }
+  ],
+  "dry_run_commands": [
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "track",
+      "--name",
+      "copperThickness1oz",
+      "--min",
+      "5",
+      "--default",
+      "10",
+      "--unit",
+      "mil",
+      "--dry-run",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ],
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "via",
+      "--name",
+      "viaSize",
+      "--min-outer",
+      "0.5",
+      "--min-hole",
+      "0.3",
+      "--unit",
+      "mm",
+      "--dry-run",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ],
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "clearance",
+      "--name",
+      "copperThickness1oz",
+      "--track-to-track",
+      "5",
+      "--unit",
+      "mil",
+      "--dry-run",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ]
+  ],
+  "write_commands": [
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "track",
+      "--name",
+      "copperThickness1oz",
+      "--min",
+      "5",
+      "--default",
+      "10",
+      "--unit",
+      "mil",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ],
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "via",
+      "--name",
+      "viaSize",
+      "--min-outer",
+      "0.5",
+      "--min-hole",
+      "0.3",
+      "--unit",
+      "mm",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ],
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "clearance",
+      "--name",
+      "copperThickness1oz",
+      "--track-to-track",
+      "5",
+      "--unit",
+      "mil",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ]
+  ],
+  "readback_commands": [
+    [
+      "easyeda",
+      "pcb",
+      "save",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ],
+    [
+      "easyeda",
+      "doc",
+      "reload",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df"
+    ],
+    [
+      "easyeda",
+      "pcb",
+      "config",
+      "get",
+      "--project",
+      "35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+      "--doc",
+      "PCB1"
+    ]
+  ],
+  "dry_run_results": null,
+  "write_results": null,
+  "note": "严格回读必须逐字段比对；禁止放宽数值容差消除 verified:false（参见 bug #258）"
+}

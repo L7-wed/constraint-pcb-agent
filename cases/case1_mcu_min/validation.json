@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "stats": {
+    "total": 8,
+    "A": 3,
+    "B": 4,
+    "C": 1,
+    "P0": 6,
+    "P1": 1,
+    "P2": 1,
+    "blocked": 0
+  },
+  "spec": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case1_mcu_min\\constraints.json"
+}

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "project": "case1_mcu_min",
+  "sourceDocuments": [
+    {"name": "嘉立创 PCB 板工艺要求（制造能力表）", "version": "2026-12-26 获取", "pages": "线路/最小线宽线距、钻孔/最小过孔·焊盘"},
+    {"name": "《嘉立创制造工艺要求》", "version": "2022-03-03", "pages": "§1 孔要求、§2 线路操作"},
+    {"name": "IPC-2221B Generic Standard on Printed Board Design", "version": "November 2012", "pages": "§6.3 Table 6-1 (p.57)"},
+    {"name": "ADI MT-101 Decoupling Techniques (CN)", "version": "公开应用笔记", "pages": "图2"},
+    {"name": "Signal and Power Integrity - Simplified (3rd Ed.)", "version": "Eric Bogatin", "pages": "Appendix A.10, A.81"}
+  ],
+  "constraints": [
+    {
+      "id": "C-DFM-001",
+      "source": "嘉立创 PCB 板工艺要求（制造能力表）2026-12-26 线路/最小线宽线距；嘉立创制造工艺要求 §2 2022-03-03",
+      "scope": "global",
+      "quantified_rule": "1oz 双层板最小线宽 ≥0.127 mm (5 mil)，默认线宽 0.254 mm (10 mil)",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true,
+      "eda_action": {"cmd": "pcb config track", "args": {"name": "copperThickness1oz", "min": 5, "default": 10, "unit": "mil"}}
+    },
+    {
+      "id": "C-DFM-002",
+      "source": "嘉立创制造工艺要求 §2 线路操作 2022-03-03；IPC-2221B §6.3 Table 6-1 (p.57)",
+      "scope": "global",
+      "quantified_rule": "线到线最小间距 ≥0.127 mm (5 mil)，不同电位导体间距 ≥0.13 mm (0–15V A6)",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true,
+      "eda_action": {"cmd": "pcb config clearance", "args": {"name": "copperThickness1oz", "track-to-track": 5, "unit": "mil"}}
+    },
+    {
+      "id": "C-DFM-003",
+      "source": "嘉立创 PCB 板工艺要求（制造能力表）2026-12-26 钻孔/最小过孔·焊盘；嘉立创制造工艺要求 §1 2022-03-03",
+      "scope": "global",
+      "quantified_rule": "过孔外径 ≥0.50 mm、内径 ≥0.30 mm，过孔到线路边 ≥0.20 mm",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config get + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true,
+      "eda_action": {"cmd": "pcb config via", "args": {"name": "viaSize", "min-outer": 0.5, "min-hole": 0.3, "unit": "mm"}}
+    },
+    {
+      "id": "C-PWR-001",
+      "source": "TI SNVA054C / AN1229 载流经验公式 (Revised April 2013)；IPC-2152",
+      "scope": "net:+5V,net:+3V3",
+      "quantified_rule": "1oz 铜电源主回路线宽 ≥0.305 mm (12 mil) 每安培，温升 <30°C 且电流 <5 A",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb check (width-under-spec) + IPC-2152 计算记录",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-DEC-001",
+      "source": "ADI MT-101 图2 (公开应用笔记)；Bogatin Appendix A.84 第3版",
+      "scope": "ref:U1,C3",
+      "quantified_rule": "0.1 µF 去耦电容距 U1 电源引脚 ≤5 mm，且电源路径先经过 C3 再到 U1",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "pcb net-path --through + 距离测量",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-GND-001",
+      "source": "Bogatin, Signal and Power Integrity - Simplified 3rd Ed., Appendix A.10 / A.11",
+      "scope": "net:GND",
+      "quantified_rule": "关键信号下方回流路径宽度 ≥3× 信号线宽，且不得跨越地平面分割",
+      "priority": "P0",
+      "enforce_layer": "C",
+      "verify_command": "参考平面人工复核 + pcb net-path --through",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-EMI-001",
+      "source": "Bogatin, Appendix A.81 第3版；嘉立创 PCB 板工艺要求 2026-12-26 成品/锣边成型",
+      "scope": "global",
+      "quantified_rule": "所有走线距板边 ≥5× 线宽且 ≥0.20 mm，V-CUT 处 ≥0.40 mm",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "pcb drc --json + 板边距离测量",
+      "confidence": 0.95,
+      "human_confirmed": true
+    },
+    {
+      "id": "C-DFM-004",
+      "source": "嘉立创 PCB 板工艺要求（制造能力表）2026-12-26 字符；嘉立创制造工艺要求 §4 2022-03-03",
+      "scope": "global",
+      "quantified_rule": "字符高度 ≥1.0 mm、字粗 ≥0.10 mm，字符到焊盘/阻焊开窗间距 ≥0.15 mm",
+      "priority": "P2",
+      "enforce_layer": "B",
+      "verify_command": "pcb check --strict (silkscreen)",
+      "confidence": 0.98,
+      "human_confirmed": true
+    }
+  ]
+}
