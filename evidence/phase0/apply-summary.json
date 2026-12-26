@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-12-26T14:10:41.471969+00:00",
+  "plan": "C:/Users/lqw42/WorkBuddy/2026-12-26-21-16-28/constraint-pcb-agent/evidence/phase0/plan.json",
+  "net": "VOUT",
+  "layer": 1,
+  "widthMil": 10,
+  "segments": 3,
+  "steps": [
+    {
+      "segment": 0,
+      "result": {
+        "cmd": "easyeda pcb track --x1 516.9 --y1 750 --x2 601.9 --y2 835 --net VOUT --layer 1 --width 10 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_165\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"93119c81-364d-4901-99a9-8cfbc4dc228f\",\n  \"createdAt\": \"2026-12-26T14:10:31.3065217Z\",\n  \"ok\": true,\n  \"result\": {\n    \"end\": {\n      \"x\": 601.9,\n      \"y\": 835\n    },\n    \"layer\": 1,\n    \"lineWidth\": 10,\n    \"net\": \"VOUT\",\n    \"primitiveId\": \"ec7246a3e1c7f6e7\",\n    \"start\": {\n      \"x\": 516.9,\n      \"y\": 750\n    }\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 106,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "end": {
+          "x": 601.9,
+          "y": 835
+        },
+        "layer": 1,
+        "lineWidth": 10,
+        "net": "VOUT",
+        "primitiveId": "ec7246a3e1c7f6e7",
+        "start": {
+          "x": 516.9,
+          "y": 750
+        }
+      }
+    },
+    {
+      "segment": 1,
+      "result": {
+        "cmd": "easyeda pcb track --x1 601.9 --y1 835 --x2 1631.9 --y2 835 --net VOUT --layer 1 --width 10 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_170\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"93119c81-364d-4901-99a9-8cfbc4dc228f\",\n  \"createdAt\": \"2026-12-26T14:10:31.4710029Z\",\n  \"ok\": true,\n  \"result\": {\n    \"end\": {\n      \"x\": 1631.9,\n      \"y\": 835\n    },\n    \"layer\": 1,\n    \"lineWidth\": 10,\n    \"net\": \"VOUT\",\n    \"primitiveId\": \"fa004f4142b6f51a\",\n    \"start\": {\n      \"x\": 601.9,\n      \"y\": 835\n    }\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 109,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "end": {
+          "x": 1631.9,
+          "y": 835
+        },
+        "layer": 1,
+        "lineWidth": 10,
+        "net": "VOUT",
+        "primitiveId": "fa004f4142b6f51a",
+        "start": {
+          "x": 601.9,
+          "y": 835
+        }
+      }
+    },
+    {
+      "segment": 2,
+      "result": {
+        "cmd": "easyeda pcb track --x1 1631.9 --y1 835 --x2 1716.9 --y2 750 --net VOUT --layer 1 --width 10 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_175\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"93119c81-364d-4901-99a9-8cfbc4dc228f\",\n  \"createdAt\": \"2026-12-26T14:10:31.6169929Z\",\n  \"ok\": true,\n  \"result\": {\n    \"end\": {\n      \"x\": 1716.9,\n      \"y\": 750\n    },\n    \"layer\": 1,\n    \"lineWidth\": 10,\n    \"net\": \"VOUT\",\n    \"primitiveId\": \"37c42bf94e515087\",\n    \"start\": {\n      \"x\": 1631.9,\n      \"y\": 835\n    }\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 112,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "end": {
+          "x": 1716.9,
+          "y": 750
+        },
+        "layer": 1,
+        "lineWidth": 10,
+        "net": "VOUT",
+        "primitiveId": "37c42bf94e515087",
+        "start": {
+          "x": 1631.9,
+          "y": 835
+        }
+      }
+    },
+    {
+      "step": "track-lock",
+      "result": {
+        "cmd": "easyeda pcb track-lock --net VOUT --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_180\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"93119c81-364d-4901-99a9-8cfbc4dc228f\",\n  \"createdAt\": \"2026-12-26T14:10:31.8377346Z\",\n  \"ok\": true,\n  \"result\": {\n    \"counts\": {\n      \"arcs\": 0,\n      \"fills\": 0,\n      \"lines\": 3,\n      \"vias\": 0\n    },\n    \"failures\": [],\n    \"locked\": true,\n    \"total\": 3\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 115,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "counts": {
+          "arcs": 0,
+          "fills": 0,
+          "lines": 3,
+          "vias": 0
+        },
+        "failures": [],
+        "locked": true,
+        "total": 3
+      }
+    },
+    {
+      "step": "save",
+      "result": {
+        "cmd": "easyeda pcb save --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_185\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"93119c81-364d-4901-99a9-8cfbc4dc228f\",\n  \"createdAt\": \"2026-12-26T14:10:32.6151902Z\",\n  \"ok\": true,\n  \"result\": {\n    \"saved\": true\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 118,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "saved": true
+      }
+    },
+    {
+      "step": "reload",
+      "result": {
+        "cmd": "easyeda doc reload --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+        "exit_code": 0,
+        "stdout": "✓ reloaded pcb e76e6f18ffc50f0f (saved → closed → reopened)\n",
+        "stderr": ""
+      }
+    },
+    {
+      "step": "track-list",
+      "result": {
+        "cmd": "easyeda pcb track-list --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_203\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"93119c81-364d-4901-99a9-8cfbc4dc228f\",\n  \"createdAt\": \"2026-12-26T14:10:37.0097557Z\",\n  \"ok\": true,\n  \"result\": {\n    \"arcCount\": 0,\n    \"arcs\": [],\n    \"arcsAvailable\": true,\n    \"count\": 3,\n    \"lines\": [\n      {\n        \"endX\": 601.9,\n        \"endY\": 835,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": true,\n        \"net\": \"VOUT\",\n        \"primitiveId\": \"ec7246a3e1c7f6e7\",\n        \"startX\": 516.9,\n        \"startY\": 750\n      },\n      {\n        \"endX\": 1631.9,\n        \"endY\": 835,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": true,\n        \"net\": \"VOUT\",\n        \"primitiveId\": \"fa004f4142b6f51a\",\n        \"startX\": 601.9,\n        \"startY\": 835\n      },\n      {\n        \"endX\": 1716.9,\n        \"endY\": 750,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": true,\n        \"net\": \"VOUT\",\n        \"primitiveId\": \"37c42bf94e515087\",\n        \"startX\": 1631.9,\n        \"startY\": 835\n      }\n    ]\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 128,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "arcCount": 0,
+        "arcs": [],
+        "arcsAvailable": true,
+        "count": 3,
+        "lines": [
+          {
+            "endX": 601.9,
+            "endY": 835,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": true,
+            "net": "VOUT",
+            "primitiveId": "ec7246a3e1c7f6e7",
+            "startX": 516.9,
+            "startY": 750
+          },
+          {
+            "endX": 1631.9,
+            "endY": 835,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": true,
+            "net": "VOUT",
+            "primitiveId": "fa004f4142b6f51a",
+            "startX": 601.9,
+            "startY": 835
+          },
+          {
+            "endX": 1716.9,
+            "endY": 750,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": true,
+            "net": "VOUT",
+            "primitiveId": "37c42bf94e515087",
+            "startX": 1631.9,
+            "startY": 835
+          }
+        ]
+      }
+    },
+    {
+      "step": "drc",
+      "result": {
+        "cmd": "easyeda pcb drc --json --timeout 30 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 1,
+        "stdout": "{\n  \"passed\": false,\n  \"total\": 5,\n  \"counts\": {\n    \"Connection Error\": 4,\n    \"Netlist Error\": 1\n  },\n  \"violations\": [\n    {\n      \"rule\": \"Connection Error\",\n      \"objType\": \"SMD Pad\",\n      \"ruleName\": \"Common\",\n      \"net\": \"GND\",\n      \"x\": 516.93,\n      \"y\": 840.55,\n      \"objs\": [\n        \"f8af357becb9842ae10\"\n      ],\n      \"message\": \"(GND): U1_3 is disconnected from other objects of the same network\",\n      \"globalIndex\": \"err3\"\n    },\n    {\n      \"rule\": \"Connection Error\",\n      \"objType\": \"SMD Pad\",\n      \"ruleName\": \"Common\",\n      \"net\": \"GND\",\n      \"x\": 1716.93,\n      \"y\": 840.55,\n      \"objs\": [\n        \"5f739330ce568b88e10\"\n      ],\n      \"message\": \"(GND): U2_3 is disconnected from other objects of the same network\",\n      \"globalIndex\": \"err4\"\n    },\n    {\n      \"rule\": \"Connection Error\",\n      \"objType\": \"SMD Pad\",\n      \"ruleName\": \"Common\",\n      \"net\": \"VIN\",\n      \"x\": 516.93,\n      \"y\": 659.45,\n      \"objs\": [\n        \"f8af357becb9842ae8\"\n      ],\n      \"message\": \"(VIN): U1_1 is disconnected from other objects of the same network\",\n      \"globalIndex\": \"err1\"\n    },\n    {\n      \"rule\": \"Connection Error\",\n      \"objType\": \"SMD Pad\",\n      \"ruleName\": \"Common\",\n      \"net\": \"VIN\",\n      \"x\": 1716.93,\n      \"y\": 659.45,\n      \"objs\": [\n        \"5f739330ce568b88e8\"\n      ],\n      \"message\": \"(VIN): U2_1 is disconnected from other objects of the same network\",\n      \"globalIndex\": \"err2\"\n    },\n    {\n      \"rule\": \"Netlist Error\",\n      \"objType\": \"Netlist Error\",\n      \"ruleName\": \"Import Changes\",\n      \"objs\": [\n        \"err0\"\n      ],\n      \"message\": \"PCB and schematic netlist does not match. You can click on the rule name \\\"Import Changes\\\" to view the difference.\",\n      \"globalIndex\": \"err0\"\n    }\n  ],\n  \"binding\": {\n    \"boardName\": \"Board1\",\n    \"hint\": \"Netlist Error is often a stale Board binding — verify the schematic UUID matches the open schematic; if not, run `easyeda board rebind --schematic \\u003cuuid\\u003e --pcb \\u003cuuid\\u003e`.\",\n    \"pcbName\": \"PCB1\",\n    \"pcbUuid\": \"e76e6f18ffc50f0f\",\n    \"schematicName\": \"Schematic1\",\n    \"schematicUuid\": \"9dd107c715eb3cee\"\n  },\n  \"nativeResult\": {\n    \"binding\": {\n      \"boardName\": \"Board1\",\n      \"hint\": \"Netlist Error is often a stale Board binding — verify the schematic UUID matches the open schematic; if not, run `easyeda board rebind --schematic \\u003cuuid\\u003e --pcb \\u003cuuid\\u003e`.\",\n      \"pcbName\": \"PCB1\",\n      \"pcbUuid\": \"e76e6f18ffc50f0f\",\n      \"schematicName\": \"Schematic1\",\n      \"schematicUuid\": \"9dd107c715eb3cee\"\n    },\n    \"passed\": false,\n    \"violations\": [\n      {\n        \"count\": 4,\n        \"list\": [\n          {\n            \"count\": 2,\n            \"doNotTranslate\": true,\n            \"list\": [\n              {\n                \"errorObjType\": \"SMD Pad\",\n                \"errorType\": \"Connection Error\",\n                \"explanation\": {\n                  \"errData\": {\n                    \"errorType\": \"No Connection\",\n                    \"globalIndex\": \"err1\",\n                    \"isFree\": false,\n                    \"layerIds\": [\n                      1\n                    ],\n                    \"name\": \"Common\",\n                    \"net\": \"VIN\",\n                    \"obj1\": \"f8af357becb9842ae8\",\n                    \"obj1Suffix\": \"(VIN): U1_1\",\n                    \"obj1Type\": \"SMD Pad\",\n                    \"position\": {\n                      \"x\": 51.6927,\n                      \"y\": 65.945\n                    }\n                  },\n                  \"param\": {\n                    \"obj1\": \"Object 1\",\n                    \"type\": \"ConnectError\"\n                  },\n                  \"str\": \"{obj1} is disconnected from other objects of the same network\"\n                },\n                \"globalIndex\": \"err1\",\n                \"isFree\": false,\n                \"net\": \"VIN\",\n                \"obj1\": {\n                  \"suffix\": \"(VIN): U1_1\",\n                  \"typeName\": \"SMD Pad\"\n                },\n                \"objs\": [\n                  \"f8af357becb9842ae8\"\n                ],\n                \"parentId\": \"DRCTab|_|Errors|_|Connection Error|_|VIN\",\n                \"pos\": {\n                  \"x\": 51.6927,\n                  \"y\": 65.945\n                },\n                \"ruleName\": \"Common\",\n                \"visible\": true\n              },\n              {\n                \"errorObjType\": \"SMD Pad\",\n                \"errorType\": \"Connection Error\",\n                \"explanation\": {\n                  \"errData\": {\n                    \"errorType\": \"No Connection\",\n                    \"globalIndex\": \"err2\",\n                    \"isFree\": false,\n                    \"layerIds\": [\n                      1\n                    ],\n                    \"name\": \"Common\",\n                    \"net\": \"VIN\",\n                    \"obj1\": \"5f739330ce568b88e8\",\n                    \"obj1Suffix\": \"(VIN): U2_1\",\n                    \"obj1Type\": \"SMD Pad\",\n                    \"position\": {\n                      \"x\": 171.6927,\n                      \"y\": 65.945\n                    }\n                  },\n                  \"param\": {\n                    \"obj1\": \"Object 1\",\n                    \"type\": \"ConnectError\"\n                  },\n                  \"str\": \"{obj1} is disconnected from other objects of the same network\"\n                },\n                \"globalIndex\": \"err2\",\n                \"isFree\": false,\n                \"net\": \"VIN\",\n                \"obj1\": {\n                  \"suffix\": \"(VIN): U2_1\",\n                  \"typeName\": \"SMD Pad\"\n                },\n                \"objs\": [\n                  \"5f739330ce568b88e8\"\n                ],\n                \"parentId\": \"DRCTab|_|Errors|_|Connection Error|_|VIN\",\n                \"pos\": {\n                  \"x\": 171.6927,\n                  \"y\": 65.945\n                },\n                \"ruleName\": \"Common\",\n                \"visible\": true\n              }\n            ],\n            \"name\": \"VIN\",\n            \"title\": \"VIN (2)\",\n            \"visible\": true\n          },\n          {\n            \"count\": 2,\n            \"doNotTranslate\": true,\n            \"list\": [\n              {\n                \"errorObjType\": \"SMD Pad\",\n                \"errorType\": \"Connection Error\",\n                \"explanation\": {\n                  \"errData\": {\n                    \"errorType\": \"No Connection\",\n                    \"globalIndex\": \"err3\",\n                    \"isFree\": false,\n                    \"layerIds\": [\n                      1\n                    ],\n                    \"name\": \"Common\",\n                    \"net\": \"GND\",\n                    \"obj1\": \"f8af357becb9842ae10\",\n                    \"obj1Suffix\": \"(GND): U1_3\",\n                    \"obj1Type\": \"SMD Pad\",\n                    \"position\": {\n                      \"x\": 51.6927,\n                      \"y\": 84.055\n                    }\n                  },\n                  \"param\": {\n                    \"obj1\": \"Object 1\",\n                    \"type\": \"ConnectError\"\n                  },\n                  \"str\": \"{obj1} is disconnected from other objects of the same network\"\n                },\n                \"globalIndex\": \"err3\",\n                \"isFree\": false,\n                \"net\": \"GND\",\n                \"obj1\": {\n                  \"suffix\": \"(GND): U1_3\",\n                  \"typeName\": \"SMD Pad\"\n                },\n                \"objs\": [\n                  \"f8af357becb9842ae10\"\n                ],\n                \"parentId\": \"DRCTab|_|Errors|_|Connection Error|_|GND\",\n                \"pos\": {\n                  \"x\": 51.6927,\n                  \"y\": 84.055\n                },\n                \"ruleName\": \"Common\",\n                \"visible\": true\n              },\n              {\n                \"errorObjType\": \"SMD Pad\",\n                \"errorType\": \"Connection Error\",\n                \"explanation\": {\n                  \"errData\": {\n                    \"errorType\": \"No Connection\",\n                    \"globalIndex\": \"err4\",\n                    \"isFree\": false,\n                    \"layerIds\": [\n                      1\n                    ],\n                    \"name\": \"Common\",\n                    \"net\": \"GND\",\n                    \"obj1\": \"5f739330ce568b88e10\",\n                    \"obj1Suffix\": \"(GND): U2_3\",\n                    \"obj1Type\": \"SMD Pad\",\n                    \"position\": {\n                      \"x\": 171.6927,\n                      \"y\": 84.055\n                    }\n                  },\n                  \"param\": {\n                    \"obj1\": \"Object 1\",\n                    \"type\": \"ConnectError\"\n                  },\n                  \"str\": \"{obj1} is disconnected from other objects of the same network\"\n                },\n                \"globalIndex\": \"err4\",\n                \"isFree\": false,\n                \"net\": \"GND\",\n                \"obj1\": {\n                  \"suffix\": \"(GND): U2_3\",\n                  \"typeName\": \"SMD Pad\"\n                },\n                \"objs\": [\n                  \"5f739330ce568b88e10\"\n                ],\n                \"parentId\": \"DRCTab|_|Errors|_|Connection Error|_|GND\",\n                \"pos\": {\n                  \"x\": 171.6927,\n                  \"y\": 84.055\n                },\n                \"ruleName\": \"Common\",\n                \"visible\": true\n              }\n            ],\n            \"name\": \"GND\",\n            \"title\": \"GND (2)\",\n            \"visible\": true\n          }\n        ],\n        \"name\": \"Connection Error\",\n        \"title\": [\n          \"Connection Error\",\n          \"(4)\"\n        ],\n        \"visible\": true\n      },\n      {\n        \"count\": 1,\n        \"list\": [\n          {\n            \"count\": 1,\n            \"list\": [\n              {\n                \"errorObjType\": \"Netlist Error\",\n                \"errorType\": \"Netlist Error\",\n                \"explanation\": {\n                  \"param\": {},\n                  \"str\": \"PCB and schematic netlist does not match. You can click on the rule name \\\"Import Changes\\\" to view the difference.\"\n                },\n                \"globalIndex\": \"err0\",\n                \"obj1\": {\n                  \"suffix\": \"\",\n                  \"typeName\": \"Schematic Netlist\"\n                },\n                \"obj2\": {\n                  \"suffix\": \"\",\n                  \"typeName\": \"PCB Netlist\"\n                },\n                \"objs\": [\n                  \"err0\"\n                ],\n                \"parentId\": \"DRCTab|_|Errors|_|Netlist Error|_|Netlist Error\",\n                \"ruleName\": \"Import Changes\",\n                \"ruleTypeName\": \"Import Changes\",\n                \"visible\": true\n              }\n            ],\n            \"name\": \"Netlist Error\",\n            \"title\": [\n              \"Netlist Error\",\n              \"(1)\"\n            ],\n            \"visible\": true\n          }\n        ],\n        \"name\": \"Netlist Error\",\n        \"title\": [\n          \"Netlist Error\",\n          \"(1)\"\n        ],\n        \"visible\": true\n      }\n    ]\n  }\n}\n",
+        "stderr": "pcb drc: native verdict failed; inspect the returned violations\n"
+      },
+      "ok": null,
+      "result_summary": null
+    },
+    {
+      "step": "net-path",
+      "result": {
+        "cmd": "easyeda pcb net-path --from U1.2 --to U2.2 --net VOUT --layer 1 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "PCB net path: PASS  net=VOUT  U1.2 -> U2.2\nscope: placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded\nrequested layer: TOP(1) (physical vias excluded)\nlayers: TOP(1); sequence: TOP(1); widths: 10mil; vias: 0; copper primitives: 3; length: 1270.4163mil; turns: 2\nleg 1 PASS  U1.2 -> U2.2  layers=TOP(1) widths=10mil vias=0 length=1270.4163mil turns=2\n  PAD   U1.2         L1 @ (516.90, 750.00)\n  TRACK ec7246a3e1c7f6e7 L1 10.00mil (516.90, 750.00) -> (601.90, 835.00)\n  TRACK fa004f4142b6f51a L1 10.00mil (601.90, 835.00) -> (1631.90, 835.00)\n  TRACK 37c42bf94e515087 L1 10.00mil (1631.90, 835.00) -> (1716.90, 750.00)\n  PAD   U2.2         L1 @ (1716.90, 750.00)\nlimit: does not infer connectivity through copper pours, filled regions, or PLANE layers\nlimit: arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown\nlimit: rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them\nlimit: --layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded\n",
+        "stderr": ""
+      }
+    }
+  ]
+}

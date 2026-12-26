@@ -38,6 +38,14 @@
 
 `pcb autoroute --help` 显示支持 `--router '<dsn→ses command> {in} {out}'`（或 `FREEROUTING_CMD`），即官方导出 Specctra DSN、运行外部引擎、导入 SES 并执行 DRC。已知限制：`getDsnFile` 会丢弃禁布区，因此该通道适合作为第二阶段可选落地路径，首版仍以 `route solve/check` + typed action 写回为准。
 
+## 5.5 候选路径写回与持久化举证（通过）
+
+`scripts/apply_plan.py` 读取 `plan.json`，逐段调用 `pcb track` 写回 3 段铜（`VOUT`、TOP 层、10 mil），再 `pcb track-lock --net VOUT`、`save → doc reload`，采集 `track-list`、`pcb drc --json`、`pcb net-path` → `apply-summary.json`。
+
+- `track-list` 回读：3 条线全部 `locked:true`，坐标与 `plan.json` 的 4 个路径点逐段一致。
+- `pcb net-path --from U1.2 --to U2.2 --net VOUT --layer 1`：**PASS**，TOP 层、10 mil、0 过孔、3 段铜、长度 `1270.4163 mil`、2 转折，与 `plan.json` 的 `1270.4163 mil / bends=2` 完全吻合。
+- `pcb drc --json`：5 项违规，全部为 `Connection Error`（4 项，VIN/GND 未布线）与 `Netlist Error`（1 项，空原理图网表对账）；**没有间距、线宽或短路违规**，说明求解路径本身满足原生 DRC。
+
 ## 6. 第 0 阶段结论
 
 | 能力 | 结论 |
@@ -46,7 +54,8 @@
 | 规则基线读取与严格回读 | 通过（基线已冻结） |
 | 系统预设转自定义配置 | **严格判定失败**（bug #258 浮点尾差），需在专用夹具上初始化 |
 | 规则恢复 | 数值通过，配置名不可还原 |
-| 板快照与求解器链路 | 通过 |
-| 候选路径 typed 写回与持久化 | 待第 0.5 阶段验证 |
+| 板快照与离线求解 / 独立复验 | 通过 |
+| 候选路径 typed 写回与持久化 | 通过 |
+| 原生连通证明与 DRC 归因 | 通过 |
 
-下一步：把 `plan.json` 候选路径转成 typed action 写回测试板，执行 `save → doc reload → fresh readback → pcb drc --json`，验证写回与持久化闭环。
+第 0 阶段全部核心链路打通，具备进入主链路开发（约束提取 → 规范表编译 → AI 策略 + 求解器调度 → 逐项举证）的条件。

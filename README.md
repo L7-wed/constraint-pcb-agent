@@ -19,6 +19,11 @@
 # 第 0 阶段：只读能力探针，输出真实证据 JSON
 python3 scripts/phase0_probe.py --out evidence/phase0/probe.json
 
+# 求解候选路径写回工程并采集持久化与连通证据
+python3 scripts/apply_plan.py --plan evidence/phase0/plan.json \
+  --project <工程UUID> --doc PCB1 --from U1.2 --to U2.2 \
+  --out evidence/phase0/apply-summary.json
+
 # 约束规范表 Schema 校验（待接入提取脚本后启用）
 python3 scripts/validate_spec.py --spec cases/case1_mcu_min/constraints.json
 ```
