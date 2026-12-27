@@ -13,7 +13,7 @@
 
 ### 0:00–0:40 问题与定位（口播，不操作）
 - 一句话：「AI 直接画 PCB 容易把工程约束丢掉；我们把约束做成可编译、可举证的规范表。」
-- 镜头给 `README.md` 的三层架构表与 `rules/README.md` 的出处清单，说明 34 条规则都带标准编号/章节/版本。
+- 镜头给 `README.md` 的三层架构表与 `rules/README.md`、`rules/INDEX.md`，说明 127 条规则按七大工程域排布，每条都带标准编号/章节/版本与适用条件。
 - 明确说清边界：Solver 算几何，AI 只做策略，项目不声称「零错误」。
 
 ### 0:40–1:40 真实输入与硬门禁（操作）
@@ -79,7 +79,7 @@ python3 scripts/run_case.py --case case3_smartcar_camera \
 - 再打开 `case1-strategy.json` 的 `rip_up_order` 与 `iteration_policy`，说明「失败按优先级逆序重排、不拆已锁定 P0 铜、最多 4 轮、不收敛输出人工介入清单」。
 
 ### 7:00–7:30 收尾
-- 跑 `python3 scripts/test_pipeline.py`，拍到 114 项断言全通过。
+- 跑 `python3 scripts/check_rules.py --write-index` 与 `python3 scripts/test_pipeline.py`，拍到 127 条规则校验通过、429 项断言全通过。
 - 口播总结：规范表可编译、求解可独立复验、写回可严格回读、违规可量化收敛、异常可阻断留痕。
 - 给出仓库地址与连续 Commit 记录（画面切到 GitHub 提交历史）。
 

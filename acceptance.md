@@ -11,7 +11,7 @@
 | A7 | 规范表门禁 | 100% 条目带来源/量化值/优先级/置信度/验证命令 | `scripts/validate_spec.py` | `cases/*/validation.json`、`schema/constraint_spec.schema.json` | **通过**（3 案例 31 条全通过硬门禁；4 个负例阻断测试） |
 | A8 | P0 约束逐项举证 | 每条 P0 约束有对应机器证据或明确标人工复核 | `scripts/verify_evidence.py` | `evidence/phase1/case1-verification.json` | **通过**（8 条：3 machine_verified / 4 machine_measured / 1 human_review_required / 0 evidence_missing；P0 机器证据率 83.33%） |
 | A9 | 3 个可运行测试案例 | 输入、命令、预期结果齐备且可复现 | `scripts/run_case.py` | `cases/*/README.md`、`evidence/<case>/run-report.json` | **通过**（3 案例各 11 步、3 个求解请求全部 solve+check 通过；在线与离线两档） |
-| A10 | 离线流水线自检 | 全绿、含负例阻断 | `scripts/test_pipeline.py` | `evidence/phase1/pipeline-tests.json` | **通过**（114 项断言全通过） |
+| A10 | 离线流水线自检 | 全绿、含负例阻断 | `scripts/test_pipeline.py` | `evidence/phase1/pipeline-tests.json` | **通过**（429 项断言全通过） |
 | A11 | AI 策略层坐标红线 | 策略产物不含任何坐标字段 | `scripts/strategy.py` 自检 | `evidence/phase1/case1-strategy.json` | **通过**（`no_coordinate_leak=true`） |
 | A12 | DRC 违规可量化收敛 | 写回前后原始 DRC 日志可比对 | `pcb drc --json` | `evidence/phase1/case1-drc.json`、`case1-drc-final.json` | **通过**（5 项 → 1 项，Connection Error 4 → 0；剩余 Netlist Error 属夹具局限） |
 | A13 | 对照实验 | 2×2 析因 + 官方自动布线基线，各跑 3 次取均值 | 原始日志与统计表 | `docs/experiment.md`、`evidence/benchmark/` | 设计已定稿，**待执行** |

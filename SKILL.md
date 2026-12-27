@@ -52,9 +52,9 @@ description: 面向嘉立创 EDA Pro 的约束驱动型 PCB 质量管控 Agent S
 ## 目录
 
 - `schema/` 约束规范表 JSON Schema
-- `rules/` 分层规则库（通用层 / 器件层 / 系统层）
-- `scripts/` 9 个脚本：探针、校验、编译、策略、写回、举证、自检、一键运行
+- `rules/` 七域普遍性规则库 127 条（制造/电气/SI/电源热/器件模板/DFT/系统方法），含 `INDEX.md` 速查表与 `sources.json` 资料总表
+- `scripts/` 10 个脚本：规则库校验、探针、校验、编译、策略、写回、举证、自检、一键运行
 - `cases/` 3 个可运行测试案例（规范表 + 真实板快照 + README + 校验/编译报告）
 - `evidence/phase0`、`evidence/phase1`、`evidence/<case>/` 真实运行日志与原始 JSON
 - `docs/demo-script.md` 演示视频脚本、`docs/experiment.md` 对照实验设计
-- `acceptance.md` 目标验收表、`HANDOFF.md` 完整交接信息
+- `acceptance.md` 目标验收表

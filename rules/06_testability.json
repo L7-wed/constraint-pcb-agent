@@ -1,0 +1,79 @@
+{
+  "layer": "general",
+  "domain": "06_testability",
+  "title": "可测试性（DFT）",
+  "description": "IPC-2221B §3.6.3/§3.6.5.1 与 IPC-SM-782A §5.3 提炼的在线测试/边界扫描/探针焊盘量化约束。",
+  "rule_count": 5,
+  "rules": [
+    {
+      "id": "DFT-001",
+      "title": "ICT 测试焊盘直径",
+      "topic": "可测试性",
+      "source": "IPC-2221B §3.6.5.1(a) (p.16), November 2012",
+      "scope": "专用探针测试焊盘",
+      "applicability": "针床在线测试；板面积 <7700 mm² 可放宽",
+      "quantified_rule": "专用探针焊盘直径 ≥0.9 mm；板面积 <7700 mm² 时可采用 0.6 mm 测试焊盘",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "测试点尺寸测量 + 人工复核",
+      "confidence": 0.94,
+      "human_confirmed": true
+    },
+    {
+      "id": "DFT-002",
+      "title": "测试点周围禁布净空",
+      "topic": "可测试性",
+      "source": "IPC-2221B §3.6.5.1(b)(c)(d) (p.16), November 2012",
+      "scope": "探针测试点周围元件",
+      "applicability": "单面/双面针床夹具",
+      "quantified_rule": "探针点净空 ≥相邻元件高度的 80%，且 0.6 mm ≤ 净空 ≤ 5.0 mm；探针侧元件高度 ≤5.7 mm；高元件距测试焊盘 ≥5.0 mm；板边 3.0 mm 内不得放置元件或测试焊盘",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "测试点邻域距离测量 + 人工复核",
+      "confidence": 0.93,
+      "human_confirmed": true
+    },
+    {
+      "id": "DFT-003",
+      "title": "测试点覆盖与表面处理",
+      "topic": "可测试性",
+      "source": "IPC-2221B §3.6.5.1(e)(f)(g)(k) (p.16), November 2012",
+      "scope": "测试点位置与涂层",
+      "applicability": "所有需 ICT 的节点",
+      "quantified_rule": "探针区须镀锡或覆导电防氧化层，测试焊盘不得覆盖阻焊与丝印；应探测试焊盘/过孔而非无引线元件端头；尽量将测试点引至背面单侧探测；每个两器件以上节点应提供测试焊盘（采用边界扫描可减少数量）",
+      "priority": "P1",
+      "enforce_layer": "C",
+      "verify_command": "测试点清单与布局人工复核",
+      "confidence": 0.92,
+      "human_confirmed": true
+    },
+    {
+      "id": "DFT-004",
+      "title": "测试点网栅与均匀分布",
+      "topic": "可测试性",
+      "source": "IPC-2221B §3.6.5.1(h)(i)(j) (p.16), November 2012",
+      "scope": "测试点布局",
+      "applicability": "针床夹具设计",
+      "quantified_rule": "测试焊盘尽量布置在 2.5 mm 孔距网栅上；不得依赖镀金板边金手指作测试点；测试焊盘应均匀分布于板面，避免集中造成板弯曲与真空密封不良",
+      "priority": "P2",
+      "enforce_layer": "B",
+      "verify_command": "测试点坐标网格检查 + 人工复核",
+      "confidence": 0.9,
+      "human_confirmed": true
+    },
+    {
+      "id": "DFT-005",
+      "title": "边界扫描与不可达信号",
+      "topic": "可测试性",
+      "source": "IPC-2221B §3.6.3 / §3.6.5.1(k) (p.13, 16), November 2012",
+      "scope": "无法物理探测的节点",
+      "applicability": "细间距/BGA 等不可达节点",
+      "quantified_rule": "物理探针不可达时应采用 IEEE 1149 边界扫描提供虚拟在线测试；未采用边界扫描时建议每个信号在板上留有可探测焊盘，且尽量布置在背面网格上",
+      "priority": "P2",
+      "enforce_layer": "C",
+      "verify_command": "DFT 策略人工复核",
+      "confidence": 0.88,
+      "human_confirmed": true
+    }
+  ]
+}

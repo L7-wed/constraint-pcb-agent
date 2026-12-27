@@ -1,353 +1,1928 @@
 {
   "ok": true,
-  "passed": 114,
+  "passed": 429,
   "failed": 0,
-  "total": 114,
+  "total": 429,
   "results": [
     {
-      "name": "rule_fields:G-DFM-001",
+      "name": "rules_domain_files==7",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json,02_electrical_safety.json,03_signal_integrity.json,04_power_thermal.json,05_device_templates.json,06_testability.json,07_system_method.json"
     },
     {
-      "name": "rule_unique:G-DFM-001",
+      "name": "rule_fields:FAB-001",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-DFM-002",
+      "name": "rule_unique:FAB-001",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-DFM-002",
+      "name": "rule_applicability:FAB-001",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-DFM-003",
+      "name": "rule_fields:FAB-002",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-DFM-003",
+      "name": "rule_unique:FAB-002",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-DFM-004",
+      "name": "rule_applicability:FAB-002",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-DFM-004",
+      "name": "rule_fields:FAB-003",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-DFM-005",
+      "name": "rule_unique:FAB-003",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-DFM-005",
+      "name": "rule_applicability:FAB-003",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-DFM-006",
+      "name": "rule_fields:FAB-004",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-DFM-006",
+      "name": "rule_unique:FAB-004",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-DFM-007",
+      "name": "rule_applicability:FAB-004",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-DFM-007",
+      "name": "rule_fields:FAB-005",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-DFM-008",
+      "name": "rule_unique:FAB-005",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-DFM-008",
+      "name": "rule_applicability:FAB-005",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-DFM-009",
+      "name": "rule_fields:FAB-006",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-DFM-009",
+      "name": "rule_unique:FAB-006",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-DFM-010",
+      "name": "rule_applicability:FAB-006",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-DFM-010",
+      "name": "rule_fields:FAB-007",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-DFM-011",
+      "name": "rule_unique:FAB-007",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-DFM-011",
+      "name": "rule_applicability:FAB-007",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-DFM-012",
+      "name": "rule_fields:FAB-008",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-DFM-012",
+      "name": "rule_unique:FAB-008",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-DFM-013",
+      "name": "rule_applicability:FAB-008",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-DFM-013",
+      "name": "rule_fields:FAB-009",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-SI-001",
+      "name": "rule_unique:FAB-009",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-SI-001",
+      "name": "rule_applicability:FAB-009",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-SI-002",
+      "name": "rule_fields:FAB-010",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-SI-002",
+      "name": "rule_unique:FAB-010",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-SI-003",
+      "name": "rule_applicability:FAB-010",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-SI-003",
+      "name": "rule_fields:FAB-011",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-SI-004",
+      "name": "rule_unique:FAB-011",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-SI-004",
+      "name": "rule_applicability:FAB-011",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-SI-005",
+      "name": "rule_fields:FAB-012",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-SI-005",
+      "name": "rule_unique:FAB-012",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-SI-006",
+      "name": "rule_applicability:FAB-012",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-SI-006",
+      "name": "rule_fields:FAB-013",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:G-SI-007",
+      "name": "rule_unique:FAB-013",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:G-SI-007",
+      "name": "rule_applicability:FAB-013",
       "pass": true,
-      "detail": "general_dfm.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:D-DEC-001",
+      "name": "rule_fields:FAB-014",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:D-DEC-001",
+      "name": "rule_unique:FAB-014",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:D-DEC-002",
+      "name": "rule_applicability:FAB-014",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:D-DEC-002",
+      "name": "rule_fields:FAB-015",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:D-DEC-003",
+      "name": "rule_unique:FAB-015",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:D-DEC-003",
+      "name": "rule_applicability:FAB-015",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:D-GND-001",
+      "name": "rule_fields:FAB-016",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:D-GND-001",
+      "name": "rule_unique:FAB-016",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:D-PWR-001",
+      "name": "rule_applicability:FAB-016",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:D-PWR-001",
+      "name": "rule_fields:FAB-017",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:D-PWR-002",
+      "name": "rule_unique:FAB-017",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:D-PWR-002",
+      "name": "rule_applicability:FAB-017",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:D-PWR-003",
+      "name": "rule_fields:FAB-018",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:D-PWR-003",
+      "name": "rule_unique:FAB-018",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:D-PWR-004",
+      "name": "rule_applicability:FAB-018",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:D-PWR-004",
+      "name": "rule_fields:FAB-019",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:D-PWR-005",
+      "name": "rule_unique:FAB-019",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:D-PWR-005",
+      "name": "rule_applicability:FAB-019",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:D-PWR-006",
+      "name": "rule_fields:FAB-020",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:D-PWR-006",
+      "name": "rule_unique:FAB-020",
       "pass": true,
-      "detail": "device_templates.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:S-PRI-001",
+      "name": "rule_applicability:FAB-020",
       "pass": true,
-      "detail": "system_scenarios.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:S-PRI-001",
+      "name": "rule_fields:FAB-021",
       "pass": true,
-      "detail": "system_scenarios.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:S-PRI-002",
+      "name": "rule_unique:FAB-021",
       "pass": true,
-      "detail": "system_scenarios.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:S-PRI-002",
+      "name": "rule_applicability:FAB-021",
       "pass": true,
-      "detail": "system_scenarios.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:S-IMP-001",
+      "name": "rule_fields:FAB-022",
       "pass": true,
-      "detail": "system_scenarios.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:S-IMP-001",
+      "name": "rule_unique:FAB-022",
       "pass": true,
-      "detail": "system_scenarios.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_fields:S-CUR-001",
+      "name": "rule_applicability:FAB-022",
       "pass": true,
-      "detail": "system_scenarios.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rule_unique:S-CUR-001",
+      "name": "rule_fields:FAB-023",
       "pass": true,
-      "detail": "system_scenarios.json"
+      "detail": "01_fabrication.json"
     },
     {
-      "name": "rules_total>=30",
+      "name": "rule_unique:FAB-023",
       "pass": true,
-      "detail": "total=34"
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-023",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-024",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-024",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-024",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-025",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-025",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-025",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-026",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-026",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-026",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-027",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-027",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-027",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-028",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-028",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-028",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-029",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-029",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-029",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-030",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-030",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-030",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-031",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-031",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-031",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-032",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-032",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-032",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-033",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-033",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-033",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-034",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-034",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-034",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-035",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-035",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-035",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-036",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-036",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-036",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-037",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-037",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-037",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-038",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-038",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-038",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:FAB-039",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_unique:FAB-039",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_applicability:FAB-039",
+      "pass": true,
+      "detail": "01_fabrication.json"
+    },
+    {
+      "name": "rule_fields:ELE-001",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_unique:ELE-001",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_applicability:ELE-001",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_fields:ELE-002",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_unique:ELE-002",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_applicability:ELE-002",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_fields:ELE-003",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_unique:ELE-003",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_applicability:ELE-003",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_fields:ELE-004",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_unique:ELE-004",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_applicability:ELE-004",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_fields:ELE-005",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_unique:ELE-005",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_applicability:ELE-005",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_fields:ELE-006",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_unique:ELE-006",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_applicability:ELE-006",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_fields:ELE-007",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_unique:ELE-007",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_applicability:ELE-007",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_fields:ELE-008",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_unique:ELE-008",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_applicability:ELE-008",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_fields:ELE-009",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_unique:ELE-009",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_applicability:ELE-009",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_fields:ELE-010",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_unique:ELE-010",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_applicability:ELE-010",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_fields:ELE-011",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_unique:ELE-011",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_applicability:ELE-011",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_fields:ELE-012",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_unique:ELE-012",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_applicability:ELE-012",
+      "pass": true,
+      "detail": "02_electrical_safety.json"
+    },
+    {
+      "name": "rule_fields:SI-001",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-001",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-001",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-002",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-002",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-002",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-003",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-003",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-003",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-004",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-004",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-004",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-005",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-005",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-005",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-006",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-006",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-006",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-007",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-007",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-007",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-008",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-008",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-008",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-009",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-009",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-009",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-010",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-010",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-010",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-011",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-011",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-011",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-012",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-012",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-012",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-013",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-013",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-013",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-014",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-014",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-014",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-015",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-015",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-015",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-016",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-016",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-016",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-017",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-017",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-017",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-018",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-018",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-018",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-019",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-019",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-019",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-020",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-020",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-020",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-021",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-021",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-021",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-022",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-022",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-022",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:SI-023",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_unique:SI-023",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_applicability:SI-023",
+      "pass": true,
+      "detail": "03_signal_integrity.json"
+    },
+    {
+      "name": "rule_fields:PWR-001",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-001",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-001",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-002",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-002",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-002",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-003",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-003",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-003",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-004",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-004",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-004",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-005",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-005",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-005",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-006",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-006",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-006",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-007",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-007",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-007",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-008",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-008",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-008",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-009",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-009",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-009",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-010",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-010",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-010",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-011",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-011",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-011",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-012",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-012",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-012",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-013",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-013",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-013",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-014",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-014",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-014",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-015",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-015",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-015",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-016",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-016",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-016",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-017",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-017",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-017",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:PWR-018",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_unique:PWR-018",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_applicability:PWR-018",
+      "pass": true,
+      "detail": "04_power_thermal.json"
+    },
+    {
+      "name": "rule_fields:DEV-001",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-001",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-001",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-002",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-002",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-002",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-003",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-003",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-003",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-004",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-004",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-004",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-005",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-005",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-005",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-006",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-006",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-006",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-007",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-007",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-007",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-008",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-008",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-008",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-009",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-009",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-009",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-010",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-010",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-010",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-011",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-011",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-011",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-012",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-012",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-012",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-013",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-013",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-013",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-014",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-014",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-014",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-015",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-015",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-015",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-016",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-016",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-016",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-017",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-017",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-017",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-018",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-018",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-018",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-019",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-019",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-019",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DEV-020",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_unique:DEV-020",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_applicability:DEV-020",
+      "pass": true,
+      "detail": "05_device_templates.json"
+    },
+    {
+      "name": "rule_fields:DFT-001",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_unique:DFT-001",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_applicability:DFT-001",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_fields:DFT-002",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_unique:DFT-002",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_applicability:DFT-002",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_fields:DFT-003",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_unique:DFT-003",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_applicability:DFT-003",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_fields:DFT-004",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_unique:DFT-004",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_applicability:DFT-004",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_fields:DFT-005",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_unique:DFT-005",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_applicability:DFT-005",
+      "pass": true,
+      "detail": "06_testability.json"
+    },
+    {
+      "name": "rule_fields:SYS-001",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_unique:SYS-001",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_applicability:SYS-001",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_fields:SYS-002",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_unique:SYS-002",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_applicability:SYS-002",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_fields:SYS-003",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_unique:SYS-003",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_applicability:SYS-003",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_fields:SYS-004",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_unique:SYS-004",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_applicability:SYS-004",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_fields:SYS-005",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_unique:SYS-005",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_applicability:SYS-005",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_fields:SYS-006",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_unique:SYS-006",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_applicability:SYS-006",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_fields:SYS-007",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_unique:SYS-007",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_applicability:SYS-007",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_fields:SYS-008",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_unique:SYS-008",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_applicability:SYS-008",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_fields:SYS-009",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_unique:SYS-009",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_applicability:SYS-009",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_fields:SYS-010",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_unique:SYS-010",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rule_applicability:SYS-010",
+      "pass": true,
+      "detail": "07_system_method.json"
+    },
+    {
+      "name": "rules_total>=100",
+      "pass": true,
+      "detail": "total=127"
+    },
+    {
+      "name": "rules_sources_index_exists",
+      "pass": true,
+      "detail": ""
     },
     {
       "name": "case1_spec_pass",

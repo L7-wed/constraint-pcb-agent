@@ -11,3 +11,9 @@ output/
 __pycache__/
 *.pyc
 .DS_Store
+
+# 交接日志含工程 UUID、本机路径与协作信息，仅保存在用户本机 handover 目录，禁止上传公开仓库
+HANDOFF.md
+*HANDOFF*
+*交接日志*
+handover/

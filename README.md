@@ -80,7 +80,10 @@ python3 scripts/verify_evidence.py --spec cases/case1_mcu_min/constraints.json \
   --net-path evidence/phase1/apply-VIN.json \
   --out evidence/phase1/case1-verification.json
 
-# 离线流水线自检（114 项断言）
+# 规则库完整性与索引生成（127 条 / 7 域）
+python3 scripts/check_rules.py --write-index
+
+# 离线流水线自检（429 项断言）
 python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
 ```
 
@@ -103,7 +106,7 @@ python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
 | 写回与连通 | `net-path` 对 GND（U1.3→U2.3）与 VIN（U1.1→U2.1）均 PASS |
 | DRC 收敛 | 写回前 5 项违规（4× Connection Error + 1× Netlist Error）→ 写回后 1 项（仅 Netlist Error），**4 个断连违规全部消除** |
 | 逐条举证 | 8 条约束：3 `machine_verified`、4 `machine_measured`、1 `human_review_required`、0 `evidence_missing`；P0 机器证据率 83.33% |
-| 离线自检 | 114 项断言全通过，含 4 个负例阻断测试 |
+| 离线自检 | 429 项断言全通过，含 4 个负例阻断测试 |
 
 > 剩余 1 项 Netlist Error 来自测试夹具直接在 PCB 上加器件、未同步原理图，属夹具局限，如实保留不做掩盖。
 
@@ -113,14 +116,13 @@ python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
 | --- | --- |
 | `SKILL.md` | Skill 入口与完整 Workflow（含运行时资料收集第 0 步） |
 | `schema/constraint_spec.schema.json` | 规范表数据契约 |
-| `rules/` | 三层普遍性规则库 34 条，每条带出处；`rules/README.md` 为资料清单与版权说明 |
-| `scripts/` | 校验、编译、策略、写回、举证、自检、一键运行共 9 个脚本 |
+| `rules/` | 七域普遍性规则库 127 条，每条带出处与适用条件；`rules/README.md` 为结构说明，`rules/INDEX.md` 为全量速查表，`rules/sources.json` 为资料总表 |
+| `scripts/` | 规则库校验、校验、编译、策略、写回、举证、自检、一键运行共 10 个脚本 |
 | `cases/` | 3 个可运行案例（规范表 + 板快照 + 校验报告 + 编译计划） |
 | `evidence/phase0/` | 第 0 阶段真机能力验证与 `REPORT.md` |
 | `evidence/phase1/` | 案例 1 在线实测完整举证（规则注入、策略、求解、写回、DRC 收敛、逐条举证） |
 | `evidence/<case>/` | 三案例离线复现报告与求解证据 |
 | `acceptance.md` | 目标验收表 |
-| `HANDOFF.md` | 完整交接信息（换人或换 AI 接手先看这份） |
 | `docs/demo-script.md` | 演示视频脚本（含异常场景） |
 | `docs/experiment.md` | 2×2 对照实验设计 |
 

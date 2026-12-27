@@ -1,0 +1,154 @@
+{
+  "description": "规则库资料总表：只记录标准编号/文档名、版本与引用范围，不收录第三方全文（版权边界）。",
+  "source_count": 13,
+  "sources": [
+    {
+      "id": "S01",
+      "name": "JLCPCB Capability(Two Layers Board)",
+      "version": "EDA 4.1.60 实测基线 2026-12-26",
+      "file": "evidence/phase0/config-before.json",
+      "used_by": [
+        "FAB-001"
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "嘉立创 PCB 板工艺要求（制造能力表）",
+      "version": "下单平台现行能力表，2026-12-26 获取",
+      "file": "docs/process/嘉立创pcb工艺要求.pdf（本地，不进仓库）",
+      "used_by": [
+        "FAB-002",
+        "FAB-003",
+        "FAB-004",
+        "FAB-005",
+        "FAB-006",
+        "FAB-007",
+        "FAB-008",
+        "FAB-009"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "《嘉立创制造工艺要求》",
+      "version": "2022-03-03 嘉立创公告",
+      "file": "docs/process/《嘉立创制造工艺要求》.pdf（本地，不进仓库）",
+      "used_by": [
+        "FAB-002",
+        "FAB-003",
+        "FAB-004",
+        "FAB-006",
+        "FAB-007",
+        "FAB-008",
+        "FAB-009"
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "IPC-2221B Generic Standard on Printed Board Design",
+      "version": "November 2012",
+      "file": "本地学习资料，不进仓库",
+      "used_by": [
+        "FAB-010~FAB-027",
+        "ELE-001~ELE-012",
+        "PWR-006",
+        "PWR-015",
+        "DEV-020",
+        "DFT-001~DFT-005",
+        "SYS-003"
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "IPC-A-600H Acceptability of Printed Boards",
+      "version": "April 2010",
+      "file": "本地学习资料，不进仓库",
+      "used_by": [
+        "FAB-028~FAB-039"
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "Signal and Power Integrity - Simplified (3rd Ed.), Eric Bogatin",
+      "version": "第 3 版（EPUB/PDF 双版本核对）",
+      "file": "本地学习资料，不进仓库",
+      "used_by": [
+        "SI-001~SI-023",
+        "PWR-001~PWR-005",
+        "SYS-003"
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "ADI MT-101 Decoupling Techniques (CN)",
+      "version": "公开应用笔记",
+      "file": "docs/appnotes/ADI_MT-101_DecouplingTechniques_cn.pdf",
+      "used_by": [
+        "DEV-001",
+        "DEV-002",
+        "PWR-017",
+        "PWR-018"
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "ADI MT-031 Grounding Data Converters (CN)",
+      "version": "公开应用笔记",
+      "file": "docs/appnotes/ADI_MT-031_GroundingDataConverters_cn.pdf",
+      "used_by": [
+        "DEV-001",
+        "DEV-003~DEV-007"
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "TI SNVA021C (AN-1149) Layout Guidelines for Switching Power Supplies",
+      "version": "October 1999, Revised April 2013",
+      "file": "docs/appnotes/TI_SNVA021C_SwitchingSupplyLayout.pdf",
+      "used_by": [
+        "DEV-008~DEV-010",
+        "PWR-007",
+        "PWR-016"
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "TI SNVA054C (AN1229) SIMPLE SWITCHER PCB Layout Guidelines",
+      "version": "June 2002, Revised April 2013",
+      "file": "docs/appnotes/TI_SNVA054C_AN1229_PCBLayout.pdf",
+      "used_by": [
+        "DEV-011~DEV-014",
+        "PWR-008",
+        "PWR-010~PWR-014"
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "IPC-SM-782A Surface Mount Design and Land Pattern Standard",
+      "version": "August 1993, Amendment 2 December 1999（IPC-7351 前身）",
+      "file": "本地学习资料，不进仓库",
+      "used_by": [
+        "DEV-015~DEV-019"
+      ]
+    },
+    {
+      "id": "S12",
+      "name": "Saturn PCB Toolkit / 嘉立创阻抗计算神器",
+      "version": "v8.48 / IPC-2152；在线计算器 2026-12-26 访问",
+      "file": "外部工具",
+      "used_by": [
+        "PWR-009",
+        "SYS-003",
+        "SYS-004"
+      ]
+    },
+    {
+      "id": "S13",
+      "name": "约束驱动型 PCB 设计 Agent 立项方案 v1.2 / SKILL.md",
+      "version": "2026-12-26",
+      "file": "本仓库文档",
+      "used_by": [
+        "SYS-001~SYS-010"
+      ]
+    }
+  ]
+}

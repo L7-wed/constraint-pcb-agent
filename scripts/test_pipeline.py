@@ -2,7 +2,7 @@
 """离线流水线自检（无需 EDA 窗口，可直接作为赛事可运行测试案例的入口）。
 
 覆盖：
-1. 三层普遍性规则库字段完整性与 ID 唯一性
+1. 七域普遍性规则库字段完整性、适用条件与 ID 唯一性
 2. 规范表硬门禁：低置信度 / 模糊词 / 重复 ID / 非法 eda_action 阻断
 3. A 类规则编译器：命令白名单、dry-run 与严格回读序列
 4. 三案例规范表与编译计划完整性、dry-run 能力差异如实标注
@@ -41,15 +41,21 @@ def main():
     req = ["id", "source", "quantified_rule", "priority", "enforce_layer",
            "verify_command", "confidence", "human_confirmed"]
     ids, total = set(), 0
-    for fn in ["general_dfm.json", "device_templates.json", "system_scenarios.json"]:
-        d = load_json(ROOT / "rules" / fn)
+    rule_files = sorted((ROOT / "rules").glob("[0-9]*.json"))
+    results.append(check("rules_domain_files==7", len(rule_files) == 7,
+                         ",".join(p.name for p in rule_files)))
+    for p in rule_files:
+        d = load_json(p)
         for r in d["rules"]:
             total += 1
             assert_fields = all(k in r for k in req)
-            results.append(check(f"rule_fields:{r['id']}", assert_fields, fn))
-            results.append(check(f"rule_unique:{r['id']}", r["id"] not in ids, fn))
+            results.append(check(f"rule_fields:{r['id']}", assert_fields, p.name))
+            results.append(check(f"rule_unique:{r['id']}", r["id"] not in ids, p.name))
+            results.append(check(f"rule_applicability:{r['id']}", bool(r.get("applicability")), p.name))
             ids.add(r["id"])
-    results.append(check("rules_total>=30", total >= 30, f"total={total}"))
+    results.append(check("rules_total>=100", total >= 100, f"total={total}"))
+    results.append(check("rules_sources_index_exists", (ROOT / "rules" / "sources.json").exists()
+                         and (ROOT / "rules" / "INDEX.md").exists()))
 
     spec = load_json(ROOT / "cases" / "case1_mcu_min" / "constraints.json")
     rep = validate(spec)
