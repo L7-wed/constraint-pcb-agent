@@ -46,7 +46,7 @@
 
 - `python3 scripts/solver.py batch --board evidence/phase1/board-case1.json --strategy evidence/phase1/case1-strategy.json --out evidence/solver/batch-case1.json` → `all_pass=True, routed=2/2, rounds=1`；
 - 三案例离线模式 `run_case.py --case <案例> --project probe --board cases/<案例>/board.json --solver self` 全部 `ok=true`，各 11 步、3 个求解请求全部通过官方 `route check`；
-- `scripts/test_solver.py --out evidence/solver/solver-tests.json`：**25 项断言全通过**（几何单测、双向复验、双层换孔、4 个负例阻断、批量求解）；
+- `scripts/test_solver.py --out evidence/solver/solver-tests.json`：**32 项断言全通过**（几何单测、无网络焊盘净距、双向复验、双层换孔、多网冲突 rip-up 收敛、4 个负例阻断、批量求解）；
 - `scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json`：**429 项断言全通过**，未回归。
 
 ## 5. 真机写回与基线恢复（已完成）
@@ -55,6 +55,6 @@
 
 ## 6. 当前尚未验证的边界（不得超范围宣传）
 
-1. **rip-up 重排已实现但尚无真实多网冲突案例触发**：当前 case1 两块待布网一次通过，未产生冲突轮次；
+1. **rip-up 已由受控冲突夹具真实触发并 2 轮收敛**（`evidence/solver/ripup/REPORT.md`：P0 被 P2 抢占唯一通道 → 逆序拆 2 个 P2 网 → P0 优先重排 → 3/3 全通，官方 check 验 P0 路径 pass）；该夹具未做 EDA 真机写回；
 3. **不承诺全局最优或通用整板布通率超过官方 `pcb autoroute`**：本求解器定位是「约束感知、确定性、可举证」，对照实验以 P0 约束满足率与人工返工轮次为主指标；
 4. 受控阻抗、差分并行、等长蛇形仍属后续阶段，当前不支持。

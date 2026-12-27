@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "boardSha256": "b626972b653fce80721108c15c3e47fc48c23642e22f2a8de744a676efac1eab",
+  "requestSha256": "32d23290fb5ab1f5c4648d7dcbdfd7a1f34f98d3f291c49d6e1f89eb6203d447",
+  "planSha256": "544757e6d6cdd347e37ee5ed150ecd31fe2686195dc4051e3c03b8dea65ca781",
+  "preview": "evidence\\solver\\ripup\\REQ-GND-official-check.svg",
+  "candidate": {
+    "net": "GND",
+    "layer": 1,
+    "widthMil": 10,
+    "points": [
+      [
+        516.9,
+        840.6
+      ],
+      [
+        606.9,
+        750.6
+      ],
+      [
+        1346.9,
+        750.6
+      ],
+      [
+        1436.9,
+        840.6
+      ],
+      [
+        1716.9,
+        840.6
+      ]
+    ]
+  },
+  "lengthMil": 1274.5584412271573,
+  "bends": 3,
+  "limitations": [
+    "offline single-layer endpoint-pair proof only; no editor writes or saved-state evidence",
+    "no global optimality, whole-board routing, differential-pair, impedance or return-path proof"
+  ]
+}

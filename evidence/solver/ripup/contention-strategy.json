@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "fixture_note": "基于真实 PCB1 板快照（2 个 AMS1117 器件、真实焊盘/板框/规则）构造的受控多网争用夹具：中部单通道瓶颈仅容 1 条 10 mil 走线；首轮按次优顺序先布 P2，触发 P0 回流网失败与 rip-up 重排。用于验证 rip-up 轮次机制，非真实板布线需求。",
+  "priority_order": ["P0", "P1", "P2"],
+  "lock_policy": {"lock_after_write": ["GND"], "never_rip_up_locked": true, "never_rip_up_P0": true},
+  "iteration_policy": {"max_rounds": 4, "convergence": "全部请求成功且 P0 锁定；否则输出人工介入清单"},
+  "no_coordinate_leak": true,
+  "solve_requests": [
+    {
+      "request_id": "REQ-VIN",
+      "net": "VIN",
+      "priority": "P2",
+      "lock_after_write": false,
+      "args": {
+        "schemaVersion": 1, "units": "mil", "net": "VIN", "layer": 1,
+        "widthMil": 10, "from": "U1.1", "to": "U2.1",
+        "stepMil": 10, "maxStates": 40000, "maxDetourMil": 300,
+        "allowVias": true, "layers": [1, 2], "viaPenaltyMil": 60
+      }
+    },
+    {
+      "request_id": "REQ-VOUT",
+      "net": "VOUT",
+      "priority": "P2",
+      "lock_after_write": false,
+      "args": {
+        "schemaVersion": 1, "units": "mil", "net": "VOUT", "layer": 1,
+        "widthMil": 10, "from": "U1.2", "to": "U2.2",
+        "stepMil": 10, "maxStates": 40000, "maxDetourMil": 300,
+        "allowVias": true, "layers": [1, 2], "viaPenaltyMil": 60
+      }
+    },
+    {
+      "request_id": "REQ-GND",
+      "net": "GND",
+      "priority": "P0",
+      "lock_after_write": true,
+      "args": {
+        "schemaVersion": 1, "units": "mil", "net": "GND", "layer": 1,
+        "widthMil": 10, "from": "U1.3", "to": "U2.3",
+        "stepMil": 10, "maxStates": 40000, "maxDetourMil": 300,
+        "allowVias": false, "layers": [1]
+      }
+    }
+  ]
+}

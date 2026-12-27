@@ -1,0 +1,379 @@
+{
+  "board": "evidence\\solver\\ripup\\contention-board.json",
+  "strategy": "evidence\\solver\\ripup\\contention-strategy.json",
+  "boardSha256": "b626972b653fce80721108c15c3e47fc48c23642e22f2a8de744a676efac1eab",
+  "allow_vias": false,
+  "max_rounds": 4,
+  "rounds": [
+    {
+      "round": 1,
+      "attempted": [
+        "REQ-VIN",
+        "REQ-VOUT",
+        "REQ-GND"
+      ],
+      "succeeded": [
+        "REQ-VIN",
+        "REQ-VOUT"
+      ],
+      "failed": [
+        {
+          "request": "REQ-GND",
+          "net": "GND",
+          "priority": "P0",
+          "reason": "max_states_exhausted",
+          "suspected_blockers": [
+            {
+              "request": "REQ-VIN",
+              "net": "VIN",
+              "priority": "P2"
+            },
+            {
+              "request": "REQ-VOUT",
+              "net": "VOUT",
+              "priority": "P2"
+            }
+          ]
+        }
+      ],
+      "rip_up": {
+        "round": 1,
+        "trigger": [
+          "REQ-GND"
+        ],
+        "ripped": [
+          {
+            "request": "REQ-VOUT",
+            "net": "VOUT",
+            "removed_obstacles": 7,
+            "priority": "P2"
+          },
+          {
+            "request": "REQ-VIN",
+            "net": "VIN",
+            "removed_obstacles": 4,
+            "priority": "P2"
+          }
+        ],
+        "policy": "按优先级逆序拆未锁定网；P0 与 locked 网豁免；被拆网重新入队并按 P0 优先重排"
+      }
+    },
+    {
+      "round": 2,
+      "attempted": [
+        "REQ-GND",
+        "REQ-VIN",
+        "REQ-VOUT"
+      ],
+      "succeeded": [
+        "REQ-GND",
+        "REQ-VIN",
+        "REQ-VOUT"
+      ],
+      "failed": [],
+      "rip_up": null
+    }
+  ],
+  "rip_up_events": [
+    {
+      "round": 1,
+      "trigger": [
+        "REQ-GND"
+      ],
+      "ripped": [
+        {
+          "request": "REQ-VOUT",
+          "net": "VOUT",
+          "removed_obstacles": 7,
+          "priority": "P2"
+        },
+        {
+          "request": "REQ-VIN",
+          "net": "VIN",
+          "removed_obstacles": 4,
+          "priority": "P2"
+        }
+      ],
+      "policy": "按优先级逆序拆未锁定网；P0 与 locked 网豁免；被拆网重新入队并按 P0 优先重排"
+    }
+  ],
+  "results": {
+    "REQ-GND": {
+      "net": "GND",
+      "status": "pass",
+      "lengthMil": 1274.558441,
+      "bends": 3,
+      "vias": 0,
+      "states": 7210,
+      "layers": [
+        1
+      ],
+      "priority": "P0",
+      "locked": true,
+      "round": 2,
+      "geometry": {
+        "segments": [
+          [
+            1,
+            [
+              516.9,
+              840.6
+            ],
+            [
+              606.9,
+              750.6
+            ],
+            10.0
+          ],
+          [
+            1,
+            [
+              606.9,
+              750.6
+            ],
+            [
+              1346.9,
+              750.6
+            ],
+            10.0
+          ],
+          [
+            1,
+            [
+              1346.9,
+              750.6
+            ],
+            [
+              1436.9,
+              840.6
+            ],
+            10.0
+          ],
+          [
+            1,
+            [
+              1436.9,
+              840.6
+            ],
+            [
+              1716.9,
+              840.6
+            ],
+            10.0
+          ]
+        ],
+        "vias": [],
+        "request": {
+          "schemaVersion": 1,
+          "units": "mil",
+          "net": "GND",
+          "layer": 1,
+          "widthMil": 10,
+          "from": "U1.3",
+          "to": "U2.3",
+          "stepMil": 10,
+          "maxStates": 40000,
+          "maxDetourMil": 300,
+          "allowVias": false,
+          "layers": [
+            1
+          ]
+        }
+      }
+    },
+    "REQ-VIN": {
+      "net": "VIN",
+      "status": "pass",
+      "lengthMil": 1200.0,
+      "bends": 0,
+      "vias": 2,
+      "states": 8424,
+      "layers": [
+        1,
+        2
+      ],
+      "priority": "P2",
+      "locked": false,
+      "round": 2,
+      "geometry": {
+        "segments": [
+          [
+            1,
+            [
+              516.9,
+              659.4
+            ],
+            [
+              1026.9,
+              659.4
+            ],
+            10.0
+          ],
+          [
+            2,
+            [
+              1026.9,
+              659.4
+            ],
+            [
+              1646.9,
+              659.4
+            ],
+            10.0
+          ],
+          [
+            1,
+            [
+              1646.9,
+              659.4
+            ],
+            [
+              1716.9,
+              659.4
+            ],
+            10.0
+          ]
+        ],
+        "vias": [
+          [
+            1026.9,
+            659.4
+          ],
+          [
+            1646.9,
+            659.4
+          ]
+        ],
+        "request": {
+          "schemaVersion": 1,
+          "units": "mil",
+          "net": "VIN",
+          "layer": 1,
+          "widthMil": 10,
+          "from": "U1.1",
+          "to": "U2.1",
+          "stepMil": 10,
+          "maxStates": 40000,
+          "maxDetourMil": 300,
+          "allowVias": true,
+          "layers": [
+            1,
+            2
+          ],
+          "viaPenaltyMil": 60
+        }
+      }
+    },
+    "REQ-VOUT": {
+      "net": "VOUT",
+      "status": "pass",
+      "lengthMil": 1216.568542,
+      "bends": 2,
+      "vias": 2,
+      "states": 3461,
+      "layers": [
+        1,
+        2
+      ],
+      "priority": "P2",
+      "locked": false,
+      "round": 2,
+      "geometry": {
+        "segments": [
+          [
+            1,
+            [
+              516.9,
+              750.0
+            ],
+            [
+              536.9,
+              730.0
+            ],
+            10.0
+          ],
+          [
+            1,
+            [
+              536.9,
+              730.0
+            ],
+            [
+              586.9,
+              730.0
+            ],
+            10.0
+          ],
+          [
+            2,
+            [
+              586.9,
+              730.0
+            ],
+            [
+              1646.9,
+              730.0
+            ],
+            10.0
+          ],
+          [
+            1,
+            [
+              1646.9,
+              730.0
+            ],
+            [
+              1666.9,
+              750.0
+            ],
+            10.0
+          ],
+          [
+            1,
+            [
+              1666.9,
+              750.0
+            ],
+            [
+              1716.9,
+              750.0
+            ],
+            10.0
+          ]
+        ],
+        "vias": [
+          [
+            586.9,
+            730.0
+          ],
+          [
+            1646.9,
+            730.0
+          ]
+        ],
+        "request": {
+          "schemaVersion": 1,
+          "units": "mil",
+          "net": "VOUT",
+          "layer": 1,
+          "widthMil": 10,
+          "from": "U1.2",
+          "to": "U2.2",
+          "stepMil": 10,
+          "maxStates": 40000,
+          "maxDetourMil": 300,
+          "allowVias": true,
+          "layers": [
+            1,
+            2
+          ],
+          "viaPenaltyMil": 60
+        }
+      }
+    }
+  },
+  "converged": true,
+  "all_pass": true,
+  "loop_detected": false,
+  "human_intervention": []
+}

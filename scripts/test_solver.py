@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from solver import (  # noqa: E402
-    Board, route_pair, verify_plan, seg_seg_dist, seg_poly_dist,
+    Board, route_pair, verify_plan, segment_clear, seg_seg_dist, seg_poly_dist,
     seg_poly_boundary_dist, rect_poly, point_in_poly, sha256_file,
 )
 
@@ -100,6 +100,33 @@ def main() -> int:
     if batch.is_file():
         b = json.loads(batch.read_text(encoding="utf-8"))
         results.append(check("batch:all_pass", b["all_pass"] and len(b["results"]) == 2))
+
+    # 6) 无网络焊盘净距（官方 route check 抓出的真实漏判回归防护）
+    cb = ev / "ripup" / "contention-board.json"
+    if cb.is_file():
+        cb_board = Board(json.loads(cb.read_text(encoding="utf-8")))
+        results.append(check("netless_pad:is_obstacle", any(
+            o.owner == "pad:U2.4" for o in cb_board.obstacles)))
+        ok, _ = segment_clear(cb_board, "GND", 1, (1400.0, 750.6), (1600.0, 750.6), 10.0)
+        results.append(check("netless_pad:blocks_route", not ok))
+
+    # 7) 真实多网冲突轮次与 rip-up 证据（只读既有证据，不重跑 40s 搜索）
+    cont = ev / "ripup" / "batch-contention.json"
+    indep = ev / "ripup" / "independent-check.json"
+    if cont.is_file() and indep.is_file():
+        c = json.loads(cont.read_text(encoding="utf-8"))
+        i = json.loads(indep.read_text(encoding="utf-8"))
+        results.append(check("ripup:triggered", len(c["rip_up_events"]) >= 1
+                             and len(c["rounds"]) >= 2))
+        results.append(check("ripup:converged", c["converged"] and c["all_pass"]
+                             and len(c["results"]) == 3))
+        results.append(check("ripup:blockers_attributed", any(
+            f["suspected_blockers"] for r in c["rounds"] for f in r["failed"])))
+        results.append(check("ripup:coexisting_independent_pass",
+                             i["all_coexisting_checks_pass"]))
+        gnd = next((r for r in i["rows"] if r["request"] == "REQ-GND"), None)
+        results.append(check("ripup:official_check_pass",
+                             bool(gnd and gnd["official_check"].get("exit_code") == 0)))
 
     out = {"ok": all(x["pass"] for x in results),
            "passed": sum(1 for x in results if x["pass"]),

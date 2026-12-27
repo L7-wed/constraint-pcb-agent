@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "passed": 25,
+  "passed": 32,
   "failed": 0,
-  "total": 25,
+  "total": 32,
   "results": [
     {
       "name": "geom:orthogonal_segments",
@@ -126,6 +126,41 @@
     },
     {
       "name": "batch:all_pass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "netless_pad:is_obstacle",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "netless_pad:blocks_route",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ripup:triggered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ripup:converged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ripup:blockers_attributed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ripup:coexisting_independent_pass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ripup:official_check_pass",
       "pass": true,
       "detail": ""
     }

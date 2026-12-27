@@ -1,0 +1,69 @@
+{
+  "board": "evidence\\solver\\ripup\\contention-board.json",
+  "batch": "evidence/solver/ripup/batch-contention.json",
+  "boardSha256": "b626972b653fce80721108c15c3e47fc48c23642e22f2a8de744a676efac1eab",
+  "converged": true,
+  "rounds": 2,
+  "rip_up_events": 1,
+  "all_coexisting_checks_pass": true,
+  "rows": [
+    {
+      "request": "REQ-GND",
+      "net": "GND",
+      "priority": "P0",
+      "round": 2,
+      "layers": [
+        1
+      ],
+      "vias": 0,
+      "lengthMil": 1274.558441,
+      "self_independent_check": "pass",
+      "errors": [],
+      "non_45_segments": [],
+      "official_check": {
+        "exit_code": 0,
+        "stdout": "evidence\\solver\\ripup\\REQ-GND-official-check.json\n",
+        "stderr": "route check: pass → evidence\\solver\\ripup\\REQ-GND-official-check.json + evidence\\solver\\ripup\\REQ-GND-official-check.svg\n",
+        "out": "evidence\\solver\\ripup\\REQ-GND-official-check.json"
+      }
+    },
+    {
+      "request": "REQ-VIN",
+      "net": "VIN",
+      "priority": "P2",
+      "round": 2,
+      "layers": [
+        1,
+        2
+      ],
+      "vias": 2,
+      "lengthMil": 1200.0,
+      "self_independent_check": "pass",
+      "errors": [],
+      "non_45_segments": [],
+      "official_check": {
+        "skipped": true,
+        "reason": "双层换孔路径超出官方 pcb route check 兼容范围，由共存板独立几何复验举证"
+      }
+    },
+    {
+      "request": "REQ-VOUT",
+      "net": "VOUT",
+      "priority": "P2",
+      "round": 2,
+      "layers": [
+        1,
+        2
+      ],
+      "vias": 2,
+      "lengthMil": 1216.568542,
+      "self_independent_check": "pass",
+      "errors": [],
+      "non_45_segments": [],
+      "official_check": {
+        "skipped": true,
+        "reason": "双层换孔路径超出官方 pcb route check 兼容范围，由共存板独立几何复验举证"
+      }
+    }
+  ]
+}

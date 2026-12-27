@@ -220,11 +220,11 @@ class Board:
                     x=x, y=y, poly=poly,
                     bbox=(min(xs), min(ys), max(xs), max(ys)),
                 )
-                if self.pads[ref].net:
-                    self.obstacles.append(Obstacle(
-                        net=self.pads[ref].net, layer=pl, kind="poly",
-                        geom=poly, locked=True, owner="pad:" + ref,
-                    ))
+                # 所有焊盘（含无网络散热焊盘）都是实物铜，必须作为异网障碍参与净距检查
+                self.obstacles.append(Obstacle(
+                    net=self.pads[ref].net, layer=pl, kind="poly",
+                    geom=poly, locked=True, owner="pad:" + ref,
+                ))
 
     def _load_copper(self, copper: dict) -> None:
         for ln in copper.get("lines", []):
@@ -342,8 +342,8 @@ def segment_clear(board: Board, net: str, layer: int,
             continue
         if ob.net == net and ob.net != "":
             continue
-        if ob.net == "" and ob.owner.startswith("pad:"):
-            continue  # 无网络焊盘（如散热焊盘）不阻断其它网络
+        # 无网络焊盘（如散热焊盘）同样是不可穿越的实物铜，必须满足净距；
+        # 官方 pcb route check 会判穿过的走线 clearance 违规，故不得豁免。
         if _geom_dist(a, b, half_w, ob) < clr - EPS:
             return False, f"clearance:{ob.owner}"
     return True, ""
@@ -369,8 +369,6 @@ def via_clear(board: Board, net: str, p: tuple[float, float],
         if ob.layer != 0 and ob.layer not in LAYER_IDS:
             continue
         if ob.net == net and ob.net != "":
-            continue
-        if ob.net == "" and ob.owner.startswith("pad:"):
             continue
         if ob.kind == "circle":
             cx, cy, orad = ob.geom
@@ -811,62 +809,105 @@ def cmd_check(args) -> int:
 
 
 def cmd_batch(args) -> int:
-    """按策略顺序多网求解，含失败 rip-up 重排。"""
+    """按策略顺序多网求解，含真实冲突归因、rip-up 与优先级重排重解。"""
     board_path, strat_path = Path(args.board), Path(args.strategy)
     board = Board(json.loads(board_path.read_text(encoding="utf-8")), sha256_file(board_path))
     strat = json.loads(strat_path.read_text(encoding="utf-8"))
     requests = strat.get("solve_requests", [])
     allow_vias = bool(args.allow_vias)
+    prio_rank = {"P0": 0, "P1": 1, "P2": 2}
+    order = {r["request_id"]: i for i, r in enumerate(requests)}
+    prio = {r["request_id"]: prio_rank.get(r.get("priority", "P2"), 2) for r in requests}
     rounds_log: list[dict] = []
+    rip_up_events: list[dict] = []
     results: dict[str, dict] = {}
     pending = list(requests)
+    converged = False
+    seen_signatures: set[tuple] = set()
+    loop_detected = False
     for round_no in range(1, int(args.max_rounds) + 1):
-        # 已锁定网不 rip-up；失败时按逆序拆最后一个未锁定已布网
         failed = []
+        attempted, succeeded = [], []
         for r in pending:
+            rid = r["request_id"]
+            attempted.append(rid)
             req = dict(r["args"])
-            if allow_vias:
+            if allow_vias and "allowVias" not in req:
                 req["allowVias"] = True
                 req["layers"] = list(LAYER_IDS)
-            owner = "solver:" + r["request_id"]
+            owner = "solver:" + rid
             res = route_pair(board, req)
             if res.status == "pass":
-                board.add_route(req["net"], res.segments, res.vias, owner,
-                                locked=bool(r.get("lock_after_write", False)))
-                results[r["request_id"]] = {
+                locked = bool(r.get("lock_after_write", False))
+                board.add_route(req["net"], res.segments, res.vias, owner, locked=locked)
+                results[rid] = {
                     "net": req["net"], "status": "pass", "lengthMil": round(res.length_mil, 6),
                     "bends": res.bends, "vias": len(res.vias), "states": res.states,
-                    "layers": res.layers,
+                    "layers": res.layers, "priority": r.get("priority", "P2"),
+                    "locked": locked, "round": round_no,
+                    "geometry": {
+                        "segments": [[lyr, [a[0], a[1]], [b[0], b[1]], w]
+                                     for lyr, a, b, w in res.segments],
+                        "vias": [[p[0], p[1]] for p in res.vias],
+                        "request": req,
+                    },
                 }
+                succeeded.append(rid)
             else:
                 failed.append((r, res.reason))
-        rounds_log.append({"round": round_no, "attempted": [r["request_id"] for r in pending],
-                           "failed": [{"request": r["request_id"], "reason": why} for r, why in failed]})
+        # 冲突归因：低优先级已布网抢占通道是失败的可疑对手（不吐坐标，仅留网与请求 ID）
+        failed_detail = []
+        for r, why in failed:
+            blockers = [{"request": rid, "net": info["net"], "priority": info["priority"]}
+                        for rid, info in results.items()
+                        if prio[rid] > prio[r["request_id"]] and not info["locked"]]
+            failed_detail.append({"request": r["request_id"], "net": r["args"]["net"],
+                                  "priority": r.get("priority", "P2"), "reason": why,
+                                  "suspected_blockers": blockers})
+        rounds_log.append({"round": round_no, "attempted": attempted,
+                           "succeeded": succeeded, "failed": failed_detail, "rip_up": None})
         if not failed:
+            converged = True
             break
-        # rip-up：按优先级逆序拆未锁定网
-        to_rip = []
-        for rid in reversed(list(results.keys())):
-            info = results[rid]
-            # 只拆未锁定且非 P0 的网；board 中 locked 标志由 add_route 设置
-            if any(o.owner == "solver:" + rid and o.locked for o in board.obstacles):
-                continue
-            to_rip.append(rid)
+        signature = (tuple(sorted(succeeded)), tuple(sorted(r["request_id"] for r, _ in failed)))
+        if signature in seen_signatures:
+            loop_detected = True
+            break
+        seen_signatures.add(signature)
+        # rip-up：按优先级逆序（P2→P1）拆未锁定网；P0 与已锁定网绝不拆
+        to_rip = [rid for rid in reversed(list(results.keys()))
+                  if prio[rid] > 0 and not results[rid]["locked"]]
         if not to_rip:
             break
+        removed = []
         for rid in to_rip:
-            board.remove_route("solver:" + rid)
+            n = board.remove_route("solver:" + rid)
+            removed.append({"request": rid, "net": results[rid]["net"],
+                            "removed_obstacles": n, "priority": results[rid]["priority"]})
             results.pop(rid, None)
-        pending = [r for r, _ in failed]
+        event = {"round": round_no, "trigger": [f["request"] for f in failed_detail],
+                 "ripped": removed,
+                 "policy": "按优先级逆序拆未锁定网；P0 与 locked 网豁免；被拆网重新入队并按 P0 优先重排"}
+        rip_up_events.append(event)
+        rounds_log[-1]["rip_up"] = event
+        # 关键：被 rip-up 的网必须重入 pending，否则无法收敛
+        replay = [r["request_id"] for r, _ in failed] + to_rip
+        pending = [r for r in requests if r["request_id"] in set(replay)]
+        pending.sort(key=lambda r: (prio[r["request_id"]], order[r["request_id"]]))
     out = {
         "board": str(board_path), "strategy": str(strat_path),
         "boardSha256": board.sha256, "allow_vias": allow_vias,
-        "max_rounds": args.max_rounds, "rounds": rounds_log, "results": results,
-        "all_pass": len(results) == len(requests),
+        "max_rounds": args.max_rounds, "rounds": rounds_log,
+        "rip_up_events": rip_up_events, "results": results,
+        "converged": converged, "all_pass": converged and len(results) == len(requests),
+        "loop_detected": loop_detected,
+        "human_intervention": (["重复轮次无新进展，停止迭代并输出人工介入清单"] if loop_detected
+                               else (["已达到 max_rounds 仍未收敛，输出人工介入清单"]
+                                     if not converged else [])),
     }
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"BATCH all_pass={out['all_pass']} routed={len(results)}/{len(requests)} "
-          f"rounds={len(rounds_log)}")
+          f"rounds={len(rounds_log)} rip_up_events={len(rip_up_events)}")
     return 0 if out["all_pass"] else 1
 
 

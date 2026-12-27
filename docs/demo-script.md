@@ -46,6 +46,7 @@ easyeda pcb route check --board evidence/phase1/board-case1.json \
 - 展示 `solver-GND.json` 里的 `boardSha256` / `requestSha256` 与 `official-check-GND.json` 的 `planSha256`，说明**自研求解出的路径由官方 `route check` 独立判 pass**，三方哈希绑定、可复现。
 - 打开 `solver-GND.svg` 预览，让评审看到路径是真实算出来的。
 - 加分镜头（约 30 秒）：打开 `evidence/solver/via-demo/`，说明 TOP 层被贯穿阻挡时官方 `route solve` 返回 `incomplete`，而自研 `solver.py --allow-vias` 用 2 个焊盘外过孔换到 BOTTOM 层绕通，点出「自研求解器超越官方端点对求解器」的实证；再打开 `evidence/solver/live/REPORT.md`，展示这条双层路径已真机写回 5 段 track + 2 个过孔、原生 DRC 零新增违规、随后完整恢复基线。
+- 加分镜头（约 30 秒）：打开 `evidence/solver/ripup/REPORT.md` 与 `batch-contention.json`，展示真实多网冲突：第 1 轮 P2 抢先占据唯一通道导致 P0 回流网失败 → 逆序 rip-up 2 个 P2 网（11 个障碍）→ 第 2 轮 P0 优先重排、3/3 全通；再点出 `independent-check.json` 与 `REQ-GND-official-check.json`，说明官方 `route check` 还曾抓出「无网络散热焊盘漏判」的缺陷并已修复。
 
 ### 4:30–5:40 写回、连通与 DRC 收敛（操作，最有说服力的对比）
 ```bash
@@ -80,7 +81,7 @@ python3 scripts/run_case.py --case case3_smartcar_camera \
 - 再打开 `case1-strategy.json` 的 `rip_up_order` 与 `iteration_policy`，说明「失败按优先级逆序重排、不拆已锁定 P0 铜、最多 4 轮、不收敛输出人工介入清单」。
 
 ### 7:00–7:30 收尾
-- 跑 `python3 scripts/check_rules.py --write-index`、`python3 scripts/test_pipeline.py` 与 `python3 scripts/test_solver.py`，拍到 127 条规则校验通过、429 + 25 项断言全通过。
+- 跑 `python3 scripts/check_rules.py --write-index`、`python3 scripts/test_pipeline.py` 与 `python3 scripts/test_solver.py`，拍到 127 条规则校验通过、429 + 32 项断言全通过。
 - 口播总结：规范表可编译、求解可独立复验、写回可严格回读、违规可量化收敛、异常可阻断留痕。
 - 给出仓库地址与连续 Commit 记录（画面切到 GitHub 提交历史）。
 
