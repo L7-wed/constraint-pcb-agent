@@ -45,7 +45,7 @@ easyeda pcb route check --board evidence/phase1/board-case1.json \
 - 打开 `case1-strategy.json`，指出 `no_coordinate_leak=true`：AI 只出顺序（GND 因 P0 回流约束排第 1）和请求参数，不出坐标。
 - 展示 `solver-GND.json` 里的 `boardSha256` / `requestSha256` 与 `official-check-GND.json` 的 `planSha256`，说明**自研求解出的路径由官方 `route check` 独立判 pass**，三方哈希绑定、可复现。
 - 打开 `solver-GND.svg` 预览，让评审看到路径是真实算出来的。
-- 加分镜头（约 30 秒）：打开 `evidence/solver/via-demo/`，说明 TOP 层被贯穿阻挡时官方 `route solve` 返回 `incomplete`，而自研 `solver.py --allow-vias` 用 2 个焊盘外过孔换到 BOTTOM 层绕通，点出「自研求解器超越官方端点对求解器」的实证；同时诚实说明双层路径真机写回尚待验证。
+- 加分镜头（约 30 秒）：打开 `evidence/solver/via-demo/`，说明 TOP 层被贯穿阻挡时官方 `route solve` 返回 `incomplete`，而自研 `solver.py --allow-vias` 用 2 个焊盘外过孔换到 BOTTOM 层绕通，点出「自研求解器超越官方端点对求解器」的实证；再打开 `evidence/solver/live/REPORT.md`，展示这条双层路径已真机写回 5 段 track + 2 个过孔、原生 DRC 零新增违规、随后完整恢复基线。
 
 ### 4:30–5:40 写回、连通与 DRC 收敛（操作，最有说服力的对比）
 ```bash

@@ -140,7 +140,7 @@ python3 scripts/test_solver.py --out evidence/solver/solver-tests.json
 
 - 自研求解器限定 TOP/BOTTOM 两层、单网最多 2 个过孔；四层板仅开放规则注入与校验。
 - 自研 `scripts/solver.py` 已支持双层换孔与多网 rip-up；差分并行、等长蛇形、受控阻抗仍属第二阶段扩展。
-- 双层换孔路径的 EDA 真机写回尚未实测，`apply_plan.py --detail` 已实现但需在用户打开 EDA 窗口后举证。
+- 双层换孔路径已完成真机写回与基线恢复举证（5 段 track + 2 个焊盘外过孔、原生 DRC 零新增违规，见 `evidence/solver/live/REPORT.md`）；但多层路径下原生 `pcb net-path` 只证明单层连通，改用保存重载回读 + 原生 DRC + 自研独立几何复验组合举证。
 - 交互式智能布线（推挤、避让、差分布线、蛇形等长、扇出）无开放 `eda.*` API。
 - 受控阻抗不能从平台数据推导，需外部阻抗计算（嘉立创阻抗计算器 / IPC-2152 载流用 Saturn PCB Toolkit）并实板验证。
 - C 类约束只能人工复核，项目明确不冒充机器通过。

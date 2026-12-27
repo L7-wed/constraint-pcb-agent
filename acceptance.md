@@ -14,7 +14,7 @@
 | A10 | 离线流水线自检 | 全绿、含负例阻断 | `scripts/test_pipeline.py` + `scripts/test_solver.py` | `evidence/phase1/pipeline-tests.json`、`evidence/solver/solver-tests.json` | **通过**（429 + 25 项断言全通过） |
 | A11 | AI 策略层坐标红线 | 策略产物不含任何坐标字段 | `scripts/strategy.py` 自检 | `evidence/phase1/case1-strategy.json` | **通过**（`no_coordinate_leak=true`） |
 | A12 | DRC 违规可量化收敛 | 写回前后原始 DRC 日志可比对 | `pcb drc --json` | `evidence/phase1/case1-drc.json`、`case1-drc-final.json` | **通过**（5 项 → 1 项，Connection Error 4 → 0；剩余 Netlist Error 属夹具局限） |
-| A15 | 自研求解器与官方交叉复验 | 同板同请求与官方几何等价、双向 check 通过；并具备官方不支持的双层换孔能力 | `scripts/solver.py`、`scripts/compare_solver.py`、`scripts/test_solver.py` | `evidence/solver/REPORT.md`、`evidence/solver/comparison/comparison.json`、`evidence/solver/via-demo/official-GND.json`、`self-via-GND.detail.json` | **通过**（GND/VIN 双向 check 全 pass；TOP 层贯穿阻挡下官方 `incomplete`、自研双层 2 过孔 `pass`；25 项求解器断言全通过）。注：双层路径真机写回尚未实测 |
+| A15 | 自研求解器与官方交叉复验 | 同板同请求与官方几何等价、双向 check 通过；并具备官方不支持的双层换孔能力，且可真机写回 | `scripts/solver.py`、`scripts/compare_solver.py`、`scripts/test_solver.py`、`scripts/apply_plan.py --detail` | `evidence/solver/REPORT.md`、`evidence/solver/comparison/comparison.json`、`evidence/solver/via-demo/official-GND.json`、`self-via-GND.detail.json`、`evidence/solver/live/REPORT.md` | **通过**（GND/VIN 双向 check 全 pass；TOP 层贯穿阻挡下官方 `incomplete`、自研双层 2 过孔 `pass`；真机写回 5 段 track + 2 via 全部 ok、重载回读 12 条铜、DRC 零新增违规并完整恢复基线；25 项求解器断言全通过） |
 | A13 | 对照实验 | 2×2 析因 + 官方自动布线基线，各跑 3 次取均值 | 原始日志与统计表 | `docs/experiment.md`、`evidence/benchmark/` | 设计已定稿，**待执行** |
 | A14 | 演示视频 | 真实输入/过程/结果 + 异常场景 | 按脚本录制 | `docs/demo-script.md` | 脚本已定稿，**待用户录制** |
 

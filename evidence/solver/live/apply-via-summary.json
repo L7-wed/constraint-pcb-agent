@@ -1,0 +1,369 @@
+{
+  "timestamp": "2026-12-27T14:31:51.364150+00:00",
+  "plan": "evidence/solver/via-demo/self-via-GND.json",
+  "detail": "evidence/solver/via-demo/self-via-GND.detail.json",
+  "net": "GND",
+  "layer": 1,
+  "widthMil": 10.0,
+  "segments": 5,
+  "multi_layer": true,
+  "vias": 2,
+  "locked": false,
+  "steps": [
+    {
+      "segment": 0,
+      "layer": 1,
+      "result": {
+        "cmd": "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe pcb track --x1 516.9 --y1 840.6 --x2 526.9 --y2 850.6 --net GND --layer 1 --width 10.0 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_38\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"ccbc0c14-5d1f-43cf-9d62-66af8cc154ab\",\n  \"createdAt\": \"2026-12-27T14:31:45.2450119Z\",\n  \"ok\": true,\n  \"result\": {\n    \"end\": {\n      \"x\": 526.9,\n      \"y\": 850.6\n    },\n    \"layer\": 1,\n    \"lineWidth\": 10,\n    \"net\": \"GND\",\n    \"primitiveId\": \"3be43e3757769b0d\",\n    \"start\": {\n      \"x\": 516.9,\n      \"y\": 840.6\n    }\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 22,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "end": {
+          "x": 526.9,
+          "y": 850.6
+        },
+        "layer": 1,
+        "lineWidth": 10,
+        "net": "GND",
+        "primitiveId": "3be43e3757769b0d",
+        "start": {
+          "x": 516.9,
+          "y": 840.6
+        }
+      }
+    },
+    {
+      "segment": 1,
+      "layer": 1,
+      "result": {
+        "cmd": "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe pcb track --x1 526.9 --y1 850.6 --x2 581.9 --y2 850.6 --net GND --layer 1 --width 10.0 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_43\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"ccbc0c14-5d1f-43cf-9d62-66af8cc154ab\",\n  \"createdAt\": \"2026-12-27T14:31:45.3770431Z\",\n  \"ok\": true,\n  \"result\": {\n    \"end\": {\n      \"x\": 581.9,\n      \"y\": 850.6\n    },\n    \"layer\": 1,\n    \"lineWidth\": 10,\n    \"net\": \"GND\",\n    \"primitiveId\": \"323a1b4ccca03a6b\",\n    \"start\": {\n      \"x\": 526.9,\n      \"y\": 850.6\n    }\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 25,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "end": {
+          "x": 581.9,
+          "y": 850.6
+        },
+        "layer": 1,
+        "lineWidth": 10,
+        "net": "GND",
+        "primitiveId": "323a1b4ccca03a6b",
+        "start": {
+          "x": 526.9,
+          "y": 850.6
+        }
+      }
+    },
+    {
+      "segment": 2,
+      "layer": 2,
+      "result": {
+        "cmd": "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe pcb track --x1 581.9 --y1 850.6 --x2 1651.9 --y2 850.6 --net GND --layer 2 --width 10.0 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_48\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"ccbc0c14-5d1f-43cf-9d62-66af8cc154ab\",\n  \"createdAt\": \"2026-12-27T14:31:45.5106846Z\",\n  \"ok\": true,\n  \"result\": {\n    \"end\": {\n      \"x\": 1651.9,\n      \"y\": 850.6\n    },\n    \"layer\": 2,\n    \"lineWidth\": 10,\n    \"net\": \"GND\",\n    \"primitiveId\": \"503849a14c21c325\",\n    \"start\": {\n      \"x\": 581.9,\n      \"y\": 850.6\n    }\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 28,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "end": {
+          "x": 1651.9,
+          "y": 850.6
+        },
+        "layer": 2,
+        "lineWidth": 10,
+        "net": "GND",
+        "primitiveId": "503849a14c21c325",
+        "start": {
+          "x": 581.9,
+          "y": 850.6
+        }
+      }
+    },
+    {
+      "segment": 3,
+      "layer": 1,
+      "result": {
+        "cmd": "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe pcb track --x1 1651.9 --y1 850.6 --x2 1661.9 --y2 840.6 --net GND --layer 1 --width 10.0 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_53\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"ccbc0c14-5d1f-43cf-9d62-66af8cc154ab\",\n  \"createdAt\": \"2026-12-27T14:31:45.6218557Z\",\n  \"ok\": true,\n  \"result\": {\n    \"end\": {\n      \"x\": 1661.9,\n      \"y\": 840.6\n    },\n    \"layer\": 1,\n    \"lineWidth\": 10,\n    \"net\": \"GND\",\n    \"primitiveId\": \"f1114bb42bbe291a\",\n    \"start\": {\n      \"x\": 1651.9,\n      \"y\": 850.6\n    }\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 31,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "end": {
+          "x": 1661.9,
+          "y": 840.6
+        },
+        "layer": 1,
+        "lineWidth": 10,
+        "net": "GND",
+        "primitiveId": "f1114bb42bbe291a",
+        "start": {
+          "x": 1651.9,
+          "y": 850.6
+        }
+      }
+    },
+    {
+      "segment": 4,
+      "layer": 1,
+      "result": {
+        "cmd": "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe pcb track --x1 1661.9 --y1 840.6 --x2 1716.9 --y2 840.6 --net GND --layer 1 --width 10.0 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_58\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"ccbc0c14-5d1f-43cf-9d62-66af8cc154ab\",\n  \"createdAt\": \"2026-12-27T14:31:45.737523Z\",\n  \"ok\": true,\n  \"result\": {\n    \"end\": {\n      \"x\": 1716.9,\n      \"y\": 840.6\n    },\n    \"layer\": 1,\n    \"lineWidth\": 10,\n    \"net\": \"GND\",\n    \"primitiveId\": \"cfbd25f3a15e4f8c\",\n    \"start\": {\n      \"x\": 1661.9,\n      \"y\": 840.6\n    }\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 34,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "end": {
+          "x": 1716.9,
+          "y": 840.6
+        },
+        "layer": 1,
+        "lineWidth": 10,
+        "net": "GND",
+        "primitiveId": "cfbd25f3a15e4f8c",
+        "start": {
+          "x": 1661.9,
+          "y": 840.6
+        }
+      }
+    },
+    {
+      "via": 0,
+      "result": {
+        "cmd": "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe pcb via --x 581.9 --y 850.6 --net GND --hole 12 --diameter 24 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_63\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"ccbc0c14-5d1f-43cf-9d62-66af8cc154ab\",\n  \"createdAt\": \"2026-12-27T14:31:45.8556187Z\",\n  \"ok\": true,\n  \"result\": {\n    \"diameter\": 24,\n    \"holeDiameter\": 12,\n    \"net\": \"GND\",\n    \"primitiveId\": \"573a3aaeb0cb8c94\",\n    \"x\": 581.9,\n    \"y\": 850.6\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 37,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "diameter": 24,
+        "holeDiameter": 12,
+        "net": "GND",
+        "primitiveId": "573a3aaeb0cb8c94",
+        "x": 581.9,
+        "y": 850.6
+      }
+    },
+    {
+      "via": 1,
+      "result": {
+        "cmd": "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe pcb via --x 1651.9 --y 850.6 --net GND --hole 12 --diameter 24 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_68\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"ccbc0c14-5d1f-43cf-9d62-66af8cc154ab\",\n  \"createdAt\": \"2026-12-27T14:31:45.9676585Z\",\n  \"ok\": true,\n  \"result\": {\n    \"diameter\": 24,\n    \"holeDiameter\": 12,\n    \"net\": \"GND\",\n    \"primitiveId\": \"edb210f540d962d4\",\n    \"x\": 1651.9,\n    \"y\": 850.6\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 40,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "diameter": 24,
+        "holeDiameter": 12,
+        "net": "GND",
+        "primitiveId": "edb210f540d962d4",
+        "x": 1651.9,
+        "y": 850.6
+      }
+    },
+    {
+      "step": "save",
+      "result": {
+        "cmd": "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe pcb save --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_73\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"ccbc0c14-5d1f-43cf-9d62-66af8cc154ab\",\n  \"createdAt\": \"2026-12-27T14:31:46.7461263Z\",\n  \"ok\": true,\n  \"result\": {\n    \"saved\": true\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 43,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "saved": true
+      }
+    },
+    {
+      "step": "reload",
+      "result": {
+        "cmd": "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe doc reload --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df",
+        "exit_code": 0,
+        "stdout": "✓ reloaded pcb e76e6f18ffc50f0f (saved → closed → reopened)\n",
+        "stderr": ""
+      },
+      "ok": true
+    },
+    {
+      "step": "track-list",
+      "result": {
+        "cmd": "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe pcb track-list --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"req_91\",\n  \"type\": \"response\",\n  \"version\": \"v1\",\n  \"windowId\": \"ccbc0c14-5d1f-43cf-9d62-66af8cc154ab\",\n  \"createdAt\": \"2026-12-27T14:31:50.9649356Z\",\n  \"ok\": true,\n  \"result\": {\n    \"arcCount\": 0,\n    \"arcs\": [],\n    \"arcsAvailable\": true,\n    \"count\": 12,\n    \"lines\": [\n      {\n        \"endX\": 601.9,\n        \"endY\": 835,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": true,\n        \"net\": \"VOUT\",\n        \"primitiveId\": \"ec7246a3e1c7f6e7\",\n        \"startX\": 516.9,\n        \"startY\": 750\n      },\n      {\n        \"endX\": 1631.9,\n        \"endY\": 835,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": true,\n        \"net\": \"VOUT\",\n        \"primitiveId\": \"fa004f4142b6f51a\",\n        \"startX\": 601.9,\n        \"startY\": 835\n      },\n      {\n        \"endX\": 1716.9,\n        \"endY\": 750,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": true,\n        \"net\": \"VOUT\",\n        \"primitiveId\": \"37c42bf94e515087\",\n        \"startX\": 1631.9,\n        \"startY\": 835\n      },\n      {\n        \"endX\": 1701.9,\n        \"endY\": 855.6,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": true,\n        \"net\": \"GND\",\n        \"primitiveId\": \"ccf5181b7e6e1e08\",\n        \"startX\": 531.9,\n        \"startY\": 855.6\n      },\n      {\n        \"endX\": 1716.9,\n        \"endY\": 840.6,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": true,\n        \"net\": \"GND\",\n        \"primitiveId\": \"7ac0728cc8716f11\",\n        \"startX\": 1701.9,\n        \"startY\": 855.6\n      },\n      {\n        \"endX\": 1716.9,\n        \"endY\": 659.4,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": false,\n        \"net\": \"VIN\",\n        \"primitiveId\": \"e277022a2fb8fbb6\",\n        \"startX\": 516.9,\n        \"startY\": 659.4\n      },\n      {\n        \"endX\": 581.9,\n        \"endY\": 850.6,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": false,\n        \"net\": \"GND\",\n        \"primitiveId\": \"323a1b4ccca03a6b\",\n        \"startX\": 526.9,\n        \"startY\": 850.6\n      },\n      {\n        \"endX\": 526.9,\n        \"endY\": 850.6,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": true,\n        \"net\": \"GND\",\n        \"primitiveId\": \"43ad8d384cb8ab69\",\n        \"startX\": 516.9,\n        \"startY\": 840.6\n      },\n      {\n        \"endX\": 531.9,\n        \"endY\": 855.6,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": true,\n        \"net\": \"GND\",\n        \"primitiveId\": \"3583bc2632fc1185\",\n        \"startX\": 526.9,\n        \"startY\": 850.6\n      },\n      {\n        \"endX\": 1651.9,\n        \"endY\": 850.6,\n        \"layer\": 2,\n        \"lineWidth\": 10,\n        \"locked\": false,\n        \"net\": \"GND\",\n        \"primitiveId\": \"503849a14c21c325\",\n        \"startX\": 581.9,\n        \"startY\": 850.6\n      },\n      {\n        \"endX\": 1661.9,\n        \"endY\": 840.6,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": false,\n        \"net\": \"GND\",\n        \"primitiveId\": \"f1114bb42bbe291a\",\n        \"startX\": 1651.9,\n        \"startY\": 850.6\n      },\n      {\n        \"endX\": 1716.9,\n        \"endY\": 840.6,\n        \"layer\": 1,\n        \"lineWidth\": 10,\n        \"locked\": false,\n        \"net\": \"GND\",\n        \"primitiveId\": \"cfbd25f3a15e4f8c\",\n        \"startX\": 1661.9,\n        \"startY\": 840.6\n      }\n    ]\n  },\n  \"context\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContext\": {\n    \"projectUuid\": \"35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"projectName\": \"嘉立创skills专用测试01\",\n    \"documentUuid\": \"e76e6f18ffc50f0f\",\n    \"documentType\": \"pcb\",\n    \"tabId\": \"e76e6f18ffc50f0f@35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df\",\n    \"pageVisibility\": \"visible\"\n  },\n  \"mutationContextAvailable\": true,\n  \"seq\": 53,\n  \"seqAbandoned\": 0\n}\n",
+        "stderr": ""
+      },
+      "ok": true,
+      "result_summary": {
+        "arcCount": 0,
+        "arcs": [],
+        "arcsAvailable": true,
+        "count": 12,
+        "lines": [
+          {
+            "endX": 601.9,
+            "endY": 835,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": true,
+            "net": "VOUT",
+            "primitiveId": "ec7246a3e1c7f6e7",
+            "startX": 516.9,
+            "startY": 750
+          },
+          {
+            "endX": 1631.9,
+            "endY": 835,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": true,
+            "net": "VOUT",
+            "primitiveId": "fa004f4142b6f51a",
+            "startX": 601.9,
+            "startY": 835
+          },
+          {
+            "endX": 1716.9,
+            "endY": 750,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": true,
+            "net": "VOUT",
+            "primitiveId": "37c42bf94e515087",
+            "startX": 1631.9,
+            "startY": 835
+          },
+          {
+            "endX": 1701.9,
+            "endY": 855.6,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": true,
+            "net": "GND",
+            "primitiveId": "ccf5181b7e6e1e08",
+            "startX": 531.9,
+            "startY": 855.6
+          },
+          {
+            "endX": 1716.9,
+            "endY": 840.6,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": true,
+            "net": "GND",
+            "primitiveId": "7ac0728cc8716f11",
+            "startX": 1701.9,
+            "startY": 855.6
+          },
+          {
+            "endX": 1716.9,
+            "endY": 659.4,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": false,
+            "net": "VIN",
+            "primitiveId": "e277022a2fb8fbb6",
+            "startX": 516.9,
+            "startY": 659.4
+          },
+          {
+            "endX": 581.9,
+            "endY": 850.6,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": false,
+            "net": "GND",
+            "primitiveId": "323a1b4ccca03a6b",
+            "startX": 526.9,
+            "startY": 850.6
+          },
+          {
+            "endX": 526.9,
+            "endY": 850.6,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": true,
+            "net": "GND",
+            "primitiveId": "43ad8d384cb8ab69",
+            "startX": 516.9,
+            "startY": 840.6
+          },
+          {
+            "endX": 531.9,
+            "endY": 855.6,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": true,
+            "net": "GND",
+            "primitiveId": "3583bc2632fc1185",
+            "startX": 526.9,
+            "startY": 850.6
+          },
+          {
+            "endX": 1651.9,
+            "endY": 850.6,
+            "layer": 2,
+            "lineWidth": 10,
+            "locked": false,
+            "net": "GND",
+            "primitiveId": "503849a14c21c325",
+            "startX": 581.9,
+            "startY": 850.6
+          },
+          {
+            "endX": 1661.9,
+            "endY": 840.6,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": false,
+            "net": "GND",
+            "primitiveId": "f1114bb42bbe291a",
+            "startX": 1651.9,
+            "startY": 850.6
+          },
+          {
+            "endX": 1716.9,
+            "endY": 840.6,
+            "layer": 1,
+            "lineWidth": 10,
+            "locked": false,
+            "net": "GND",
+            "primitiveId": "cfbd25f3a15e4f8c",
+            "startX": 1661.9,
+            "startY": 840.6
+          }
+        ]
+      }
+    },
+    {
+      "step": "drc",
+      "result": {
+        "cmd": "C:\\Users\\lqw42\\.local\\bin\\easyeda.exe pcb drc --json --timeout 30 --project 35ad6b3e5896a1919bbbd606c227ade8351c2106d543c80dc9e3cbb4d6f852df --doc PCB1",
+        "exit_code": 1,
+        "stdout": "{\n  \"passed\": false,\n  \"total\": 1,\n  \"counts\": {\n    \"Netlist Error\": 1\n  },\n  \"violations\": [\n    {\n      \"rule\": \"Netlist Error\",\n      \"objType\": \"Netlist Error\",\n      \"ruleName\": \"Import Changes\",\n      \"objs\": [\n        \"err0\"\n      ],\n      \"message\": \"PCB and schematic netlist does not match. You can click on the rule name \\\"Import Changes\\\" to view the difference.\",\n      \"globalIndex\": \"err0\"\n    }\n  ],\n  \"binding\": {\n    \"boardName\": \"Board1\",\n    \"hint\": \"Netlist Error is often a stale Board binding — verify the schematic UUID matches the open schematic; if not, run `easyeda board rebind --schematic \\u003cuuid\\u003e --pcb \\u003cuuid\\u003e`.\",\n    \"pcbName\": \"PCB1\",\n    \"pcbUuid\": \"e76e6f18ffc50f0f\",\n    \"schematicName\": \"Schematic1\",\n    \"schematicUuid\": \"9dd107c715eb3cee\"\n  },\n  \"nativeResult\": {\n    \"binding\": {\n      \"boardName\": \"Board1\",\n      \"hint\": \"Netlist Error is often a stale Board binding — verify the schematic UUID matches the open schematic; if not, run `easyeda board rebind --schematic \\u003cuuid\\u003e --pcb \\u003cuuid\\u003e`.\",\n      \"pcbName\": \"PCB1\",\n      \"pcbUuid\": \"e76e6f18ffc50f0f\",\n      \"schematicName\": \"Schematic1\",\n      \"schematicUuid\": \"9dd107c715eb3cee\"\n    },\n    \"passed\": false,\n    \"violations\": [\n      {\n        \"count\": 1,\n        \"list\": [\n          {\n            \"count\": 1,\n            \"list\": [\n              {\n                \"errorObjType\": \"Netlist Error\",\n                \"errorType\": \"Netlist Error\",\n                \"explanation\": {\n                  \"param\": {},\n                  \"str\": \"PCB and schematic netlist does not match. You can click on the rule name \\\"Import Changes\\\" to view the difference.\"\n                },\n                \"globalIndex\": \"err0\",\n                \"obj1\": {\n                  \"suffix\": \"\",\n                  \"typeName\": \"Schematic Netlist\"\n                },\n                \"obj2\": {\n                  \"suffix\": \"\",\n                  \"typeName\": \"PCB Netlist\"\n                },\n                \"objs\": [\n                  \"err0\"\n                ],\n                \"parentId\": \"DRCTab|_|Errors|_|Netlist Error|_|Netlist Error\",\n                \"ruleName\": \"Import Changes\",\n                \"ruleTypeName\": \"Import Changes\",\n                \"visible\": true\n              }\n            ],\n            \"name\": \"Netlist Error\",\n            \"title\": [\n              \"Netlist Error\",\n              \"(1)\"\n            ],\n            \"visible\": true\n          }\n        ],\n        \"name\": \"Netlist Error\",\n        \"title\": [\n          \"Netlist Error\",\n          \"(1)\"\n        ],\n        \"visible\": true\n      }\n    ]\n  }\n}\n",
+        "stderr": "pcb drc: native verdict failed; inspect the returned violations\n"
+      },
+      "ok": false,
+      "result_summary": null
+    },
+    {
+      "step": "net-path",
+      "skipped": true,
+      "reason": "multi-layer path: native net-path proves one layer only; use fresh reload + DRC + solver check instead",
+      "result": {
+        "exit_code": null,
+        "stdout": ""
+      },
+      "ok": false
+    }
+  ]
+}
