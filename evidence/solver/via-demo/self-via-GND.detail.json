@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "solver": "constraint-pcb-agent/scripts/solver.py v1.0",
+  "reason": "",
+  "planSha256": "5f8f9ea597e7ab0f5bb838b6c918b7174d272eee6f45f5d9ae71a5802f6bddcd",
+  "lengthMil": 1208.284271,
+  "bends": 2,
+  "states": 27035,
+  "layers": [
+    1,
+    2
+  ],
+  "vias": [
+    {
+      "x": 581.9,
+      "y": 850.6
+    },
+    {
+      "x": 1651.9,
+      "y": 850.6
+    }
+  ],
+  "routes": [
+    {
+      "layer": 1,
+      "widthMil": 10.0,
+      "points": [
+        [
+          516.9,
+          840.6
+        ],
+        [
+          526.9,
+          850.6
+        ]
+      ]
+    },
+    {
+      "layer": 1,
+      "widthMil": 10.0,
+      "points": [
+        [
+          526.9,
+          850.6
+        ],
+        [
+          581.9,
+          850.6
+        ]
+      ]
+    },
+    {
+      "layer": 2,
+      "widthMil": 10.0,
+      "points": [
+        [
+          581.9,
+          850.6
+        ],
+        [
+          1651.9,
+          850.6
+        ]
+      ]
+    },
+    {
+      "layer": 1,
+      "widthMil": 10.0,
+      "points": [
+        [
+          1651.9,
+          850.6
+        ],
+        [
+          1661.9,
+          840.6
+        ]
+      ]
+    },
+    {
+      "layer": 1,
+      "widthMil": 10.0,
+      "points": [
+        [
+          1661.9,
+          840.6
+        ],
+        [
+          1716.9,
+          840.6
+        ]
+      ]
+    }
+  ]
+}

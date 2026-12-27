@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""自研求解器离线自检：几何单测、官方双向复验、双层换孔能力边界、负例阻断。"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from solver import (  # noqa: E402
+    Board, route_pair, verify_plan, seg_seg_dist, seg_poly_dist,
+    seg_poly_boundary_dist, rect_poly, point_in_poly, sha256_file,
+)
+
+
+def check(name: str, ok: bool, detail: str = "") -> dict:
+    return {"name": name, "pass": bool(ok), "detail": detail}
+
+
+def main() -> int:
+    results: list[dict] = []
+    ev = ROOT / "evidence" / "solver"
+    board_path = ROOT / "evidence" / "phase1" / "board-case1.json"
+    req_path = ROOT / "evidence" / "phase1" / "requests" / "REQ-001.json"
+    board = Board(json.loads(board_path.read_text(encoding="utf-8")), sha256_file(board_path))
+    req = json.loads(req_path.read_text(encoding="utf-8"))
+
+    # 1) 基础几何单测
+    results.append(check("geom:orthogonal_segments",
+                         abs(seg_seg_dist((0, 0), (10, 0), (5, 3), (5, 8)) - 3.0) < 1e-9))
+    results.append(check("geom:crossing_segments",
+                         seg_seg_dist((0, 0), (10, 0), (5, -3), (5, 3)) < 1e-9))
+    results.append(check("geom:point_in_rect",
+                         point_in_poly(0, 0, rect_poly(0, 0, 10, 10))))
+    results.append(check("geom:seg_poly_dist_inside_zero",
+                         seg_poly_dist((0, 0), (1, 0), rect_poly(0, 0, 10, 10)) < 1e-9))
+    results.append(check("geom:boundary_dist_inside_positive",
+                         abs(seg_poly_boundary_dist((0, 0), (0, 0),
+                                                    rect_poly(0, 0, 10, 10)) - 5.0) < 1e-9))
+
+    # 2) 官方与自研双向复验对照
+    cmp_path = ev / "comparison" / "comparison.json"
+    if cmp_path.is_file():
+        cmp = json.loads(cmp_path.read_text(encoding="utf-8"))
+        results.append(check("solver:comparison_cross_check_all_pass",
+                             cmp["cross_check_all_pass"]))
+        for row in cmp["rows"]:
+            net = row["net"]
+            results.append(check(f"solver:{net}:official_and_self_pass",
+                                 row["official"]["status"] == "pass" and
+                                 row["self"]["status"] == "pass"))
+            results.append(check(f"solver:{net}:lengths_match",
+                                 abs(row["official"]["lengthMil"] -
+                                     row["self"]["lengthMil"]) < 0.001))
+            results.append(check(f"solver:{net}:official_check_on_self",
+                                 row["cross_check"]["official_check_on_self_plan"]["status"] == "pass"))
+            results.append(check(f"solver:{net}:self_check_on_official",
+                                 row["cross_check"]["self_check_on_official_plan"]["status"] == "pass"))
+    else:
+        results.append(check("solver:comparison_exists", False, "missing comparison.json"))
+
+    # 3) 双层换孔能力边界实证
+    blocked = ev / "via-demo" / "blocked-board.json"
+    if blocked.is_file():
+        bb = Board(json.loads(blocked.read_text(encoding="utf-8")), sha256_file(blocked))
+        off = json.loads((ev / "via-demo" / "official-GND.json").read_text(encoding="utf-8"))
+        results.append(check("via_demo:official_single_layer_incomplete",
+                             off["status"] == "incomplete"))
+        two = dict(req, allowVias=True, layers=[1, 2])
+        r = route_pair(bb, two)
+        results.append(check("via_demo:self_two_layer_pass", r.status == "pass", r.reason))
+        results.append(check("via_demo:uses_two_layers", r.layers == [1, 2]))
+        results.append(check("via_demo:uses_two_vias", len(r.vias) == 2))
+        results.append(check("via_demo:no_via_in_pad", all(
+            seg_poly_dist(p, p, pad.poly) >= bb.rules["viaDiameterMil"] / 2 - 1e-9
+            for p in r.vias for pad in bb.pads.values())))
+        plan = json.loads((ev / "via-demo" / "self-via-GND.detail.json").read_text(encoding="utf-8"))
+        plan = dict(plan, boardSha256=sha256_file(blocked),
+                    requestSha256=sha256_file(req_path))
+        chk = verify_plan(bb, two, plan, sha256_file(blocked), sha256_file(req_path))
+        results.append(check("via_demo:independent_verify_pass", chk["status"] == "pass",
+                             str(chk["errors"])))
+    else:
+        results.append(check("via_demo:fixture_exists", False))
+
+    # 4) 负例阻断
+    results.append(check("negative:net_mismatch",
+                         route_pair(board, dict(req, net="VOUT")).status == "rejected"))
+    results.append(check("negative:width_below_spec",
+                         route_pair(board, dict(req, widthMil=1.0)).status == "rejected"))
+    results.append(check("negative:missing_pad",
+                         route_pair(board, dict(req, **{"from": "U9.1"})).status == "rejected"))
+    results.append(check("negative:allow_via_in_pad_false_rejects_pad_center",
+                         route_pair(board, dict(req, allowVias=True, layers=[1, 2],
+                                                allowViaInPad=False)).vias != [(516.9, 840.6)]))
+    # 5) 多网批量求解
+    batch = ev / "batch-case1.json"
+    if batch.is_file():
+        b = json.loads(batch.read_text(encoding="utf-8"))
+        results.append(check("batch:all_pass", b["all_pass"] and len(b["results"]) == 2))
+
+    out = {"ok": all(x["pass"] for x in results),
+           "passed": sum(1 for x in results if x["pass"]),
+           "failed": sum(1 for x in results if not x["pass"]),
+           "total": len(results), "results": results}
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out")
+    args = ap.parse_args()
+    text = json.dumps(out, ensure_ascii=False, indent=2)
+    if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(text, encoding="utf-8")
+    print(json.dumps({k: v for k, v in out.items() if k != "results"}, ensure_ascii=False))
+    if not out["ok"]:
+        for r in results:
+            if not r["pass"]:
+                print("FAIL:", r["name"], r["detail"])
+    return 0 if out["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

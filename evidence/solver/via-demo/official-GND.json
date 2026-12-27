@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "incomplete",
+  "boardSha256": "ad1f883f7e9dd1d090bf211a76831050ba62c589f55365ce3743292608954471",
+  "requestSha256": "4987c42f0d2705c7a7ccdccb10d2f84122cece3cffa602c8c56f2215a02ca388",
+  "preview": "evidence/solver/via-demo/official-GND.svg",
+  "search": {
+    "status": "incomplete",
+    "reason": "no-path-within-bounds",
+    "states": 80209,
+    "length": 0,
+    "bends": 0
+  },
+  "lengthMil": 0,
+  "bends": 0,
+  "reasons": [
+    "no-path-within-bounds"
+  ],
+  "limitations": [
+    "offline single-layer endpoint-pair proof only; no editor writes or saved-state evidence",
+    "no global optimality, whole-board routing, differential-pair, impedance or return-path proof"
+  ]
+}

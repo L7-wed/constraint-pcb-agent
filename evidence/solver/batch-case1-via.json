@@ -1,0 +1,42 @@
+{
+  "board": "evidence\\phase1\\board-case1.json",
+  "strategy": "evidence\\phase1\\case1-strategy.json",
+  "boardSha256": "9b763e824544d9a3ffd6b3f0fbebb0e5a7d1dbb97fe3cda86004f3fd93d43b4e",
+  "allow_vias": true,
+  "max_rounds": 4,
+  "rounds": [
+    {
+      "round": 1,
+      "attempted": [
+        "REQ-001",
+        "REQ-002"
+      ],
+      "failed": []
+    }
+  ],
+  "results": {
+    "REQ-001": {
+      "net": "GND",
+      "status": "pass",
+      "lengthMil": 1212.426407,
+      "bends": 2,
+      "vias": 0,
+      "states": 666,
+      "layers": [
+        1
+      ]
+    },
+    "REQ-002": {
+      "net": "VIN",
+      "status": "pass",
+      "lengthMil": 1200.0,
+      "bends": 0,
+      "vias": 0,
+      "states": 241,
+      "layers": [
+        1
+      ]
+    }
+  },
+  "all_pass": true
+}

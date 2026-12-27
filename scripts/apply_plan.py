@@ -35,7 +35,11 @@ def parse_json(text):
 
 def main():
     ap = argparse.ArgumentParser(description="求解候选路径写回与举证")
-    ap.add_argument("--plan", required=True, help="route solve 生成的 plan.json")
+    ap.add_argument("--plan", required=True, help="求解器生成的 plan.json（官方兼容格式）")
+    ap.add_argument("--detail", default="",
+                    help="自研求解器的 *.detail.json（含 routes/vias，用于双层换孔写回）")
+    ap.add_argument("--hole", default="", help="过孔钻孔直径 mil（仅双层 detail 写回时使用）")
+    ap.add_argument("--diameter", default="", help="过孔外径 mil（仅双层 detail 写回时使用）")
     ap.add_argument("--project", required=True, help="工程 UUID 或名称")
     ap.add_argument("--doc", required=True, help="PCB 文档名或 UUID")
     ap.add_argument("--from", dest="src", default="", help="起点 位号.焊盘")
@@ -53,16 +57,44 @@ def main():
     layer = cand["layer"]
     width = cand["widthMil"]
     points = cand["points"]
+    detail = json.loads(Path(args.detail).read_text(encoding="utf-8")) if args.detail else None
+    if detail and detail.get("status") != "pass":
+        raise SystemExit("detail.json status != pass，拒绝写回")
     common = ["--project", args.project, "--doc", args.doc]
 
     steps = []
-    for i in range(len(points) - 1):
-        x1, y1 = points[i]
-        x2, y2 = points[i + 1]
-        cmd = ["easyeda", "pcb", "track", "--x1", str(x1), "--y1", str(y1),
-               "--x2", str(x2), "--y2", str(y2), "--net", net,
-               "--layer", str(layer), "--width", str(width)] + common
-        steps.append({"segment": i, "result": run(cmd)})
+    written_segments = 0
+    if detail:
+        # 双层换孔路径：先写各层 track，再写过孔
+        routes = detail.get("routes", [])
+        for r in routes:
+            pts = r["points"]
+            lyr, w = r["layer"], r.get("widthMil", width)
+            for i in range(len(pts) - 1):
+                x1, y1 = pts[i]
+                x2, y2 = pts[i + 1]
+                cmd = ["easyeda", "pcb", "track", "--x1", str(x1), "--y1", str(y1),
+                       "--x2", str(x2), "--y2", str(y2), "--net", net,
+                       "--layer", str(lyr), "--width", str(w)] + common
+                steps.append({"segment": written_segments, "layer": lyr, "result": run(cmd)})
+                written_segments += 1
+        for i, v in enumerate(detail.get("vias", [])):
+            cmd = ["easyeda", "pcb", "via", "--x", str(v["x"]), "--y", str(v["y"]),
+                   "--net", net]
+            if args.hole:
+                cmd += ["--hole", args.hole]
+            if args.diameter:
+                cmd += ["--diameter", args.diameter]
+            steps.append({"via": i, "result": run(cmd + common)})
+    else:
+        for i in range(len(points) - 1):
+            x1, y1 = points[i]
+            x2, y2 = points[i + 1]
+            cmd = ["easyeda", "pcb", "track", "--x1", str(x1), "--y1", str(y1),
+                   "--x2", str(x2), "--y2", str(y2), "--net", net,
+                   "--layer", str(layer), "--width", str(width)] + common
+            steps.append({"segment": i, "result": run(cmd)})
+            written_segments += 1
 
     if not args.no_lock:
         steps.append({"step": "track-lock", "result": run(
@@ -75,10 +107,16 @@ def main():
         ["easyeda", "pcb", "track-list", "--project", args.project, "--doc", args.doc])})
     steps.append({"step": "drc", "result": run(
         ["easyeda", "pcb", "drc", "--json", "--timeout", "30"] + common)})
-    if args.src and args.dst:
+    multi_layer = bool(detail and (len(detail.get("layers", [])) > 1 or detail.get("vias")))
+    if args.src and args.dst and not multi_layer:
         steps.append({"step": "net-path", "result": run(
             ["easyeda", "pcb", "net-path", "--from", args.src, "--to", args.dst,
              "--net", net, "--layer", str(layer)] + common)})
+    elif multi_layer:
+        steps.append({"step": "net-path", "skipped": True,
+                      "reason": "multi-layer path: native net-path proves one layer only; "
+                                "use fresh reload + DRC + solver check instead",
+                      "result": {"exit_code": None, "stdout": ""}})
 
     for s in steps:
         stdout = s["result"].get("stdout", "")
@@ -95,8 +133,10 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "plan": args.plan, "net": net, "layer": layer,
-        "widthMil": width, "segments": len(points) - 1,
+        "plan": args.plan, "detail": args.detail or None, "net": net, "layer": layer,
+        "widthMil": width, "segments": written_segments,
+        "multi_layer": multi_layer,
+        "vias": len(detail.get("vias", [])) if detail else 0,
         "locked": not args.no_lock,
         "steps": steps,
     }, ensure_ascii=False, indent=2), encoding="utf-8")

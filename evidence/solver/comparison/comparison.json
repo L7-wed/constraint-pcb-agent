@@ -1,0 +1,75 @@
+{
+  "board": "evidence\\phase1\\board-case1.json",
+  "boardSha256": "9b763e824544d9a3ffd6b3f0fbebb0e5a7d1dbb97fe3cda86004f3fd93d43b4e",
+  "official_capability": "TOP/BOTTOM single-layer, zero new vias, endpoint-pair proof only",
+  "self_capability": "two-layer via-capable, 45-degree A*, exact measured geometry, multi-net + rip-up",
+  "rows": [
+    {
+      "request": "REQ-001.json",
+      "net": "GND",
+      "official": {
+        "exit": 0,
+        "status": "pass",
+        "lengthMil": 1212.4264068711927,
+        "bends": 2,
+        "states": 2882
+      },
+      "self": {
+        "exit": 0,
+        "status": "pass",
+        "lengthMil": 1212.426407,
+        "bends": 2
+      },
+      "cross_check": {
+        "official_check_on_self_plan": {
+          "exit": 0,
+          "status": "pass"
+        },
+        "self_check_on_official_plan": {
+          "exit": 0,
+          "status": "pass"
+        }
+      },
+      "messages": {
+        "official_solve": "evidence\\solver\\comparison\\official-GND.json\nroute solve: pass → evidence\\solver\\comparison\\official-GND.json + evidence\\solver\\comparison\\official-GND.svg",
+        "self_solve": "SOLVE pass net=GND length=1212.4264mil bends=2 states=666 vias=0 layers=[1] independent_check=pass",
+        "official_check": "evidence\\solver\\comparison\\official-check-on-self-GND.json\nroute check: pass → evidence\\solver\\comparison\\official-check-on-self-GND.json + evidence\\solver\\comparison\\official-check-on-self-GND.svg",
+        "self_check": "CHECK pass errors=[]"
+      }
+    },
+    {
+      "request": "REQ-002.json",
+      "net": "VIN",
+      "official": {
+        "exit": 0,
+        "status": "pass",
+        "lengthMil": 1200,
+        "bends": 0,
+        "states": 0
+      },
+      "self": {
+        "exit": 0,
+        "status": "pass",
+        "lengthMil": 1200.0,
+        "bends": 0
+      },
+      "cross_check": {
+        "official_check_on_self_plan": {
+          "exit": 0,
+          "status": "pass"
+        },
+        "self_check_on_official_plan": {
+          "exit": 0,
+          "status": "pass"
+        }
+      },
+      "messages": {
+        "official_solve": "evidence\\solver\\comparison\\official-VIN.json\nroute solve: pass → evidence\\solver\\comparison\\official-VIN.json + evidence\\solver\\comparison\\official-VIN.svg",
+        "self_solve": "SOLVE pass net=VIN length=1200.0000mil bends=0 states=241 vias=0 layers=[1] independent_check=pass",
+        "official_check": "evidence\\solver\\comparison\\official-check-on-self-VIN.json\nroute check: pass → evidence\\solver\\comparison\\official-check-on-self-VIN.json + evidence\\solver\\comparison\\official-check-on-self-VIN.svg",
+        "self_check": "CHECK pass errors=[]"
+      }
+    }
+  ],
+  "cross_check_all_pass": true
+}

@@ -68,6 +68,10 @@ def main():
                     help="离线复现：使用给定的真实板快照 JSON，不依赖 EDA 窗口；"
                          "省略则实时调用 pcb dump --include-copper 导出当前工程板快照")
     ap.add_argument("--evidence-root", default=None)
+    ap.add_argument("--solver", choices=["official", "self"], default="official",
+                    help="official=官方 pcb route solve；self=自研 scripts/solver.py（输出仍由官方 route check 独立复验）")
+    ap.add_argument("--allow-vias", action="store_true",
+                    help="仅 --solver self 有效：启用双层换孔（超出官方单层零过孔范围）")
     args = ap.parse_args()
 
     if args.execute and args.board:
@@ -129,12 +133,26 @@ def main():
             rid, net = req["request_id"], req["net"]
             req_file = req_dir / f"{rid}.json"
             plan_out, check_out = ev / f"solve-{net}.json", ev / f"check-{net}.json"
-            s = run([CLI, "pcb", "route", "solve", "--board", str(board),
-                     "--from", str(req_file), "--out", str(plan_out)], f"route_solve:{net}", steps)
-            c = run([CLI, "pcb", "route", "check", "--board", str(board),
-                     "--from", str(req_file), "--plan", str(plan_out),
-                     "--out", str(check_out)], f"route_check:{net}", steps)
-            solve_checks.append({"request": rid, "net": net,
+            if args.solver == "self":
+                solve_cmd = py("solver.py", "solve", "--board", str(board),
+                               "--from", str(req_file), "--out", str(plan_out))
+                if args.allow_vias:
+                    solve_cmd.append("--allow-vias")
+            else:
+                solve_cmd = [CLI, "pcb", "route", "solve", "--board", str(board),
+                             "--from", str(req_file), "--out", str(plan_out)]
+            s = run(solve_cmd, f"{args.solver}_solve:{net}", steps)
+            # 单层零过孔时由官方 route check 独立复验；双层换孔用自研独立复验
+            if args.allow_vias and args.solver == "self":
+                c = run(py("solver.py", "check", "--board", str(board),
+                           "--from", str(req_file), "--plan",
+                           str(plan_out.with_name(plan_out.stem + ".detail.json")),
+                           "--out", str(check_out)), f"self_route_check:{net}", steps)
+            else:
+                c = run([CLI, "pcb", "route", "check", "--board", str(board),
+                         "--from", str(req_file), "--plan", str(plan_out),
+                         "--out", str(check_out)], f"route_check:{net}", steps)
+            solve_checks.append({"request": rid, "net": net, "solver": args.solver,
                                  "solve_exit": s["exit_code"], "check_exit": c["exit_code"],
                                  "plan": str(plan_out), "check": str(check_out)})
 
@@ -152,11 +170,13 @@ def main():
                           if o["net"] == net), {})
             pads = order.get("pads", [])
             extra = [] if order.get("lock_after_write") else ["--no-lock"]
-            a = run(py("apply_plan.py", "--plan", str(po), "--project", args.project,
-                       "--doc", args.doc, "--from", pads[0] if pads else "",
-                       "--to", pads[1] if len(pads) > 1 else "", *extra,
-                       "--out", str(ev / f"apply-{net}.json")),
-                    f"apply_plan:{net}", steps)
+            apply_cmd = py("apply_plan.py", "--plan", str(po), "--project", args.project,
+                           "--doc", args.doc, "--from", pads[0] if pads else "",
+                           "--to", pads[1] if len(pads) > 1 else "", *extra,
+                           "--out", str(ev / f"apply-{net}.json"))
+            if args.solver == "self":
+                apply_cmd += ["--detail", str(po.with_name(po.stem + ".detail.json"))]
+            a = run(apply_cmd, f"apply_plan:{net}", steps)
             applies.append(str(ev / f"apply-{net}.json"))
         run([CLI, "pcb", "drc", "--json", "--project", args.project, "--doc", args.doc],
             "drc_after", steps, out_file=drc_after)

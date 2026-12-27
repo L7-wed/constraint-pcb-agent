@@ -1,0 +1,133 @@
+{
+  "ok": true,
+  "passed": 25,
+  "failed": 0,
+  "total": 25,
+  "results": [
+    {
+      "name": "geom:orthogonal_segments",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "geom:crossing_segments",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "geom:point_in_rect",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "geom:seg_poly_dist_inside_zero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "geom:boundary_dist_inside_positive",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "solver:comparison_cross_check_all_pass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "solver:GND:official_and_self_pass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "solver:GND:lengths_match",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "solver:GND:official_check_on_self",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "solver:GND:self_check_on_official",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "solver:VIN:official_and_self_pass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "solver:VIN:lengths_match",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "solver:VIN:official_check_on_self",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "solver:VIN:self_check_on_official",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "via_demo:official_single_layer_incomplete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "via_demo:self_two_layer_pass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "via_demo:uses_two_layers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "via_demo:uses_two_vias",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "via_demo:no_via_in_pad",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "via_demo:independent_verify_pass",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "negative:net_mismatch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "negative:width_below_spec",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "negative:missing_pad",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "negative:allow_via_in_pad_false_rejects_pad_center",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "batch:all_pass",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

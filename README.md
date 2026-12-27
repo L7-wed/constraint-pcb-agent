@@ -7,7 +7,7 @@
 把「资料喂入 → 提取约束 → 分级规范表 → 驱动布线」从单点想法升级为**可编译、可执行、可举证**的工程闭环：
 
 - **AI 策略层**只做顺序、拓扑、冲突仲裁与失败重排，不输出走线坐标；
-- **确定性求解器**在真实板快照上计算几何，由 `pcb route check` 独立复验；
+- **自研确定性求解器**（`scripts/solver.py`）在真实板快照上计算几何，单层零过孔输出兼容并由官方 `pcb route check` 独立复验；
 - **easyeda CLI** 负责规则注入、写回工程与原生校验；
 - **规范表**每条约束带来源、量化值、优先级、可执行层级、置信度与验证命令。
 
@@ -19,7 +19,7 @@
 2. 确认 easyeda CLI：`easyeda --version` 返回 `v1.16.0` 或更高版本。
 3. 启动 daemon 并确认连接：`easyeda daemon start`，再运行 `easyeda health`，确认 `status=found`、`connectorVersionOk=true`、capabilities 含 `pcb.v1`。
 4. 本仓库仅依赖 Python 3 标准库，无需 pip 安装；把本目录作为 Agent Skill 挂载到 Agent 工作区即可。
-5. 离线复现（无需 EDA 窗口）只需 Python 3 + easyeda CLI 可执行文件，因为 `pcb route solve / route check` 是离线命令，输入是真实板快照 JSON。
+5. 离线复现（无需 EDA 窗口）只需 Python 3 + easyeda CLI 可执行文件，因为自研 `scripts/solver.py` 与 `pcb route solve / route check` 均为离线命令，输入是真实板快照 JSON。
 
 ## 运行命令
 
@@ -63,12 +63,20 @@ python3 scripts/strategy.py --spec cases/case1_mcu_min/constraints.json \
   --out evidence/phase1/case1-strategy.json \
   --emit-requests evidence/phase1/requests
 
-# 求解器逐网求解 + 独立复验（离线，输入为真实板快照）
-easyeda pcb route solve --board evidence/phase1/board-case1.json \
-  --from evidence/phase1/requests/REQ-001.json --out evidence/phase1/solve-GND.json
+# 自研求解器（单层零过孔，输出兼容官方 check）
+python3 scripts/solver.py solve --board evidence/phase1/board-case1.json \
+  --from evidence/phase1/requests/REQ-001.json --out evidence/solver/solver-GND.json
 easyeda pcb route check --board evidence/phase1/board-case1.json \
-  --from evidence/phase1/requests/REQ-001.json \
-  --plan evidence/phase1/solve-GND.json --out evidence/phase1/check-GND.json
+  --from evidence/phase1/requests/REQ-001.json --plan evidence/solver/solver-GND.json \
+  --out evidence/solver/official-check-GND.json
+# 自研双层换孔（官方 route solve 不支持，能力边界实证见 evidence/solver/REPORT.md）
+python3 scripts/solver.py solve --board evidence/solver/via-demo/blocked-board.json \
+  --from evidence/phase1/requests/REQ-001.json --out evidence/solver/via-demo/self-via-GND.json --allow-vias
+# 官方基线对照与双向独立复验（完整报告见 evidence/solver/REPORT.md）
+python3 scripts/compare_solver.py \
+  --board evidence/phase1/board-case1.json \
+  --requests evidence/phase1/requests/REQ-001.json evidence/phase1/requests/REQ-002.json \
+  --out-dir evidence/solver/comparison
 
 # 逐条约束举证聚合
 python3 scripts/verify_evidence.py --spec cases/case1_mcu_min/constraints.json \
@@ -83,8 +91,9 @@ python3 scripts/verify_evidence.py --spec cases/case1_mcu_min/constraints.json \
 # 规则库完整性与索引生成（127 条 / 7 域）
 python3 scripts/check_rules.py --write-index
 
-# 离线流水线自检（429 项断言）
+# 离线流水线自检（429 项）+ 自研求解器自检（25 项）
 python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
+python3 scripts/test_solver.py --out evidence/solver/solver-tests.json
 ```
 
 ## 测试案例与预期结果
@@ -106,7 +115,7 @@ python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
 | 写回与连通 | `net-path` 对 GND（U1.3→U2.3）与 VIN（U1.1→U2.1）均 PASS |
 | DRC 收敛 | 写回前 5 项违规（4× Connection Error + 1× Netlist Error）→ 写回后 1 项（仅 Netlist Error），**4 个断连违规全部消除** |
 | 逐条举证 | 8 条约束：3 `machine_verified`、4 `machine_measured`、1 `human_review_required`、0 `evidence_missing`；P0 机器证据率 83.33% |
-| 离线自检 | 429 项断言全通过，含 4 个负例阻断测试 |
+| 离线自检 | 429 项流水线断言 + 25 项求解器断言全通过，含负例阻断测试 |
 
 > 剩余 1 项 Netlist Error 来自测试夹具直接在 PCB 上加器件、未同步原理图，属夹具局限，如实保留不做掩盖。
 
@@ -117,7 +126,8 @@ python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
 | `SKILL.md` | Skill 入口与完整 Workflow（含运行时资料收集第 0 步） |
 | `schema/constraint_spec.schema.json` | 规范表数据契约 |
 | `rules/` | 七域普遍性规则库 127 条，每条带出处与适用条件；`rules/README.md` 为结构说明，`rules/INDEX.md` 为全量速查表，`rules/sources.json` 为资料总表 |
-| `scripts/` | 规则库校验、校验、编译、策略、写回、举证、自检、一键运行共 10 个脚本 |
+| `scripts/` | 规则库校验、校验、编译、策略、自研求解器、对比、写回、举证、自检、一键运行共 13 个脚本 |
+| `evidence/solver/` | 自研求解器实测报告、官方双向复验、双层换孔能力边界实证与 25 项自检 |
 | `cases/` | 3 个可运行案例（规范表 + 板快照 + 校验报告 + 编译计划） |
 | `evidence/phase0/` | 第 0 阶段真机能力验证与 `REPORT.md` |
 | `evidence/phase1/` | 案例 1 在线实测完整举证（规则注入、策略、求解、写回、DRC 收敛、逐条举证） |
@@ -128,8 +138,9 @@ python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
 
 ## 现有限制
 
-- 首版求解器限定 TOP/BOTTOM 两层、单网最多 2 个过孔；四层板仅开放规则注入与校验。
-- `pcb route solve` 为离线单层零过孔寻路；多层换孔、差分并行、等长蛇形属第二阶段扩展。
+- 自研求解器限定 TOP/BOTTOM 两层、单网最多 2 个过孔；四层板仅开放规则注入与校验。
+- 自研 `scripts/solver.py` 已支持双层换孔与多网 rip-up；差分并行、等长蛇形、受控阻抗仍属第二阶段扩展。
+- 双层换孔路径的 EDA 真机写回尚未实测，`apply_plan.py --detail` 已实现但需在用户打开 EDA 窗口后举证。
 - 交互式智能布线（推挤、避让、差分布线、蛇形等长、扇出）无开放 `eda.*` API。
 - 受控阻抗不能从平台数据推导，需外部阻抗计算（嘉立创阻抗计算器 / IPC-2152 载流用 Saturn PCB Toolkit）并实板验证。
 - C 类约束只能人工复核，项目明确不冒充机器通过。

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "boardSha256": "ad1f883f7e9dd1d090bf211a76831050ba62c589f55365ce3743292608954471",
+  "requestSha256": "4987c42f0d2705c7a7ccdccb10d2f84122cece3cffa602c8c56f2215a02ca388",
+  "preview": "evidence\\solver\\via-demo\\self-via-GND.svg",
+  "candidate": {
+    "net": "GND",
+    "layer": 1,
+    "widthMil": 10.0,
+    "points": []
+  },
+  "search": {
+    "status": "found",
+    "points": [],
+    "states": 27035,
+    "length": 1208.284271247462,
+    "bends": 2
+  },
+  "lengthMil": 1208.284271,
+  "bends": 2,
+  "limitations": [
+    "deterministic grid A* with exact measured geometry; no global optimality claim",
+    "official pcb route check compatibility applies to single-layer zero-via plans only"
+  ]
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="788" height="600" viewBox="0 0 788 600">
+<rect width="100%" height="100%" fill="#111827"/>
+<polygon points="16.98,583.02 16.98,16.98 771.70,16.98 771.70,583.02" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+<polygon points="193.47,342.36 230.60,342.36 230.60,326.02 193.47,326.02" fill="#f59e0b" fill-opacity="0.5"/>
+<polygon points="193.47,308.17 230.60,308.17 230.60,291.83 193.47,291.83" fill="#f59e0b" fill-opacity="0.5"/>
+<polygon points="193.47,273.98 230.60,273.98 230.60,257.64 193.47,257.64" fill="#f59e0b" fill-opacity="0.5"/>
+<polygon points="646.30,342.36 683.43,342.36 683.43,326.02 646.30,326.02" fill="#f59e0b" fill-opacity="0.5"/>
+<polygon points="646.30,308.17 683.43,308.17 683.43,291.83 646.30,291.83" fill="#f59e0b" fill-opacity="0.5"/>
+<polygon points="646.30,273.98 683.43,273.98 683.43,257.64 646.30,257.64" fill="#f59e0b" fill-opacity="0.5"/>
+<line x1="212.04" y1="300.00" x2="244.11" y2="267.92" stroke="#64748b" stroke-width="3.77"/>
+<line x1="244.11" y1="267.92" x2="632.79" y2="267.92" stroke="#64748b" stroke-width="3.77"/>
+<line x1="632.79" y1="267.92" x2="664.87" y2="300.00" stroke="#64748b" stroke-width="3.77"/>
+<line x1="212.04" y1="265.81" x2="217.70" y2="260.15" stroke="#22c55e" stroke-width="3.77"/>
+<line x1="217.70" y1="260.15" x2="659.21" y2="260.15" stroke="#22c55e" stroke-width="3.77"/>
+<line x1="659.21" y1="260.15" x2="664.87" y2="265.81" stroke="#22c55e" stroke-width="3.77"/>
+</svg>
