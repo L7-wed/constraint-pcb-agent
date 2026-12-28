@@ -1,5 +1,9 @@
 # 约束驱动型 PCB 设计 Agent
 
+[![CI](https://github.com/L7-wed/constraint-pcb-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/L7-wed/constraint-pcb-agent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%2B%20stdlib-blue.svg)](.github/workflows/ci.yml)
+
 面向嘉立创 EDA 专业版的约束驱动型 PCB 质量管控 Agent Skill（AI Agent 赛道 / Agent Skill + Workflow）。
 
 ## 解决什么问题
@@ -95,6 +99,11 @@ python3 scripts/check_rules.py --write-index
 python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
 python3 scripts/test_solver.py --out evidence/solver/solver-tests.json
 python3 scripts/test_layout.py --out evidence/layout/layout-tests.json
+```
+
+以上离线自检与 5 个案例规范表硬门禁（`validate_spec.py`）已由 GitHub Actions CI（`.github/workflows/ci.yml`）在 Python 3.10–3.13 矩阵上自动运行，并附带开源许可证与版权/隐私文件红线检查（禁止 PDF/EPUB/工程归档/交接日志入库），无需嘉立创 EDA 客户端或 `easyeda` 可执行文件即可复现全部 547 项断言。
+
+```bash
 
 # layout 布局最小验证（离线优化 → placement.json / placement.svg / 逐条约束报告）
 python3 scripts/validate_spec.py --spec cases/case_b4_layout/constraints.json
@@ -163,6 +172,8 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 | `acceptance.md` | 目标验收表 |
 | `docs/demo-script.md` | 演示视频脚本（含异常场景） |
 | `docs/experiment.md` | 2×2 对照实验设计 |
+| `.github/workflows/ci.yml` | GitHub Actions CI：开源许可证与版权卫生门禁 + 127 条规则库校验 + 5 案例硬门禁 + 547 项离线断言（Python 3.10–3.13） |
+| `LICENSE` | MIT 开源许可证 |
 
 ## 现有限制
 
@@ -175,9 +186,11 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 - C 类约束只能人工复核，项目明确不冒充机器通过。
 - 本项目为辅助设计工具，生成的工程需人工复核签核后才具备打样条件。
 
-## 版权与原创声明
+## 版权、许可证与原创声明
 
-第三方标准、教材与应用笔记 PDF/EPUB/JPG **不进入公开仓库**（`.gitignore` 排除），仅以「标准编号 + 章节/页码 + 版本」形式引用；规则库不大段摘抄原文。所有指标均附原始 JSON 日志与命令出处，不使用预设结果代替实际运行。
+本作品为参赛者原创开发，代码、脚本、工作流与自有文档采用 **MIT 开源许可证**发布（见根目录 [`LICENSE`](LICENSE)）。
+
+第三方标准、教材与应用笔记 PDF/EPUB/JPG **不进入公开仓库**（`.gitignore` 排除并由 CI 门禁强制检查），仅以「标准编号 + 章节/页码 + 版本」形式引用；规则库不大段摘抄原文。所有指标均附原始 JSON 日志与命令出处，不使用预设结果代替实际运行。
 
 ## 参赛话题
 

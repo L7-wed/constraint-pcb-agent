@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  offline-tests:
+    name: Offline self-tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12', '3.13']
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Open-source license & copyright hygiene gate
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import Path
+
+          lic = Path("LICENSE")
+          assert lic.is_file(), "LICENSE file missing: repo must carry an open-source license"
+          assert "MIT License" in lic.read_text(encoding="utf-8"), "LICENSE must contain MIT License text"
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          forbidden_ext = {".pdf", ".epub", ".epro", ".epro2"}
+          bad = [p for p in tracked
+                 if Path(p).suffix.lower() in forbidden_ext
+                 or "handoff" in p.lower()
+                 or "handover" in p.lower()]
+          assert not bad, f"Forbidden copyrighted/private files tracked in git: {bad}"
+          print(f"Hygiene OK: LICENSE present; {len(tracked)} tracked files free of PDF/EPUB/epro/handover artifacts.")
+          PY
+
+      - name: Verify 127-rule knowledge base integrity
+        run: python3 scripts/check_rules.py
+
+      - name: Hard-gate all shipped constraint specs
+        run: |
+          SPEC_OUT="$(mktemp -d)"
+          for spec in cases/*/constraints.json; do
+            name="$(basename "$(dirname "$spec")")"
+            python3 scripts/validate_spec.py --spec "$spec" --out "$SPEC_OUT/$name.json"
+          done
+          echo "All 5 constraint specifications passed validate_spec.py."
+
+      - name: Run offline self-test suites (547 assertions)
+        run: |
+          TEST_OUT="$(mktemp -d)"
+          python3 scripts/test_pipeline.py --out "$TEST_OUT/pipeline-tests.json"
+          python3 scripts/test_solver.py --out "$TEST_OUT/solver-tests.json"
+          python3 scripts/test_layout.py --out "$TEST_OUT/layout-tests.json"
+          python3 - "$TEST_OUT" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          out = Path(sys.argv[1])
+          p = json.loads((out / "pipeline-tests.json").read_text(encoding="utf-8"))
+          s = json.loads((out / "solver-tests.json").read_text(encoding="utf-8"))
+          l = json.loads((out / "layout-tests.json").read_text(encoding="utf-8"))
+          assert p["ok"] and p["passed"] == 440 and p["total"] == 440, p
+          assert s["ok"] and s["passed"] == 34 and s["total"] == 34, s
+          assert l["all_pass"] and l["passed"] == 73 and l["total"] == 73, l
+          print("All offline suites verified: pipeline 440/440 + solver 34/34 + layout 73/73 = 547 assertions.")
+          PY
