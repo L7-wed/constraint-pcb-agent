@@ -96,7 +96,7 @@ python3 scripts/verify_evidence.py --spec cases/case1_mcu_min/constraints.json \
 # 规则库完整性与索引生成（127 条 / 7 域）
 python3 scripts/check_rules.py --write-index
 
-# 离线自检：流水线 440 + 求解器 34 + 布局 73 + 先验 30 + 可行性 50 + epcb2 解析 21 + 跨板泛化 16 = 664 项
+# 离线自检：流水线 440 + 求解器 34 + 布局 73 + 先验 30 + 可行性 50 + epcb2 解析 21 + 跨板泛化 16 + 沙盒构造 18 = 682 项
 python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
 python3 scripts/test_solver.py --out evidence/solver/solver-tests.json
 python3 scripts/test_layout.py --out evidence/layout/layout-tests.json
@@ -104,6 +104,7 @@ python3 scripts/test_placement_priors.py --out evidence/placement-priors/priors-
 python3 scripts/test_feasibility_gate.py --out evidence/feasibility/feasibility-tests.json
 python3 scripts/test_epcb2_reader.py --out evidence/cross-board/epcb2-reader-tests.json
 python3 scripts/test_cross_board.py --out evidence/cross-board/cross-board-tests.json
+python3 scripts/test_eprj3_sandbox.py --out evidence/cross-board/eprj3-sandbox-tests.json
 
 # 布局前可行性评估（可传用户要求：板框尺寸 / 固定孔位 / 层数上限 / 阻抗目标）
 python3 scripts/feasibility_gate.py \
@@ -117,7 +118,7 @@ python3 scripts/infer_placement_priors.py \
   --out out/placement-priors.json
 ```
 
-以上离线自检与 5 个案例规范表硬门禁（`validate_spec.py`）已由 GitHub Actions CI（`.github/workflows/ci.yml`）在 Python 3.10–3.13 矩阵上自动运行，并附带开源许可证与版权/隐私文件红线检查（禁止 PDF/EPUB/工程归档/交接日志入库），无需嘉立创 EDA 客户端或 `easyeda` 可执行文件即可复现全部 664 项断言。
+以上离线自检与 5 个案例规范表硬门禁（`validate_spec.py`）已由 GitHub Actions CI（`.github/workflows/ci.yml`）在 Python 3.10–3.13 矩阵上自动运行，并附带开源许可证与版权/隐私文件红线检查（禁止 PDF/EPUB/工程归档/交接日志入库），无需嘉立创 EDA 客户端或 `easyeda` 可执行文件即可复现全部 682 项断言。
 
 ```bash
 
@@ -149,8 +150,8 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 | 写回与连通 | `net-path` 对 GND（U1.3→U2.3）与 VIN（U1.1→U2.1）均 PASS |
 | DRC 收敛 | 写回前 5 项违规（4× Connection Error + 1× Netlist Error）→ 写回后 1 项（仅 Netlist Error），**4 个断连违规全部消除** |
 | 逐条举证 | 8 条约束：3 `machine_verified`、4 `machine_measured`、1 `human_review_required`、0 `evidence_missing`；P0 机器证据率 83.33% |
-| 离线自检 | 440 项流水线 + 34 项求解器 + 73 项布局优化 + 30 项工程师先验 + 50 项可行性评估 + 21 项原生 `.epcb2` 解析 + 16 项跨板泛化 = **664 项断言**全通过，含负例阻断测试 |
-| 跨板实战验证 | 纯离线解析 13 块真实产品板（2724 器件 / 12664 焊盘 / 2285 网），推断 103 个去耦组、1075 条贴身对、121 个功能模块；贴身对实测中位距离 **195.9 mil** vs 同板随机基线 **949.3 mil**（4.84×）；可行性 Gate 11/13 判可自动布局，X86 主板正确判「需加层」 |
+| 离线自检 | 440 项流水线 + 34 项求解器 + 73 项布局优化 + 30 项工程师先验 + 50 项可行性评估 + 21 项原生 `.epcb2` 解析 + 16 项跨板泛化 + 18 项隔离沙盒构造 = **682 项断言**全通过，含负例阻断测试 |
+| 跨板实战验证 | 纯离线解析 13 块真实产品板（2724 器件 / 12682 焊盘 / 2285 网），推断 103 个去耦组、1075 条贴身对、121 个功能模块；贴身对实测中位距离 **195.9 mil** vs 同板随机基线 **949.3 mil**（4.84×）；可行性 Gate 11/13 判可自动布局，X86 主板正确判「需加层」 |
 
 ## 布局前可行性评估 Gate（`scripts/feasibility_gate.py`）
 
@@ -172,7 +173,7 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 
 官方 `blocks` 库给出了 38 个电路块的连接拓扑（其中 12 个 verified 来自真实开源板），但**不含布局坐标与布局质量证据**。为把先验从「一块 ESP32 板」推广到真实产品，`scripts/epcb2_reader.py` 实现了嘉立创原生 `.epcb2` 纯文本记录流的**离线只读解析**（`COMPONENT → ATTR(Designator/Footprint/Device) → FOOTPRINT.PAD → PAD_NET`，支持 v3/v4 两种记录形态、矩形与分段 L/ARC 板框），无需启动 EDA 客户端即可把完整工程还原为规范化网表。
 
-在 6 个完整下载项目、13 块真实产品板（合计 **2724 器件 / 12664 焊盘 / 2285 网**，含 X86 主板 1066 器件/1103 网、RK3576 开发板 947 器件/667 网、USB 电源监测、三版 RF 对讲机、COM 集线器、隔离 485/UART、CAN 车载终端）上实测：
+在 6 个完整下载项目、13 块真实产品板（合计 **2724 器件 / 12682 焊盘 / 2285 网**，含 X86 主板 1066 器件/1103 网、RK3576 开发板 947 器件/667 网、USB 电源监测、三版 RF 对讲机、COM 集线器、隔离 485/UART、CAN 车载终端）上实测：
 
 | 维度 | 结果 |
 | --- | --- |
@@ -184,6 +185,16 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 脱敏与版权边界：仓储只保留中性命名的轻量网表夹具 `evidence/cross-board/boards/board_00..12.json`（约 1.8 MB，仅含位号/器件值/焊盘坐标与网络/板框），**不入库原始 `.epcb2`/`.epro2` 工程包、作者信息或第三方文档**；项目名在 `summary.json` 中统一映射为 `proj_00..proj_05`。
 
 > 剩余 1 项 Netlist Error 来自测试夹具直接在 PCB 上加器件、未同步原理图，属夹具局限，如实保留不做掩盖。
+
+### 零侵入隔离沙盒：`scripts/eprj3_sandbox.py`
+
+当用户提供的是本地完整下载的 `.eprj3` 工程目录（含 `pcb/*.epcb2`、`sch/*/*.esch2`、`.ecfg`）时，本工具以**只读**方式把记录流重打包为带全新 UUID 的 `.epro2` 归档，再交给官方 `easyeda project import` 生成独立副本工程；原工程全程不打开、不修改，输出前自动校验源目录 SHA-256 集合零变化。已在 COM 集线器 174 器件/146 网真板验证：导入后 `pcb dump` 完整回读 174 器件 / 539 焊盘 / 146 网，具备全部封装、板框与 DRC 规则，可直接用于自动布局/布线/DRC 闭环。
+
+```bash
+python3 scripts/eprj3_sandbox.py \
+  --project-dir "<下载的 .eprj3 工程目录>" --out sandbox.epro2 --name case_sandbox
+easyeda project import --window <windowId> --file sandbox.epro2 --name case_sandbox
+```
 
 ## B4 子集约束驱动自动布局最小验证（2026-12-28 实测）
 
@@ -210,7 +221,7 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 | `SKILL.md` | Skill 入口与完整 Workflow（含运行时资料收集第 0 步） |
 | `schema/constraint_spec.schema.json` | 规范表数据契约 |
 | `rules/` | 七域普遍性规则库 127 条，每条带出处与适用条件；`rules/README.md` 为结构说明，`rules/INDEX.md` 为全量速查表，`rules/sources.json` 为资料总表 |
-| `scripts/` | 规则库校验、校验（含 layout 硬门禁）、编译、策略、自研布线求解器、对比、布线写回、布局前可行性评估、工程师布局先验自动推断、**原生 `.epcb2` 离线只读解析器**、布局优化/测量/写回与实验、自检、一键运行共 26 个脚本 |
+| `scripts/` | 规则库校验、校验（含 layout 硬门禁）、编译、策略、自研布线求解器、对比、布线写回、布局前可行性评估、工程师布局先验自动推断、**原生 `.epcb2` 离线只读解析器**、**`.eprj3` 只读隔离沙盒构造器**、布局优化/测量/写回与实验、自检、一键运行共 27 个脚本 |
 | `evidence/placement-priors/` | ESP32 全板网表最小夹具（37 器件）与 30 项先验推断自检证据 |
 | `evidence/solver/` | 自研求解器实测报告、官方双向复验、双层换孔与真机写回、多网冲突 rip-up 收敛举证与 34 项自检 |
 | `evidence/layout/` | 布局最小验证报告、四臂对比 `comparison.json`、备份 SHA256、各臂官方 lint/score/check/DRC 原始证据、SVG 预览与 73 项自检 |
@@ -222,8 +233,8 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 | `acceptance.md` | 目标验收表 |
 | `docs/demo-script.md` | 演示视频脚本（含异常场景） |
 | `docs/experiment.md` | 2×2 对照实验设计 |
-| `evidence/cross-board/` | 13 块真实产品板脱敏网表夹具（2724 器件 / 12664 焊盘）、跨板先验距离验证与 16 项泛化断言证据 |
-| `.github/workflows/ci.yml` | GitHub Actions CI：开源许可证与版权卫生门禁 + 127 条规则库校验 + 5 案例硬门禁 + 664 项离线断言（Python 3.10–3.13） |
+| `evidence/cross-board/` | 13 块真实产品板脱敏网表夹具（2724 器件 / 12682 焊盘）、跨板先验距离验证与 16 项泛化断言证据，以及 18 项隔离沙盒构造断言 |
+| `.github/workflows/ci.yml` | GitHub Actions CI：开源许可证与版权卫生门禁 + 127 条规则库校验 + 5 案例硬门禁 + 682 项离线断言（Python 3.10–3.13） |
 | `LICENSE` | MIT 开源许可证 |
 
 ## 现有限制

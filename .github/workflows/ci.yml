@@ -56,7 +56,7 @@ jobs:
           done
           echo "All 5 constraint specifications passed validate_spec.py."
 
-      - name: Run offline self-test suites (664 assertions)
+      - name: Run offline self-test suites (682 assertions)
         run: |
           TEST_OUT="$(mktemp -d)"
           python3 scripts/test_pipeline.py --out "$TEST_OUT/pipeline-tests.json"
@@ -66,6 +66,7 @@ jobs:
           python3 scripts/test_feasibility_gate.py --out "$TEST_OUT/feasibility-tests.json"
           python3 scripts/test_epcb2_reader.py --out "$TEST_OUT/epcb2-reader-tests.json"
           python3 scripts/test_cross_board.py --out "$TEST_OUT/cross-board-tests.json"
+          python3 scripts/test_eprj3_sandbox.py --out "$TEST_OUT/eprj3-sandbox-tests.json"
           python3 - "$TEST_OUT" <<'PY'
           import json
           import sys
@@ -79,6 +80,7 @@ jobs:
           fg = json.loads((out / "feasibility-tests.json").read_text(encoding="utf-8"))
           er = json.loads((out / "epcb2-reader-tests.json").read_text(encoding="utf-8"))
           cb = json.loads((out / "cross-board-tests.json").read_text(encoding="utf-8"))
+          sb = json.loads((out / "eprj3-sandbox-tests.json").read_text(encoding="utf-8"))
           assert p["ok"] and p["passed"] == 440 and p["total"] == 440, p
           assert s["ok"] and s["passed"] == 34 and s["total"] == 34, s
           assert l["all_pass"] and l["passed"] == 73 and l["total"] == 73, l
@@ -88,5 +90,6 @@ jobs:
           assert er["all_pass"] and er["passed"] == 21 and er["total"] == 21, er
           assert cb["all_pass"] and cb["passed"] == 16 and cb["total"] == 16, cb
           assert cb["metrics"]["boards"] == 13 and cb["metrics"]["prior_median_mil"] < 250, cb
-          print("All offline suites verified: pipeline 440 + solver 34 + layout 73 + priors 30 + feasibility 50 + epcb2-reader 21 + cross-board 16 = 664 assertions.")
+          assert sb["all_pass"] and sb["passed"] == 18 and sb["total"] == 18, sb
+          print("All offline suites verified: pipeline 440 + solver 34 + layout 73 + priors 30 + feasibility 50 + epcb2-reader 21 + cross-board 16 + eprj3-sandbox 18 = 682 assertions.")
           PY
