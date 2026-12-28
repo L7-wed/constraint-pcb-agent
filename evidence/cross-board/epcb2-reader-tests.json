@@ -1,0 +1,112 @@
+{
+  "all_pass": true,
+  "passed": 21,
+  "total": 21,
+  "results": [
+    {
+      "name": "v3_component_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v3_designator",
+      "ok": true,
+      "detail": "U1"
+    },
+    {
+      "name": "v3_device_title",
+      "ok": true,
+      "detail": "AMS1117-3.3"
+    },
+    {
+      "name": "v3_footprint_title",
+      "ok": true,
+      "detail": "SOT-223-3_TL"
+    },
+    {
+      "name": "v3_locked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v3_pad_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v3_pad1_net",
+      "ok": true,
+      "detail": "VIN"
+    },
+    {
+      "name": "v3_pad2_net",
+      "ok": true,
+      "detail": "VOUT"
+    },
+    {
+      "name": "v3_pad_rotation",
+      "ok": true,
+      "detail": "{'padNumber': '1', 'net': 'VIN', 'x': 1000.0, 'y': 450.0, 'width': 60.0, 'height': 40.0, 'layer': 1, 'hole': None}"
+    },
+    {
+      "name": "v3_layer_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v3_outline_rect",
+      "ok": true,
+      "detail": "{'minX': 0.0, 'minY': 0.0, 'maxX': 1500.0, 'maxY': 1000.0}"
+    },
+    {
+      "name": "v3_stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v3_copper_lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v4_component_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v4_designator",
+      "ok": true,
+      "detail": "PR39"
+    },
+    {
+      "name": "v4_device_from_device_uuid",
+      "ok": true,
+      "detail": "R_0402"
+    },
+    {
+      "name": "v4_footprint_from_device_meta",
+      "ok": true,
+      "detail": "R0402"
+    },
+    {
+      "name": "v4_pad_net_3element",
+      "ok": true,
+      "detail": "['ISEN', 'GND']"
+    },
+    {
+      "name": "v4_multisegment_outline",
+      "ok": true,
+      "detail": "{'minX': 0.0, 'minY': 0.0, 'maxX': 1000.0, 'maxY': 1050.0}"
+    },
+    {
+      "name": "outline_R_variant",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "outline_L_ARC",
+      "ok": true,
+      "detail": "([[2165.3543, 3897.6378], [2165.3543, 3188.9764], [2322.8346, 3031.4961]], {'minX': 2165.3543, 'minY': 3031.4961, 'maxX': 2322.8346, 'maxY': 3897.6378})"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "boards": [
+    {
+      "board": "board_00.json",
+      "pairs": 359,
+      "median_mil": 299.9,
+      "pct_le_200": 36.8,
+      "random_median_mil": 4068.9
+    },
+    {
+      "board": "board_01.json",
+      "pairs": 64,
+      "median_mil": 168.3,
+      "pct_le_200": 56.2,
+      "random_median_mil": 919.4
+    },
+    {
+      "board": "board_02.json",
+      "pairs": 22,
+      "median_mil": 259.1,
+      "pct_le_200": 31.8,
+      "random_median_mil": 619.8
+    },
+    {
+      "board": "board_03.json",
+      "pairs": 29,
+      "median_mil": 87.3,
+      "pct_le_200": 72.4,
+      "random_median_mil": 736.6
+    },
+    {
+      "board": "board_04.json",
+      "pairs": 29,
+      "median_mil": 87.3,
+      "pct_le_200": 72.4,
+      "random_median_mil": 851.6
+    },
+    {
+      "board": "board_05.json",
+      "pairs": 109,
+      "median_mil": 97.2,
+      "pct_le_200": 66.1,
+      "random_median_mil": 1131.6
+    },
+    {
+      "board": "board_06.json",
+      "pairs": 8,
+      "median_mil": 117.1,
+      "pct_le_200": 100.0,
+      "random_median_mil": 647.9
+    },
+    {
+      "board": "board_07.json",
+      "pairs": 7,
+      "median_mil": 78.7,
+      "pct_le_200": 100.0,
+      "random_median_mil": 555.5
+    },
+    {
+      "board": "board_08.json",
+      "pairs": 6,
+      "median_mil": 209.2,
+      "pct_le_200": 33.3,
+      "random_median_mil": 200.0
+    },
+    {
+      "board": "board_09.json",
+      "pairs": 33,
+      "median_mil": 126.6,
+      "pct_le_200": 81.8,
+      "random_median_mil": 1458.7
+    },
+    {
+      "board": "board_10.json",
+      "pairs": 14,
+      "median_mil": 88.6,
+      "pct_le_200": 100.0,
+      "random_median_mil": 487.3
+    },
+    {
+      "board": "board_11.json",
+      "pairs": 0,
+      "median_mil": 0,
+      "pct_le_200": 0,
+      "random_median_mil": 2346.5
+    },
+    {
+      "board": "board_12.json",
+      "pairs": 395,
+      "median_mil": 215.4,
+      "pct_le_200": 48.9,
+      "random_median_mil": 1110.9
+    }
+  ],
+  "overall": {
+    "pairs": 1075,
+    "median_mil": 195.887,
+    "mean_mil": 524.0744493023255,
+    "random_median_mil": 949.2881757582393,
+    "random_mean_mil": 1371.1705531466057,
+    "pct_le_200": 50.23255813953488
+  },
+  "by_role": {
+    "接口信号贴身": {
+      "n": 315,
+      "median_mil": 307.292,
+      "pct_le_200": 33.96825396825397
+    },
+    "信号滤波/ESD电容贴身": {
+      "n": 202,
+      "median_mil": 87.327,
+      "pct_le_200": 70.29702970297029
+    },
+    "上拉/串联电阻贴身": {
+      "n": 405,
+      "median_mil": 148.437,
+      "pct_le_200": 55.80246913580247
+    },
+    "接口保护/分压器件贴身": {
+      "n": 118,
+      "median_mil": 426.366,
+      "pct_le_200": 33.05084745762712
+    },
+    "接口输入保险丝贴身": {
+      "n": 4,
+      "median_mil": 281.58450000000005,
+      "pct_le_200": 25.0
+    },
+    "LED限流电阻贴身": {
+      "n": 30,
+      "median_mil": 86.9455,
+      "pct_le_200": 80.0
+    },
+    "按键上拉/下拉电阻贴身": {
+      "n": 1,
+      "median_mil": 101.631,
+      "pct_le_200": 100.0
+    }
+  }
+}

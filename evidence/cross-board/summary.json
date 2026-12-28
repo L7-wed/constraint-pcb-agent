@@ -1,0 +1,327 @@
+[
+  {
+    "project": "proj_00",
+    "board": "board_00",
+    "file": "board_00.json",
+    "stats": {
+      "components": 1066,
+      "pads": 6521,
+      "nets": 1103,
+      "locked_components": 2,
+      "layer_types": [
+        "BOTTOM",
+        "TOP"
+      ]
+    },
+    "outline_pts": 9,
+    "outline_bbox": null,
+    "decoupling_groups": 16,
+    "local_pairs": 359,
+    "secondary_anchors": 0,
+    "functional_modules": 48,
+    "feasibility_verdict": "needs_more_layers",
+    "density": 0.4281,
+    "est_layers": 4,
+    "layers": 2
+  },
+  {
+    "project": "proj_01",
+    "board": "board_01",
+    "file": "board_01.json",
+    "stats": {
+      "components": 131,
+      "pads": 415,
+      "nets": 97,
+      "locked_components": 126,
+      "layer_types": [
+        "BOTTOM",
+        "TOP"
+      ]
+    },
+    "outline_pts": 4,
+    "outline_bbox": null,
+    "decoupling_groups": 6,
+    "local_pairs": 64,
+    "secondary_anchors": 0,
+    "functional_modules": 6,
+    "feasibility_verdict": "feasible",
+    "density": 0.3077,
+    "est_layers": 1,
+    "layers": 2
+  },
+  {
+    "project": "proj_02",
+    "board": "board_02",
+    "file": "board_02.json",
+    "stats": {
+      "components": 63,
+      "pads": 182,
+      "nets": 37,
+      "locked_components": 0,
+      "layer_types": [
+        "BOTTOM",
+        "TOP"
+      ]
+    },
+    "outline_pts": 4,
+    "outline_bbox": null,
+    "decoupling_groups": 3,
+    "local_pairs": 22,
+    "secondary_anchors": 9,
+    "functional_modules": 6,
+    "feasibility_verdict": "feasible",
+    "density": 0.3538,
+    "est_layers": 1,
+    "layers": 2
+  },
+  {
+    "project": "proj_02",
+    "board": "board_03",
+    "file": "board_03.json",
+    "stats": {
+      "components": 74,
+      "pads": 216,
+      "nets": 43,
+      "locked_components": 0,
+      "layer_types": [
+        "BOTTOM",
+        "TOP"
+      ]
+    },
+    "outline_pts": 13,
+    "outline_bbox": null,
+    "decoupling_groups": 3,
+    "local_pairs": 29,
+    "secondary_anchors": 11,
+    "functional_modules": 6,
+    "feasibility_verdict": "feasible",
+    "density": 0.4018,
+    "est_layers": 1,
+    "layers": 2
+  },
+  {
+    "project": "proj_02",
+    "board": "board_04",
+    "file": "board_04.json",
+    "stats": {
+      "components": 74,
+      "pads": 216,
+      "nets": 43,
+      "locked_components": 0,
+      "layer_types": [
+        "BOTTOM",
+        "TOP"
+      ]
+    },
+    "outline_pts": 24,
+    "outline_bbox": null,
+    "decoupling_groups": 3,
+    "local_pairs": 29,
+    "secondary_anchors": 11,
+    "functional_modules": 6,
+    "feasibility_verdict": "feasible",
+    "density": 0.3032,
+    "est_layers": 1,
+    "layers": 2
+  },
+  {
+    "project": "proj_03",
+    "board": "board_05",
+    "file": "board_05.json",
+    "stats": {
+      "components": 174,
+      "pads": 539,
+      "nets": 146,
+      "locked_components": 0,
+      "layer_types": [
+        "BOTTOM",
+        "TOP"
+      ]
+    },
+    "outline_pts": 4,
+    "outline_bbox": null,
+    "decoupling_groups": 7,
+    "local_pairs": 109,
+    "secondary_anchors": 22,
+    "functional_modules": 12,
+    "feasibility_verdict": "feasible",
+    "density": 0.2879,
+    "est_layers": 1,
+    "layers": 2
+  },
+  {
+    "project": "proj_03",
+    "board": "board_06",
+    "file": "board_06.json",
+    "stats": {
+      "components": 27,
+      "pads": 76,
+      "nets": 18,
+      "locked_components": 0,
+      "layer_types": [
+        "BOTTOM",
+        "TOP"
+      ]
+    },
+    "outline_pts": 16,
+    "outline_bbox": null,
+    "decoupling_groups": 2,
+    "local_pairs": 8,
+    "secondary_anchors": 0,
+    "functional_modules": 3,
+    "feasibility_verdict": "feasible",
+    "density": 0.4545,
+    "est_layers": 1,
+    "layers": 2
+  },
+  {
+    "project": "proj_03",
+    "board": "board_07",
+    "file": "board_07.json",
+    "stats": {
+      "components": 32,
+      "pads": 103,
+      "nets": 23,
+      "locked_components": 0,
+      "layer_types": [
+        "BOTTOM",
+        "TOP"
+      ]
+    },
+    "outline_pts": 4,
+    "outline_bbox": null,
+    "decoupling_groups": 1,
+    "local_pairs": 7,
+    "secondary_anchors": 1,
+    "functional_modules": 5,
+    "feasibility_verdict": "feasible",
+    "density": 0.2739,
+    "est_layers": 1,
+    "layers": 2
+  },
+  {
+    "project": "proj_03",
+    "board": "board_08",
+    "file": "board_08.json",
+    "stats": {
+      "components": 7,
+      "pads": 20,
+      "nets": 7,
+      "locked_components": 0,
+      "layer_types": [
+        "BOTTOM",
+        "TOP"
+      ]
+    },
+    "outline_pts": 12,
+    "outline_bbox": null,
+    "decoupling_groups": 0,
+    "local_pairs": 6,
+    "secondary_anchors": 0,
+    "functional_modules": 1,
+    "feasibility_verdict": "feasible_with_warnings",
+    "density": 0.5669,
+    "est_layers": 2,
+    "layers": 2
+  },
+  {
+    "project": "proj_04",
+    "board": "board_09",
+    "file": "board_09.json",
+    "stats": {
+      "components": 79,
+      "pads": 429,
+      "nets": 78,
+      "locked_components": 17,
+      "layer_types": [
+        "BOTTOM",
+        "TOP"
+      ]
+    },
+    "outline_pts": 15,
+    "outline_bbox": null,
+    "decoupling_groups": 2,
+    "local_pairs": 33,
+    "secondary_anchors": 0,
+    "functional_modules": 2,
+    "feasibility_verdict": "feasible_with_warnings",
+    "density": 0.6092,
+    "est_layers": 2,
+    "layers": 2
+  },
+  {
+    "project": "proj_04",
+    "board": "board_10",
+    "file": "board_10.json",
+    "stats": {
+      "components": 40,
+      "pads": 88,
+      "nets": 21,
+      "locked_components": 2,
+      "layer_types": [
+        "BOTTOM",
+        "TOP"
+      ]
+    },
+    "outline_pts": 5,
+    "outline_bbox": null,
+    "decoupling_groups": 4,
+    "local_pairs": 14,
+    "secondary_anchors": 0,
+    "functional_modules": 2,
+    "feasibility_verdict": "feasible",
+    "density": 0.3471,
+    "est_layers": 1,
+    "layers": 2
+  },
+  {
+    "project": "proj_04",
+    "board": "board_11",
+    "file": "board_11.json",
+    "stats": {
+      "components": 10,
+      "pads": 72,
+      "nets": 2,
+      "locked_components": 0,
+      "layer_types": [
+        "BOTTOM",
+        "TOP"
+      ]
+    },
+    "outline_pts": 62,
+    "outline_bbox": null,
+    "decoupling_groups": 0,
+    "local_pairs": 0,
+    "secondary_anchors": 0,
+    "functional_modules": 0,
+    "feasibility_verdict": "feasible",
+    "density": 0.0481,
+    "est_layers": 1,
+    "layers": 2
+  },
+  {
+    "project": "proj_05",
+    "board": "board_12",
+    "file": "board_12.json",
+    "stats": {
+      "components": 947,
+      "pads": 3787,
+      "nets": 667,
+      "locked_components": 9,
+      "layer_types": [
+        "BOTTOM",
+        "TOP"
+      ]
+    },
+    "outline_pts": 4,
+    "outline_bbox": null,
+    "decoupling_groups": 56,
+    "local_pairs": 395,
+    "secondary_anchors": 59,
+    "functional_modules": 24,
+    "feasibility_verdict": "need_smaller_parts",
+    "density": 0.8776,
+    "est_layers": 30,
+    "layers": 2
+  }
+]

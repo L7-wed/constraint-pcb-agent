@@ -1,0 +1,99 @@
+{
+  "all_pass": true,
+  "passed": 16,
+  "total": 16,
+  "metrics": {
+    "boards": 13,
+    "components": 2724,
+    "pads": 12664,
+    "nets": 2285,
+    "decoupling_groups": 103,
+    "local_pairs": 1075,
+    "functional_modules": 121,
+    "prior_median_mil": 195.9,
+    "random_median_mil": 949.3,
+    "feasible_boards": 11
+  },
+  "results": [
+    {
+      "name": "cross_board_fixture_count",
+      "ok": true,
+      "detail": "13"
+    },
+    {
+      "name": "cross_board_total_components",
+      "ok": true,
+      "detail": "2724"
+    },
+    {
+      "name": "cross_board_total_pads",
+      "ok": true,
+      "detail": "12664"
+    },
+    {
+      "name": "cross_board_total_nets",
+      "ok": true,
+      "detail": "2285"
+    },
+    {
+      "name": "cross_board_decoupling_groups_ge_100",
+      "ok": true,
+      "detail": "103"
+    },
+    {
+      "name": "cross_board_local_pairs_ge_1000",
+      "ok": true,
+      "detail": "1075"
+    },
+    {
+      "name": "cross_board_modules_ge_100",
+      "ok": true,
+      "detail": "121"
+    },
+    {
+      "name": "cross_board_zero_inference_errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prior_median_distance_lt_250",
+      "ok": true,
+      "detail": "195.9"
+    },
+    {
+      "name": "prior_distance_5x_closer_than_random",
+      "ok": true,
+      "detail": "inferred=195.9 random=949.3"
+    },
+    {
+      "name": "prior_led_resistor_tight",
+      "ok": true,
+      "detail": "86.9455"
+    },
+    {
+      "name": "prior_esd_cap_tight",
+      "ok": true,
+      "detail": "87.327"
+    },
+    {
+      "name": "prior_pullup_resistor_tight",
+      "ok": true,
+      "detail": "148.437"
+    },
+    {
+      "name": "feasibility_accepts_real_boards",
+      "ok": true,
+      "detail": "11/13"
+    },
+    {
+      "name": "x86_needs_more_layers",
+      "ok": true,
+      "detail": "needs_more_layers"
+    },
+    {
+      "name": "infer_deterministic",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
