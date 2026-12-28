@@ -143,6 +143,7 @@ class Obstacle:
     locked: bool = False
     owner: str = ""                # 生成该障碍的网络/请求，供 rip-up 使用
     bbox: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
+    clearance: float = 0.0         # 该障碍要求的独立最小净距（如 Slot Region ≥11.8mil），取 max(板级净距, clearance)
 
     def __post_init__(self) -> None:
         if self.kind == "poly":
@@ -189,8 +190,9 @@ class Board:
         grid: dict[tuple[int, int], list[Obstacle]] = {}
         for ob in self.obstacles:
             x0, y0, x1, y1 = ob.bbox
-            ix0, iy0 = math.floor((x0 - clr) / cell), math.floor((y0 - clr) / cell)
-            ix1, iy1 = math.floor((x1 + clr) / cell), math.floor((y1 + clr) / cell)
+            oclr = max(clr, ob.clearance or 0.0)
+            ix0, iy0 = math.floor((x0 - oclr) / cell), math.floor((y0 - oclr) / cell)
+            ix1, iy1 = math.floor((x1 + oclr) / cell), math.floor((y1 + oclr) / cell)
             for ix in range(ix0, ix1 + 1):
                 for iy in range(iy0, iy1 + 1):
                     grid.setdefault((ix, iy), []).append(ob)
@@ -261,15 +263,19 @@ class Board:
                 else:
                     poly = rect_poly(x, y, w, h, rot)
                 xs, ys = [p[0] for p in poly], [p[1] for p in poly]
-                pl = int(pad.get("layer", layer)) if pad.get("layer") in (1, 2) else layer
+                raw_pl = pad.get("layer", layer)
+                hole = pad.get("hole")
+                is_th = raw_pl == 12 or (isinstance(hole, list) and len(hole) >= 2 and hole[1])
+                pl = 0 if is_th else (int(raw_pl) if raw_pl in (1, 2) else layer)
                 self.pads[ref] = Pad(
                     ref=ref, net=str(pad.get("net") or ""), layer=pl,
                     x=x, y=y, poly=poly,
                     bbox=(min(xs), min(ys), max(xs), max(ys)),
                 )
-                # 所有焊盘（含无网络散热焊盘）都是实物铜，必须作为异网障碍参与净距检查
+                # 所有焊盘（含无网络散热焊盘）都是实物铜，必须作为异网障碍参与净距检查；
+                # 通孔焊盘（layer=12 / 带钻孔 hole）同时贯通顶层与底层，layer=0 表示全层障碍。
                 self.obstacles.append(Obstacle(
-                    net=self.pads[ref].net, layer=pl, kind="poly",
+                    net=self.pads[ref].net, layer=0 if is_th else pl, kind="poly",
                     geom=poly, locked=True, owner="pad:" + ref,
                 ))
 
@@ -318,13 +324,20 @@ class Board:
             self.obstacles.append(ob)
         for reg in copper.get("regions", []) + copper.get("pours", []):
             if reg.get("net"):
-                continue  # 铺铜按同网可穿越处理；禁布区（无 net）单独在下述接口接入
+                continue  # 铺铜按同网可穿越处理；禁布区（无 net）作为全层障碍接入
             pts = reg.get("points") or []
-            if len(pts) >= 3:
-                poly = [(float(p[0]), float(p[1])) for p in pts]
+            if len(pts) < 3 and reg.get("bbox"):
+                bb = reg["bbox"]
+                poly = [(bb["minX"], bb["minY"]), (bb["maxX"], bb["minY"]),
+                        (bb["maxX"], bb["maxY"]), (bb["minX"], bb["maxY"])]
+            else:
+                poly = [(float(p[0]), float(p[1])) for p in pts] if len(pts) >= 3 else []
+            if len(poly) >= 3:
+                rlayer = int(reg.get("layer", 12)) if reg.get("layer") in (1, 2, 12) else 0
                 self.obstacles.append(Obstacle(
-                    net="", layer=0, kind="poly", geom=poly, locked=True,
+                    net="", layer=0 if rlayer == 12 else rlayer, kind="poly", geom=poly, locked=True,
                     owner="keepout:" + str(reg.get("primitiveId", "")),
+                    clearance=float(reg.get("clearance", 0.0) or 0.0),
                 ))
 
     def add_route(self, net: str, segments: list[tuple[int, tuple[float, float],
@@ -393,7 +406,8 @@ def segment_clear(board: Board, net: str, layer: int,
             continue
         # 无网络焊盘（如散热焊盘）同样是不可穿越的实物铜，必须满足净距；
         # 官方 pcb route check 会判穿过的走线 clearance 违规，故不得豁免。
-        if _geom_dist(a, b, half_w, ob) < clr - EPS:
+        eff_clr = max(clr, ob.clearance or 0.0)
+        if _geom_dist(a, b, half_w, ob) < eff_clr - EPS:
             return False, f"clearance:{ob.owner}"
     return True, ""
 
@@ -431,7 +445,7 @@ def via_clear(board: Board, net: str, p: tuple[float, float],
         else:
             d = -r if point_in_poly(p[0], p[1], ob.geom) else \
                 seg_poly_dist(p, p, ob.geom) - r
-        if d < clr - EPS:
+        if d < max(clr, ob.clearance or 0.0) - EPS:
             return False, f"via_clearance:{ob.owner}"
     return True, ""
 
@@ -507,14 +521,13 @@ def route_pair(board: Board, req: dict, extra_obstacles: Iterable[Obstacle] = ()
         straight = math.hypot(ep.x - sp.x, ep.y - sp.y)
         h_limit = straight + max_detour + snap_err
 
-        # 起终点所在层必须可接入焊盘
-        start_layers = tuple(l for l in layers if l == sp.layer)
-        end_layers = tuple(l for l in layers if l == ep.layer)
+        # 起终点所在层必须可接入焊盘；通孔焊盘（sp.layer=0）可在层 1 或层 2 直接接入
+        start_layers = tuple(l for l in layers if sp.layer in (0, l))
+        end_layers = tuple(l for l in layers if ep.layer in (0, l))
         if not start_layers or not end_layers:
             return SolveResult("rejected", "pad_layer_unavailable")
 
         # 状态 (gx, gy, layer, dir_idx)，dir_idx=-1 表示起点
-        start_state = (0, 0, sp.layer, -1)
         goal_xy = (gx_end, gy_end)
         # 启发式：八方向八向距 * step（可采纳）
         def heur(gx: int, gy: int, layer: int) -> float:
@@ -522,9 +535,14 @@ def route_pair(board: Board, req: dict, extra_obstacles: Iterable[Obstacle] = ()
             octile = max(dx, dy) + (math.sqrt(2) - 1) * min(dx, dy)
             return octile * step + (via_penalty if layer not in end_layers else 0.0)
 
-        pq = [(heur(0, 0, sp.layer), 0.0, 0, start_state)]
-        best: dict[tuple[int, int, int, int], float] = {start_state: 0.0}
+        start_state = (0, 0, start_layers[0], -1)
+        pq = []
+        best: dict[tuple[int, int, int, int], float] = {}
         parent: dict[tuple[int, int, int, int], tuple] = {}
+        for sl in start_layers:
+            st0 = (0, 0, sl, -1)
+            best[st0] = 0.0
+            heapq.heappush(pq, (heur(0, 0, sl), 0.0, 0, st0))
         states = 0
         goal_state = None
         # 网格范围约束在板框 bbox 内

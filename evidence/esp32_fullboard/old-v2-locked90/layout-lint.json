@@ -1,0 +1,1943 @@
+{
+  "report": {
+    "ok": true,
+    "incomplete": false,
+    "coverage": {
+      "complete": true,
+      "componentsInventoryKnown": true,
+      "padsInventoryKnown": true,
+      "componentCount": 37,
+      "totalPads": 180,
+      "knownGeometryPads": 180,
+      "unsupportedGeometryPads": 0,
+      "unknownGeometryPads": 0,
+      "legacyGeometryPads": 0
+    },
+    "score": 0,
+    "verdict": "very-hard",
+    "componentCount": 37,
+    "minGapMil": 5.98,
+    "overlaps": null,
+    "outsideOutline": null,
+    "tightSpacing": null,
+    "silk": [
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "R1",
+        "primitives": [
+          "64712079febe0dcce103"
+        ],
+        "message": "silk text Designator \"U1\" overlaps pad R1.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1438.4,
+          "y": 2329.7
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "F1001",
+        "primitives": [
+          "0d2b11192a7e13dee18"
+        ],
+        "message": "silk text Designator \"C1001\" overlaps pad F1001.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1070,
+          "y": 2002.4
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1002",
+        "primitives": [
+          "d4f9828c8f15afb8e20"
+        ],
+        "message": "silk text Designator \"C1003\" overlaps pad U1002.3 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 2030,
+          "y": 899.5
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1002",
+        "primitives": [
+          "ae0fc3f45580165de18"
+        ],
+        "message": "silk text Designator \"C1005\" overlaps pad U1002.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1848.9,
+          "y": 899.5
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1001",
+        "primitives": [
+          "fecb6f28bbdba2cce18"
+        ],
+        "message": "silk text Designator \"C1006\" overlaps pad U1001.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1102.1,
+          "y": 1681.8
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "R1007",
+        "primitives": [
+          "91b872b8dae36946e22"
+        ],
+        "message": "silk text Designator \"LED1002\" overlaps pad R1007.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 2336.6,
+          "y": 1688.3
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "H2",
+        "primitives": [
+          "86c6bc6364145e6de22"
+        ],
+        "message": "silk text Designator \"LED1003\" overlaps pad H2.16 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 2390.5,
+          "y": 1173
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1001",
+        "primitives": [
+          "d54d7a9ef9c74326e19"
+        ],
+        "message": "silk text Designator \"Q1001\" overlaps pad U1001.16 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1152.1,
+          "y": 1455.6
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "H2",
+        "primitives": [
+          "65d58fae1ff2f4dce16"
+        ],
+        "message": "silk text Designator \"R1002\" overlaps pad H2.20 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 2390.5,
+          "y": 1373
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "LED1002",
+        "primitives": [
+          "bc27aedd7d294152e16"
+        ],
+        "message": "silk text Designator \"R1003\" overlaps pad LED1002.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 2278.8,
+          "y": 1593
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "Q1001",
+        "primitives": [
+          "cfa3c484a7f2cbc6e2"
+        ],
+        "message": "silk text Designator \"R1005\" overlaps pad Q1001.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1135,
+          "y": 1292.2
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "Q1001",
+        "primitives": [
+          "b5941d87a4fc303ae2"
+        ],
+        "message": "silk text Designator \"R1006\" overlaps pad Q1001.3 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1056.3,
+          "y": 1329.6
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "SW1001",
+        "primitives": [
+          "6111f873efccd081e2"
+        ],
+        "message": "silk text Designator \"R1009\" overlaps pad SW1001.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1274.7,
+          "y": 982.9
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "C2",
+        "primitives": [
+          "4683f446895137e6e2"
+        ],
+        "message": "silk text Designator \"R1010\" overlaps pad C2.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 774.7,
+          "y": 1065.2
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1",
+        "primitives": [
+          "f0d4e5b464afff66e24"
+        ],
+        "message": "silk text Designator \"SW1002\" overlaps pad U1.38 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 2154.1,
+          "y": 1957.9
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "Q1001",
+        "primitives": [
+          "bea772bdb26b8377e59"
+        ],
+        "message": "silk text Designator \"U1001\" overlaps pad Q1001.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1135,
+          "y": 1367
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "C1001",
+        "primitives": [
+          "b944d39f110669eae61"
+        ],
+        "message": "silk text Designator \"USB1001\" overlaps pad C1001.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 953.9,
+          "y": 2008.3
+        }
+      },
+      {
+        "type": "silk-off-board",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "R1",
+        "primitives": [
+          "63cf8b9f9034837fe16"
+        ],
+        "message": "silkscreen text 'R1' extends outside the board outline (text 1286..1327 × 2380..2425 mil, board -5..2605 × -5..2405) — it will not be printed; move it with `pcb silk-set --ids 63cf8b9f9034837fe16 --x … --y …`",
+        "at": {
+          "x": 1286.23,
+          "y": 2380.19
+        }
+      }
+    ],
+    "sides": {
+      "top": 37
+    },
+    "signalNets": 46,
+    "ratsnestLenMil": 43370.79,
+    "crossingCount": 276,
+    "crossings": [
+      {
+        "netA": "$1N10",
+        "netB": "$1N31",
+        "x": 1162.18,
+        "y": 1292.06
+      },
+      {
+        "netA": "$1N10",
+        "netB": "$1N9",
+        "x": 1092.8,
+        "y": 1395.13
+      },
+      {
+        "netA": "$1N10",
+        "netB": "EN",
+        "x": 1136.87,
+        "y": 1182.51
+      },
+      {
+        "netA": "$1N10",
+        "netB": "EN",
+        "x": 1174.08,
+        "y": 1274.39
+      },
+      {
+        "netA": "$1N10",
+        "netB": "IO0",
+        "x": 1193.85,
+        "y": 1245.01
+      },
+      {
+        "netA": "$1N10",
+        "netB": "IO12",
+        "x": 1080.53,
+        "y": 1413.36
+      },
+      {
+        "netA": "$1N10",
+        "netB": "IO14",
+        "x": 1079.69,
+        "y": 1414.61
+      },
+      {
+        "netA": "$1N10",
+        "netB": "SD2",
+        "x": 1053.32,
+        "y": 1453.78
+      },
+      {
+        "netA": "$1N26",
+        "netB": "CLK",
+        "x": 2274.35,
+        "y": 1332.68
+      },
+      {
+        "netA": "$1N26",
+        "netB": "IO0",
+        "x": 2274.32,
+        "y": 1239.3
+      },
+      {
+        "netA": "$1N26",
+        "netB": "IO15",
+        "x": 2274.33,
+        "y": 1266.24
+      },
+      {
+        "netA": "$1N26",
+        "netB": "IO16",
+        "x": 2274.32,
+        "y": 1237.59
+      },
+      {
+        "netA": "$1N26",
+        "netB": "IO17",
+        "x": 2274.34,
+        "y": 1284.59
+      },
+      {
+        "netA": "$1N26",
+        "netB": "IO18",
+        "x": 2274.34,
+        "y": 1313.09
+      },
+      {
+        "netA": "$1N26",
+        "netB": "IO19",
+        "x": 2274.32,
+        "y": 1234.17
+      },
+      {
+        "netA": "$1N26",
+        "netB": "IO2",
+        "x": 2274.31,
+        "y": 1208.18
+      },
+      {
+        "netA": "$1N26",
+        "netB": "IO21",
+        "x": 2274.32,
+        "y": 1232.47
+      },
+      {
+        "netA": "$1N26",
+        "netB": "IO22",
+        "x": 2274.37,
+        "y": 1398.52
+      },
+      {
+        "netA": "$1N26",
+        "netB": "IO23",
+        "x": 2274.32,
+        "y": 1229.06
+      },
+      {
+        "netA": "$1N26",
+        "netB": "IO4",
+        "x": 2274.33,
+        "y": 1256.08
+      },
+      {
+        "netA": "$1N26",
+        "netB": "IO5",
+        "x": 2274.32,
+        "y": 1235.88
+      },
+      {
+        "netA": "$1N26",
+        "netB": "SDI",
+        "x": 2274.33,
+        "y": 1263.75
+      },
+      {
+        "netA": "$1N26",
+        "netB": "SDO",
+        "x": 2274.35,
+        "y": 1345.03
+      },
+      {
+        "netA": "$1N26",
+        "netB": "UART_RX",
+        "x": 2274.33,
+        "y": 1277.27
+      },
+      {
+        "netA": "$1N27",
+        "netB": "IO0",
+        "x": 2278.26,
+        "y": 1566.7
+      },
+      {
+        "netA": "$1N27",
+        "netB": "IO22",
+        "x": 2274.8,
+        "y": 1396.89
+      },
+      {
+        "netA": "$1N3",
+        "netB": "$1N7",
+        "x": 962.28,
+        "y": 2013.19
+      },
+      {
+        "netA": "$1N3",
+        "netB": "IO13",
+        "x": 961.28,
+        "y": 1980.49
+      },
+      {
+        "netA": "$1N31",
+        "netB": "EN",
+        "x": 1182.25,
+        "y": 1291.96
+      },
+      {
+        "netA": "$1N4",
+        "netB": "$1N7",
+        "x": 936.64,
+        "y": 2008.17
+      },
+      {
+        "netA": "$1N4",
+        "netB": "IO13",
+        "x": 932.85,
+        "y": 1972.34
+      },
+      {
+        "netA": "$1N9",
+        "netB": "IO12",
+        "x": 1053.93,
+        "y": 1421.05
+      },
+      {
+        "netA": "$1N9",
+        "netB": "IO12",
+        "x": 998.71,
+        "y": 1437.01
+      },
+      {
+        "netA": "$1N9",
+        "netB": "IO14",
+        "x": 1058.7,
+        "y": 1417.87
+      },
+      {
+        "netA": "$1N9",
+        "netB": "IO14",
+        "x": 996.97,
+        "y": 1427.44
+      },
+      {
+        "netA": "CLK",
+        "netB": "IO0",
+        "x": 2155.34,
+        "y": 1310.48
+      },
+      {
+        "netA": "CLK",
+        "netB": "IO16",
+        "x": 2215.01,
+        "y": 1321.61
+      },
+      {
+        "netA": "CLK",
+        "netB": "IO17",
+        "x": 2244.8,
+        "y": 1327.17
+      },
+      {
+        "netA": "CLK",
+        "netB": "IO18",
+        "x": 2265.53,
+        "y": 1331.03
+      },
+      {
+        "netA": "CLK",
+        "netB": "IO19",
+        "x": 2244.43,
+        "y": 1327.1
+      },
+      {
+        "netA": "CLK",
+        "netB": "IO21",
+        "x": 2250.12,
+        "y": 1328.16
+      },
+      {
+        "netA": "CLK",
+        "netB": "IO22",
+        "x": 2290.8,
+        "y": 1335.75
+      },
+      {
+        "netA": "CLK",
+        "netB": "IO23",
+        "x": 2256.55,
+        "y": 1329.36
+      },
+      {
+        "netA": "CLK",
+        "netB": "IO4",
+        "x": 2200.21,
+        "y": 1318.85
+      },
+      {
+        "netA": "CLK",
+        "netB": "IO5",
+        "x": 2234.8,
+        "y": 1325.3
+      },
+      {
+        "netA": "CLK",
+        "netB": "SDO",
+        "x": 2046.63,
+        "y": 1290.2
+      },
+      {
+        "netA": "CLK",
+        "netB": "UART_RX",
+        "x": 2261.09,
+        "y": 1330.21
+      },
+      {
+        "netA": "CLK",
+        "netB": "UART_TX",
+        "x": 2390.75,
+        "y": 1354.39
+      },
+      {
+        "netA": "CMD",
+        "netB": "EN",
+        "x": 1252.12,
+        "y": 1442.23
+      },
+      {
+        "netA": "CMD",
+        "netB": "IO13",
+        "x": 1601.41,
+        "y": 1312.94
+      },
+      {
+        "netA": "CMD",
+        "netB": "IO13",
+        "x": 305.78,
+        "y": 1792.5
+      },
+      {
+        "netA": "CMD",
+        "netB": "IO25",
+        "x": 1106.48,
+        "y": 1496.13
+      },
+      {
+        "netA": "CMD",
+        "netB": "IO26",
+        "x": 1206.34,
+        "y": 1459.17
+      },
+      {
+        "netA": "CMD",
+        "netB": "IO27",
+        "x": 1292.24,
+        "y": 1427.38
+      },
+      {
+        "netA": "CMD",
+        "netB": "IO32",
+        "x": 1026.84,
+        "y": 1525.61
+      },
+      {
+        "netA": "CMD",
+        "netB": "IO33",
+        "x": 1081.58,
+        "y": 1505.35
+      },
+      {
+        "netA": "CMD",
+        "netB": "IO34",
+        "x": 982.58,
+        "y": 1541.99
+      },
+      {
+        "netA": "CMD",
+        "netB": "IO35",
+        "x": 1013.06,
+        "y": 1530.71
+      },
+      {
+        "netA": "CMD",
+        "netB": "SD3",
+        "x": 1219.77,
+        "y": 1454.2
+      },
+      {
+        "netA": "CMD",
+        "netB": "S_VN",
+        "x": 969.76,
+        "y": 1546.74
+      },
+      {
+        "netA": "CMD",
+        "netB": "S_VP",
+        "x": 954.42,
+        "y": 1552.41
+      },
+      {
+        "netA": "EN",
+        "netB": "IO0",
+        "x": 1167.85,
+        "y": 1261
+      },
+      {
+        "netA": "EN",
+        "netB": "IO12",
+        "x": 1219.96,
+        "y": 1373.06
+      },
+      {
+        "netA": "EN",
+        "netB": "IO13",
+        "x": 1421.89,
+        "y": 1807.34
+      },
+      {
+        "netA": "EN",
+        "netB": "IO14",
+        "x": 1228.54,
+        "y": 1391.53
+      },
+      {
+        "netA": "EN",
+        "netB": "IO25",
+        "x": 1279.98,
+        "y": 1502.16
+      },
+      {
+        "netA": "EN",
+        "netB": "IO26",
+        "x": 1259.86,
+        "y": 1458.89
+      },
+      {
+        "netA": "EN",
+        "netB": "IO27",
+        "x": 1247.84,
+        "y": 1433.02
+      },
+      {
+        "netA": "EN",
+        "netB": "IO32",
+        "x": 1317.46,
+        "y": 1582.75
+      },
+      {
+        "netA": "EN",
+        "netB": "IO33",
+        "x": 1295.86,
+        "y": 1536.3
+      },
+      {
+        "netA": "EN",
+        "netB": "IO34",
+        "x": 1361.7,
+        "y": 1677.9
+      },
+      {
+        "netA": "EN",
+        "netB": "IO35",
+        "x": 1337.67,
+        "y": 1626.2
+      },
+      {
+        "netA": "EN",
+        "netB": "SD2",
+        "x": 1230.34,
+        "y": 1395.39
+      },
+      {
+        "netA": "EN",
+        "netB": "SD3",
+        "x": 1251.65,
+        "y": 1441.23
+      },
+      {
+        "netA": "EN",
+        "netB": "S_VN",
+        "x": 1386.81,
+        "y": 1731.89
+      },
+      {
+        "netA": "EN",
+        "netB": "S_VP",
+        "x": 1414.73,
+        "y": 1791.94
+      },
+      {
+        "netA": "EN",
+        "netB": "UART_RX",
+        "x": 1372.62,
+        "y": 1701.37
+      },
+      {
+        "netA": "EN",
+        "netB": "UART_TX",
+        "x": 1381.02,
+        "y": 1719.44
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO15",
+        "x": 2231.48,
+        "y": 1263.74
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO16",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO16",
+        "x": 2182.66,
+        "y": 1367.44
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO17",
+        "x": 2326.36,
+        "y": 1209.6
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO17",
+        "x": 2196.64,
+        "y": 1396.58
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO18",
+        "x": 2324.71,
+        "y": 1210.54
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO18",
+        "x": 2214.77,
+        "y": 1434.37
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO19",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO19",
+        "x": 2211.87,
+        "y": 1428.31
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO2",
+        "x": 2350.61,
+        "y": 1195.76
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO21",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO21",
+        "x": 2220.33,
+        "y": 1445.96
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO22",
+        "x": 2323.39,
+        "y": 1211.3
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO22",
+        "x": 2247.26,
+        "y": 1502.08
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO23",
+        "x": 2231.71,
+        "y": 1469.66
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO23",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO4",
+        "x": 2335.09,
+        "y": 1204.62
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO4",
+        "x": 2171.16,
+        "y": 1343.45
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO5",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO5",
+        "x": 2200.11,
+        "y": 1403.8
+      },
+      {
+        "netA": "IO0",
+        "netB": "SDI",
+        "x": 2234.45,
+        "y": 1262.05
+      },
+      {
+        "netA": "IO0",
+        "netB": "SDO",
+        "x": 2158.54,
+        "y": 1317.15
+      },
+      {
+        "netA": "IO0",
+        "netB": "SDO",
+        "x": 1884.51,
+        "y": 1251.16
+      },
+      {
+        "netA": "IO0",
+        "netB": "UART_RX",
+        "x": 2291.22,
+        "y": 1229.65
+      },
+      {
+        "netA": "IO0",
+        "netB": "UART_RX",
+        "x": 2228.09,
+        "y": 1462.12
+      },
+      {
+        "netA": "IO0",
+        "netB": "UART_TX",
+        "x": 2299.75,
+        "y": 1611.49
+      },
+      {
+        "netA": "IO12",
+        "netB": "IO14",
+        "x": 1072.15,
+        "y": 1415.78
+      },
+      {
+        "netA": "IO12",
+        "netB": "IO25",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO12",
+        "netB": "IO26",
+        "x": 916.7,
+        "y": 1460.71
+      },
+      {
+        "netA": "IO12",
+        "netB": "IO27",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO12",
+        "netB": "IO32",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO12",
+        "netB": "IO33",
+        "x": 868.66,
+        "y": 1474.6
+      },
+      {
+        "netA": "IO12",
+        "netB": "IO34",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO12",
+        "netB": "IO35",
+        "x": 845.29,
+        "y": 1481.35
+      },
+      {
+        "netA": "IO12",
+        "netB": "S_VN",
+        "x": 831.47,
+        "y": 1485.34
+      },
+      {
+        "netA": "IO12",
+        "netB": "S_VP",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO13",
+        "netB": "SD2",
+        "x": 1617.9,
+        "y": 1267.54
+      },
+      {
+        "netA": "IO13",
+        "netB": "SD3",
+        "x": 354.08,
+        "y": 1806.35
+      },
+      {
+        "netA": "IO13",
+        "netB": "SD3",
+        "x": 1607.37,
+        "y": 1296.53
+      },
+      {
+        "netA": "IO13",
+        "netB": "S_VN",
+        "x": 1440.61,
+        "y": 1755.77
+      },
+      {
+        "netA": "IO13",
+        "netB": "S_VP",
+        "x": 1425.45,
+        "y": 1797.52
+      },
+      {
+        "netA": "IO13",
+        "netB": "UART_RX",
+        "x": 1458.12,
+        "y": 1707.55
+      },
+      {
+        "netA": "IO13",
+        "netB": "UART_TX",
+        "x": 1450.9,
+        "y": 1727.43
+      },
+      {
+        "netA": "IO14",
+        "netB": "IO25",
+        "x": 655.08,
+        "y": 1480.46
+      },
+      {
+        "netA": "IO14",
+        "netB": "IO26",
+        "x": 777.65,
+        "y": 1461.45
+      },
+      {
+        "netA": "IO14",
+        "netB": "IO32",
+        "x": 734.51,
+        "y": 1468.14
+      },
+      {
+        "netA": "IO14",
+        "netB": "IO33",
+        "x": 777.65,
+        "y": 1461.45
+      },
+      {
+        "netA": "IO14",
+        "netB": "IO34",
+        "x": 763.87,
+        "y": 1463.59
+      },
+      {
+        "netA": "IO14",
+        "netB": "IO35",
+        "x": 777.65,
+        "y": 1461.45
+      },
+      {
+        "netA": "IO14",
+        "netB": "SD2",
+        "x": 1254,
+        "y": 1387.58
+      },
+      {
+        "netA": "IO14",
+        "netB": "S_VN",
+        "x": 777.65,
+        "y": 1461.45
+      },
+      {
+        "netA": "IO14",
+        "netB": "S_VP",
+        "x": 779.16,
+        "y": 1461.22
+      },
+      {
+        "netA": "IO15",
+        "netB": "IO16",
+        "x": 2254.89,
+        "y": 1265.11
+      },
+      {
+        "netA": "IO15",
+        "netB": "IO17",
+        "x": 2286.57,
+        "y": 1266.95
+      },
+      {
+        "netA": "IO15",
+        "netB": "IO18",
+        "x": 2296.71,
+        "y": 1267.54
+      },
+      {
+        "netA": "IO15",
+        "netB": "IO19",
+        "x": 2264.19,
+        "y": 1265.65
+      },
+      {
+        "netA": "IO15",
+        "netB": "IO21",
+        "x": 2265.9,
+        "y": 1265.75
+      },
+      {
+        "netA": "IO15",
+        "netB": "IO22",
+        "x": 2308.48,
+        "y": 1268.23
+      },
+      {
+        "netA": "IO15",
+        "netB": "IO23",
+        "x": 2267.8,
+        "y": 1265.86
+      },
+      {
+        "netA": "IO15",
+        "netB": "IO4",
+        "x": 2263.1,
+        "y": 1265.59
+      },
+      {
+        "netA": "IO15",
+        "netB": "IO5",
+        "x": 2261.24,
+        "y": 1265.48
+      },
+      {
+        "netA": "IO15",
+        "netB": "SDI",
+        "x": 2113.3,
+        "y": 1256.87
+      },
+      {
+        "netA": "IO15",
+        "netB": "UART_RX",
+        "x": 2278.05,
+        "y": 1266.46
+      },
+      {
+        "netA": "IO16",
+        "netB": "IO19",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO16",
+        "netB": "IO2",
+        "x": 2297.77,
+        "y": 1204.36
+      },
+      {
+        "netA": "IO16",
+        "netB": "IO21",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO16",
+        "netB": "IO22",
+        "x": 2341.37,
+        "y": 1142.59
+      },
+      {
+        "netA": "IO16",
+        "netB": "IO23",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO16",
+        "netB": "IO4",
+        "x": 2241.86,
+        "y": 1283.58
+      },
+      {
+        "netA": "IO16",
+        "netB": "IO5",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO16",
+        "netB": "SDI",
+        "x": 2256.39,
+        "y": 1262.99
+      },
+      {
+        "netA": "IO16",
+        "netB": "SDO",
+        "x": 2209.5,
+        "y": 1329.42
+      },
+      {
+        "netA": "IO16",
+        "netB": "UART_RX",
+        "x": 2302.85,
+        "y": 1197.17
+      },
+      {
+        "netA": "IO17",
+        "netB": "IO18",
+        "x": 2322.3,
+        "y": 1215.45
+      },
+      {
+        "netA": "IO17",
+        "netB": "IO19",
+        "x": 2244.07,
+        "y": 1328.22
+      },
+      {
+        "netA": "IO17",
+        "netB": "IO2",
+        "x": 2334.09,
+        "y": 1198.45
+      },
+      {
+        "netA": "IO17",
+        "netB": "IO21",
+        "x": 2253.57,
+        "y": 1314.52
+      },
+      {
+        "netA": "IO17",
+        "netB": "IO22",
+        "x": 2322.3,
+        "y": 1215.45
+      },
+      {
+        "netA": "IO17",
+        "netB": "IO23",
+        "x": 2261.11,
+        "y": 1303.66
+      },
+      {
+        "netA": "IO17",
+        "netB": "IO4",
+        "x": 2322.3,
+        "y": 1215.45
+      },
+      {
+        "netA": "IO17",
+        "netB": "IO5",
+        "x": 2214.98,
+        "y": 1370.14
+      },
+      {
+        "netA": "IO17",
+        "netB": "SDI",
+        "x": 2288.37,
+        "y": 1264.35
+      },
+      {
+        "netA": "IO17",
+        "netB": "SDO",
+        "x": 2238.41,
+        "y": 1336.38
+      },
+      {
+        "netA": "IO17",
+        "netB": "UART_RX",
+        "x": 2271.47,
+        "y": 1288.72
+      },
+      {
+        "netA": "IO17",
+        "netB": "UART_TX",
+        "x": 2390.66,
+        "y": 1116.91
+      },
+      {
+        "netA": "IO18",
+        "netB": "IO19",
+        "x": 2200.71,
+        "y": 1463
+      },
+      {
+        "netA": "IO18",
+        "netB": "IO2",
+        "x": 2330.35,
+        "y": 1199.06
+      },
+      {
+        "netA": "IO18",
+        "netB": "IO21",
+        "x": 2232.28,
+        "y": 1398.74
+      },
+      {
+        "netA": "IO18",
+        "netB": "IO22",
+        "x": 2322.3,
+        "y": 1215.45
+      },
+      {
+        "netA": "IO18",
+        "netB": "IO23",
+        "x": 2251.03,
+        "y": 1360.55
+      },
+      {
+        "netA": "IO18",
+        "netB": "IO4",
+        "x": 2322.3,
+        "y": 1215.45
+      },
+      {
+        "netA": "IO18",
+        "netB": "SDI",
+        "x": 2298.08,
+        "y": 1264.77
+      },
+      {
+        "netA": "IO18",
+        "netB": "SDO",
+        "x": 2260.31,
+        "y": 1341.65
+      },
+      {
+        "netA": "IO18",
+        "netB": "UART_RX",
+        "x": 2256.06,
+        "y": 1350.31
+      },
+      {
+        "netA": "IO18",
+        "netB": "UART_TX",
+        "x": 2390.65,
+        "y": 1076.29
+      },
+      {
+        "netA": "IO19",
+        "netB": "IO2",
+        "x": 2283.14,
+        "y": 1206.74
+      },
+      {
+        "netA": "IO19",
+        "netB": "IO21",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO19",
+        "netB": "IO23",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO19",
+        "netB": "IO4",
+        "x": 2264.63,
+        "y": 1264.29
+      },
+      {
+        "netA": "IO19",
+        "netB": "IO5",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO19",
+        "netB": "SDI",
+        "x": 2264.93,
+        "y": 1263.35
+      },
+      {
+        "netA": "IO19",
+        "netB": "SDO",
+        "x": 2241.22,
+        "y": 1337.06
+      },
+      {
+        "netA": "IO2",
+        "netB": "IO21",
+        "x": 2280.72,
+        "y": 1207.14
+      },
+      {
+        "netA": "IO2",
+        "netB": "IO22",
+        "x": 2326.42,
+        "y": 1199.7
+      },
+      {
+        "netA": "IO2",
+        "netB": "IO23",
+        "x": 2278.12,
+        "y": 1207.56
+      },
+      {
+        "netA": "IO2",
+        "netB": "IO4",
+        "x": 2344.34,
+        "y": 1196.78
+      },
+      {
+        "netA": "IO2",
+        "netB": "IO5",
+        "x": 2287.51,
+        "y": 1206.03
+      },
+      {
+        "netA": "IO2",
+        "netB": "UART_RX",
+        "x": 2300.43,
+        "y": 1203.93
+      },
+      {
+        "netA": "IO2",
+        "netB": "UART_TX",
+        "x": 2390.69,
+        "y": 1189.24
+      },
+      {
+        "netA": "IO21",
+        "netB": "IO23",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO21",
+        "netB": "IO4",
+        "x": 2266.72,
+        "y": 1262.52
+      },
+      {
+        "netA": "IO21",
+        "netB": "IO5",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO21",
+        "netB": "SDI",
+        "x": 2266.49,
+        "y": 1263.42
+      },
+      {
+        "netA": "IO21",
+        "netB": "SDO",
+        "x": 2247.49,
+        "y": 1338.56
+      },
+      {
+        "netA": "IO22",
+        "netB": "IO23",
+        "x": 2181.46,
+        "y": 1753.38
+      },
+      {
+        "netA": "IO22",
+        "netB": "IO4",
+        "x": 2322.3,
+        "y": 1215.45
+      },
+      {
+        "netA": "IO22",
+        "netB": "IO5",
+        "x": 2378.91,
+        "y": 999.22
+      },
+      {
+        "netA": "IO22",
+        "netB": "SDI",
+        "x": 2309.26,
+        "y": 1265.25
+      },
+      {
+        "netA": "IO22",
+        "netB": "SDO",
+        "x": 2287.54,
+        "y": 1348.21
+      },
+      {
+        "netA": "IO22",
+        "netB": "UART_RX",
+        "x": 2393.06,
+        "y": 945.19
+      },
+      {
+        "netA": "IO22",
+        "netB": "UART_TX",
+        "x": 2174.33,
+        "y": 1780.61
+      },
+      {
+        "netA": "IO22",
+        "netB": "UART_TX",
+        "x": 2390.6,
+        "y": 954.56
+      },
+      {
+        "netA": "IO23",
+        "netB": "IO4",
+        "x": 2268.69,
+        "y": 1260.86
+      },
+      {
+        "netA": "IO23",
+        "netB": "IO5",
+        "x": 2272.3,
+        "y": 1240.45
+      },
+      {
+        "netA": "IO23",
+        "netB": "SDI",
+        "x": 2268.22,
+        "y": 1263.49
+      },
+      {
+        "netA": "IO23",
+        "netB": "SDO",
+        "x": 2254.62,
+        "y": 1340.28
+      },
+      {
+        "netA": "IO23",
+        "netB": "UART_RX",
+        "x": 2245.05,
+        "y": 1394.33
+      },
+      {
+        "netA": "IO23",
+        "netB": "UART_TX",
+        "x": 2177.37,
+        "y": 1776.53
+      },
+      {
+        "netA": "IO25",
+        "netB": "IO27",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO25",
+        "netB": "IO32",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO25",
+        "netB": "IO33",
+        "x": 989.68,
+        "y": 1492.08
+      },
+      {
+        "netA": "IO25",
+        "netB": "IO34",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO25",
+        "netB": "IO35",
+        "x": 867.31,
+        "y": 1487.83
+      },
+      {
+        "netA": "IO25",
+        "netB": "SD2",
+        "x": 942.23,
+        "y": 1490.43
+      },
+      {
+        "netA": "IO25",
+        "netB": "SD3",
+        "x": 1115.88,
+        "y": 1496.46
+      },
+      {
+        "netA": "IO25",
+        "netB": "S_VN",
+        "x": 834.5,
+        "y": 1486.69
+      },
+      {
+        "netA": "IO25",
+        "netB": "S_VP",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO26",
+        "netB": "IO27",
+        "x": 1035.02,
+        "y": 1460.08
+      },
+      {
+        "netA": "IO26",
+        "netB": "IO32",
+        "x": 702.52,
+        "y": 1461.85
+      },
+      {
+        "netA": "IO26",
+        "netB": "IO33",
+        "x": 777.65,
+        "y": 1461.45
+      },
+      {
+        "netA": "IO26",
+        "netB": "IO34",
+        "x": 758.2,
+        "y": 1461.55
+      },
+      {
+        "netA": "IO26",
+        "netB": "IO35",
+        "x": 777.65,
+        "y": 1461.45
+      },
+      {
+        "netA": "IO26",
+        "netB": "SD2",
+        "x": 1034.21,
+        "y": 1460.09
+      },
+      {
+        "netA": "IO26",
+        "netB": "SD3",
+        "x": 1207.56,
+        "y": 1459.16
+      },
+      {
+        "netA": "IO26",
+        "netB": "S_VN",
+        "x": 777.65,
+        "y": 1461.45
+      },
+      {
+        "netA": "IO26",
+        "netB": "S_VP",
+        "x": 779.59,
+        "y": 1461.44
+      },
+      {
+        "netA": "IO27",
+        "netB": "IO32",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO27",
+        "netB": "IO33",
+        "x": 893.11,
+        "y": 1478.13
+      },
+      {
+        "netA": "IO27",
+        "netB": "IO34",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO27",
+        "netB": "IO35",
+        "x": 852.07,
+        "y": 1483.34
+      },
+      {
+        "netA": "IO27",
+        "netB": "SD2",
+        "x": 1033.72,
+        "y": 1460.25
+      },
+      {
+        "netA": "IO27",
+        "netB": "SD3",
+        "x": 1282.74,
+        "y": 1428.58
+      },
+      {
+        "netA": "IO27",
+        "netB": "S_VN",
+        "x": 832.56,
+        "y": 1485.83
+      },
+      {
+        "netA": "IO27",
+        "netB": "S_VP",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO32",
+        "netB": "IO33",
+        "x": 486.82,
+        "y": 1419.44
+      },
+      {
+        "netA": "IO32",
+        "netB": "IO34",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO32",
+        "netB": "IO35",
+        "x": 933.09,
+        "y": 1507.18
+      },
+      {
+        "netA": "IO32",
+        "netB": "SD2",
+        "x": 907,
+        "y": 1502.05
+      },
+      {
+        "netA": "IO32",
+        "netB": "SD3",
+        "x": 1038.56,
+        "y": 1527.91
+      },
+      {
+        "netA": "IO32",
+        "netB": "S_VN",
+        "x": 838.98,
+        "y": 1488.68
+      },
+      {
+        "netA": "IO32",
+        "netB": "S_VP",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO33",
+        "netB": "IO34",
+        "x": 744.59,
+        "y": 1456.67
+      },
+      {
+        "netA": "IO33",
+        "netB": "IO35",
+        "x": 777.65,
+        "y": 1461.45
+      },
+      {
+        "netA": "IO33",
+        "netB": "SD2",
+        "x": 953.21,
+        "y": 1486.81
+      },
+      {
+        "netA": "IO33",
+        "netB": "SD3",
+        "x": 1090.76,
+        "y": 1506.68
+      },
+      {
+        "netA": "IO33",
+        "netB": "S_VN",
+        "x": 777.65,
+        "y": 1461.45
+      },
+      {
+        "netA": "IO33",
+        "netB": "S_VP",
+        "x": 780.36,
+        "y": 1461.84
+      },
+      {
+        "netA": "IO34",
+        "netB": "IO35",
+        "x": 667.57,
+        "y": 1429.06
+      },
+      {
+        "netA": "IO34",
+        "netB": "SD2",
+        "x": 888.34,
+        "y": 1508.21
+      },
+      {
+        "netA": "IO34",
+        "netB": "SD3",
+        "x": 993.94,
+        "y": 1546.06
+      },
+      {
+        "netA": "IO34",
+        "netB": "S_VN",
+        "x": 860.44,
+        "y": 1498.2
+      },
+      {
+        "netA": "IO34",
+        "netB": "S_VP",
+        "x": 827.65,
+        "y": 1486.45
+      },
+      {
+        "netA": "IO34",
+        "netB": "UART_RX",
+        "x": 1440.97,
+        "y": 1706.31
+      },
+      {
+        "netA": "IO35",
+        "netB": "SD2",
+        "x": 911.08,
+        "y": 1500.7
+      },
+      {
+        "netA": "IO35",
+        "netB": "SD3",
+        "x": 1023.87,
+        "y": 1533.89
+      },
+      {
+        "netA": "IO35",
+        "netB": "S_VN",
+        "x": 777.65,
+        "y": 1461.45
+      },
+      {
+        "netA": "IO35",
+        "netB": "S_VP",
+        "x": 782.15,
+        "y": 1462.77
+      },
+      {
+        "netA": "IO4",
+        "netB": "IO5",
+        "x": 2260.05,
+        "y": 1268.17
+      },
+      {
+        "netA": "IO4",
+        "netB": "SDI",
+        "x": 2265.7,
+        "y": 1263.39
+      },
+      {
+        "netA": "IO4",
+        "netB": "SDO",
+        "x": 2192.55,
+        "y": 1325.34
+      },
+      {
+        "netA": "IO4",
+        "netB": "UART_RX",
+        "x": 2284.99,
+        "y": 1247.04
+      },
+      {
+        "netA": "IO4",
+        "netB": "UART_TX",
+        "x": 2390.68,
+        "y": 1157.54
+      },
+      {
+        "netA": "IO5",
+        "netB": "SDI",
+        "x": 2262.23,
+        "y": 1263.24
+      },
+      {
+        "netA": "IO5",
+        "netB": "SDO",
+        "x": 2230.72,
+        "y": 1334.53
+      },
+      {
+        "netA": "IO5",
+        "netB": "UART_RX",
+        "x": 2351.55,
+        "y": 1061.13
+      },
+      {
+        "netA": "SD2",
+        "netB": "S_VN",
+        "x": 885.26,
+        "y": 1509.22
+      },
+      {
+        "netA": "SD2",
+        "netB": "S_VP",
+        "x": 876.79,
+        "y": 1512.02
+      },
+      {
+        "netA": "SD3",
+        "netB": "S_VN",
+        "x": 980.53,
+        "y": 1551.52
+      },
+      {
+        "netA": "SD3",
+        "netB": "S_VP",
+        "x": 964.91,
+        "y": 1557.87
+      },
+      {
+        "netA": "SDI",
+        "netB": "UART_RX",
+        "x": 2278.94,
+        "y": 1263.95
+      },
+      {
+        "netA": "SDI",
+        "netB": "UART_TX",
+        "x": 2390.72,
+        "y": 1268.73
+      },
+      {
+        "netA": "SDO",
+        "netB": "UART_RX",
+        "x": 2258.35,
+        "y": 1341.18
+      },
+      {
+        "netA": "S_VN",
+        "netB": "S_VP",
+        "x": 790.97,
+        "y": 1467.36
+      },
+      {
+        "netA": "S_VN",
+        "netB": "UART_RX",
+        "x": 1307.44,
+        "y": 1696.65
+      },
+      {
+        "netA": "S_VN",
+        "netB": "UART_TX",
+        "x": 1351.04,
+        "y": 1716.01
+      },
+      {
+        "netA": "S_VP",
+        "netB": "UART_RX",
+        "x": 1219.37,
+        "y": 1690.28
+      },
+      {
+        "netA": "S_VP",
+        "netB": "UART_TX",
+        "x": 1245.62,
+        "y": 1703.94
+      },
+      {
+        "netA": "UART_RX",
+        "netB": "UART_TX",
+        "x": 2390.6,
+        "y": 952.05
+      }
+    ],
+    "summary": "score 0/100 (very-hard): 37 comps, 0 short, 0 overlap, 0 off-board, 0 tight; 46 signal nets, ratsnest 43371mil, 276 crossings"
+  }
+}

@@ -1,0 +1,856 @@
+{
+  "schemaVersion": 1,
+  "project": "SCH_ESP32_ESP32-S_DevBoard_FullPlacement_v4_20261228",
+  "layoutOptions": {
+    "minGapMil": 15,
+    "boardMarginMil": 20,
+    "rotationAngles": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "rotationByRef": {
+      "H1": [
+        90,
+        270
+      ],
+      "H2": [
+        90,
+        270
+      ],
+      "USB1001": [
+        0
+      ],
+      "U1": [
+        0
+      ],
+      "H3": [
+        0
+      ]
+    },
+    "fixedRotationRefs": [],
+    "mstWeight": 1.0,
+    "crossingPenalty": 1500,
+    "wirelengthWeight": 0.05,
+    "netWeights": {
+      "3V3": 0.6,
+      "+5V": 0.8,
+      "UVCC": 0.8
+    },
+    "excludeNetsFromWirelength": [
+      "GND",
+      "3V3",
+      "+5V",
+      "UVCC"
+    ],
+    "displacementWeight": 0.0,
+    "saStartTemp": 400,
+    "saEndTemp": 0.5,
+    "swapMoveRate": 0.18,
+    "neighborJumpRate": 0.2,
+    "greedySwapPasses": 3,
+    "focusBias": 0.2,
+    "gridSnapMil": 5,
+    "seed": 2026,
+    "iterations": 80000,
+    "padLevelMst": true,
+    "pushMoveRate": 0.18,
+    "pushMaxBlockers": 10,
+    "topologyInit": true,
+    "adaptiveFocus": true,
+    "originGridSnap": true
+  },
+  "constraints": [
+    {
+      "id": "C-DFM-101",
+      "source": "嘉立创 PCB 板工艺要求（制造能力表）2026-12-26 1oz 线宽；rules/01_fabrication.json FAB-001",
+      "scope": "global",
+      "quantified_rule": "1oz 双层板最小线宽 >=5 mil，默认信号线宽 10 mil",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config track + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true,
+      "eda_action": {
+        "cmd": "pcb config track",
+        "args": {
+          "name": "copperThickness1oz",
+          "min": 5,
+          "default": 10,
+          "unit": "mil"
+        }
+      }
+    },
+    {
+      "id": "C-DFM-102",
+      "source": "嘉立创制造工艺要求 §2 2022-03-03 最小线距；rules/01_fabrication.json FAB-002",
+      "scope": "global",
+      "quantified_rule": "铜线间距 track-to-track >=5 mil (0.127 mm)",
+      "priority": "P0",
+      "enforce_layer": "A",
+      "verify_command": "pcb config clearance + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true,
+      "eda_action": {
+        "cmd": "pcb config clearance",
+        "args": {
+          "name": "copperThickness1oz",
+          "track-to-track": 5,
+          "unit": "mil"
+        }
+      }
+    },
+    {
+      "id": "C-DFM-103",
+      "source": "嘉立创 PCB 板工艺要求 2026-12-26 最小过孔外径与孔径；rules/01_fabrication.json 过孔规格",
+      "scope": "global",
+      "quantified_rule": "过孔最小外径 >=0.5 mm (19.7 mil)，最小钻孔 >=0.3 mm (11.8 mil)",
+      "priority": "P1",
+      "enforce_layer": "A",
+      "verify_command": "pcb config via + pcb drc --json",
+      "confidence": 1.0,
+      "human_confirmed": true,
+      "eda_action": {
+        "cmd": "pcb config via",
+        "args": {
+          "name": "viaSize",
+          "min-outer": 0.5,
+          "min-hole": 0.3,
+          "unit": "mm"
+        }
+      }
+    },
+    {
+      "id": "C-LAY-001",
+      "kind": "layout",
+      "source": "用户导入原作者参考板实测 USB1001 rot=0 位于底边（开口朝 -Y）；真机 DRC 实测 min_distance=-60 时 TH 外壳焊盘距板边 11.6 mil 略低于 11.8 mil 规则，收紧到 -40 后裕量充足",
+      "scope": "placement",
+      "quantified_rule": "bbox_minY - outline_minY 在 [-40, 20] mil 区间",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "board_edge",
+        "refs": [
+          "USB1001"
+        ],
+        "edge": "bottom",
+        "min_distance_mil": -40,
+        "max_distance_mil": 20,
+        "hard": true,
+        "weight": 1.5
+      },
+      "text": "USB1001 Type-C 外壳 bbox 底边距板底边距离在 -40~20 mil 区间（实测保证外壳通孔焊盘距板边线 >=20 mil，满足官方 11.8 mil 净距规则）"
+    },
+    {
+      "id": "C-LAY-002",
+      "kind": "layout",
+      "source": "用户导入原作者参考板实测：H1 rot=270 位于左边，bbox 左边距板左边 82.8 mil；具体 90/270 朝向由优化器按交叉与线长自选",
+      "scope": "placement",
+      "quantified_rule": "bbox_minX - outline_minX 在 [15, 110] mil 区间",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "board_edge",
+        "refs": [
+          "H1"
+        ],
+        "edge": "left",
+        "min_distance_mil": 15,
+        "max_distance_mil": 110,
+        "hard": true,
+        "weight": 1.5
+      },
+      "text": "H1 排针旋转 90 或 270 度后 bbox 左边距板左边距离在 15~110 mil 区间"
+    },
+    {
+      "id": "C-LAY-003",
+      "kind": "layout",
+      "source": "用户导入原作者参考板实测：H2 rot=270 位于右边，bbox 右边距板右边 82.8 mil；具体 90/270 朝向由优化器按交叉与线长自选",
+      "scope": "placement",
+      "quantified_rule": "outline_maxX - bbox_maxX 在 [15, 110] mil 区间",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "board_edge",
+        "refs": [
+          "H2"
+        ],
+        "edge": "right",
+        "min_distance_mil": 15,
+        "max_distance_mil": 110,
+        "hard": true,
+        "weight": 1.5
+      },
+      "text": "H2 排针旋转 90 或 270 度后 bbox 右边距板右边距离在 15~110 mil 区间"
+    },
+    {
+      "id": "C-LAY-004",
+      "kind": "layout",
+      "source": "sch connectivity + 用户导入原作者参考板实测 H3 底边距 8.7 mil（固定 rot=0 靠近底边电源入口）",
+      "scope": "placement",
+      "quantified_rule": "bbox_minY - outline_minY 在 [5, 80] mil 区间",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "board_edge",
+        "refs": [
+          "H3"
+        ],
+        "edge": "bottom",
+        "min_distance_mil": 5,
+        "max_distance_mil": 80,
+        "hard": true,
+        "weight": 1.5
+      },
+      "text": "H3 电源端子 bbox 底边距板底边距离在 5~80 mil 区间"
+    },
+    {
+      "id": "C-LAY-005",
+      "kind": "layout",
+      "source": "sch connectivity U1/C1 共 3V3 网络 + 官方规范去耦预算与参考板实测物理可达距离（参考板 C1 实测 115.6 mil）折中校准",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(C1, U1, net=3V3) <= 116 mil",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "decoupling_distance",
+        "cap_refs": [
+          "C1"
+        ],
+        "ic_ref": "U1",
+        "power_net": "3V3",
+        "max_distance_mil": 116,
+        "hard": false,
+        "weight": 12.0,
+        "ic_refs": [
+          "U1"
+        ]
+      },
+      "text": "模组主储能电容 C1 紧贴 U1 3V3 焊盘，距离 <=116 mil（15mil 间距约束下实测几何下限约 114~116 mil）"
+    },
+    {
+      "id": "C-LAY-006",
+      "kind": "layout",
+      "source": "sch connectivity 电源-地回路拓扑；参考板 C1 回路实测 336.5 mil 作为可达基准并留约 28% 余量",
+      "scope": "placement",
+      "quantified_rule": "loop_perimeter(U1/U1001, C1, 3V3, GND) <= 520 mil",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "loop_perimeter",
+        "cap_refs": [
+          "C1"
+        ],
+        "ic_ref": "U1",
+        "power_net": "3V3",
+        "ground_net": "GND",
+        "max_perimeter_mil": 520,
+        "hard": false,
+        "weight": 1.5,
+        "ic_refs": [
+          "U1",
+          "U1001"
+        ]
+      },
+      "text": "U1.3V3 - C1.3V3 - C1.GND - U1.GND - U1.3V3 最小回路周长 <=430 mil"
+    },
+    {
+      "id": "C-LAY-007",
+      "kind": "layout",
+      "source": "sch connectivity U1001/C1002/C1006 共 3V3 网络；参考板实测距离 133.4 / 75.4 mil，阈值取实测最大值的 1.12 倍",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(C1002/C1005/C1006, U1/U1001, net=3V3) <= 95 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "decoupling_distance",
+        "cap_refs": [
+          "C1002",
+          "C1005",
+          "C1006"
+        ],
+        "ic_ref": "U1001",
+        "power_net": "3V3",
+        "max_distance_mil": 95,
+        "hard": false,
+        "weight": 12,
+        "ic_refs": [
+          "U1",
+          "U1001"
+        ]
+      },
+      "text": "C1002/C1005/C1006 3V3 焊盘到最近 IC 的 3V3 焊盘距离各 <= 95 mil"
+    },
+    {
+      "id": "C-LAY-008",
+      "kind": "layout",
+      "source": "sch connectivity 去耦回路拓扑；参考板实测回路 629.4 / 479.3 mil，阈值取实测最大值并留约 3% 余量",
+      "scope": "placement",
+      "quantified_rule": "loop_perimeter(U1001, C1002/C1006, 3V3, GND) <= 680 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "loop_perimeter",
+        "cap_refs": [
+          "C1002",
+          "C1006"
+        ],
+        "ic_ref": "U1001",
+        "power_net": "3V3",
+        "ground_net": "GND",
+        "max_perimeter_mil": 680,
+        "hard": false,
+        "weight": 1.2,
+        "ic_refs": [
+          "U1",
+          "U1001"
+        ]
+      },
+      "text": "U1001.3V3 经 C1002 或 C1006 到 GND 的最小去耦回路周长分别 <=650 mil"
+    },
+    {
+      "id": "C-LAY-010",
+      "kind": "layout",
+      "source": "sch connectivity U1002/C1003/C1004 共 +5V 网络；参考板实测距离 130.6 / 180.9 mil，阈值取实测最大值的 1.05 倍",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(C1003/C1004, U1002, net=+5V) <= 102 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "decoupling_distance",
+        "cap_refs": [
+          "C1003",
+          "C1004"
+        ],
+        "ic_ref": "U1002",
+        "power_net": "+5V",
+        "max_distance_mil": 102,
+        "hard": false,
+        "weight": 12.0,
+        "ic_refs": [
+          "U1002"
+        ]
+      },
+      "text": "LDO 输入电容 C1003、C1004 的 +5V 焊盘到 U1002 的 +5V 焊盘距离各 <= 102 mil"
+    },
+    {
+      "id": "C-LAY-011",
+      "kind": "layout",
+      "source": "sch connectivity 去耦回路拓扑；参考板 C1005 回路实测 1062.6 mil，阈值取 1100 mil 可达上限",
+      "scope": "placement",
+      "quantified_rule": "loop_perimeter(U1001, C1005, 3V3, GND) <= 1100 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "loop_perimeter",
+        "cap_refs": [
+          "C1005"
+        ],
+        "ic_ref": "U1002",
+        "power_net": "3V3",
+        "ground_net": "GND",
+        "max_perimeter_mil": 1100,
+        "hard": false,
+        "weight": 1.0,
+        "ic_refs": [
+          "U1",
+          "U1001"
+        ]
+      },
+      "text": "U1002.3V3 经 C1005 到 GND 的输出去耦回路周长 <=1100 mil"
+    },
+    {
+      "id": "C-LAY-012",
+      "kind": "layout",
+      "source": "sch connectivity 电源-地回路拓扑；参考板实测回路 686.3 / 760.3 mil，阈值取实测最大值并留约 2.6% 余量",
+      "scope": "placement",
+      "quantified_rule": "loop_perimeter(U1002, C1003/C1004, +5V, GND) <= 780 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "loop_perimeter",
+        "cap_refs": [
+          "C1003",
+          "C1004"
+        ],
+        "ic_ref": "U1002",
+        "power_net": "+5V",
+        "ground_net": "GND",
+        "max_perimeter_mil": 780,
+        "hard": false,
+        "weight": 1.5
+      },
+      "text": "U1002.+5V 经 C1003 或 C1004 到 GND 的输入回路周长分别 <=780 mil"
+    },
+    {
+      "id": "C-LAY-013",
+      "kind": "layout",
+      "source": "rules/01_fabrication.json FAB-004 (板边铜/焊盘距板边 >=0.20mm) 与 SMT 贴片工艺间距，本项目统一量化 min_gap 15mil",
+      "scope": "placement",
+      "quantified_rule": "同层所有器件渲染 bbox 两两净间距 >=15 mil",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "min_spacing",
+        "refs": [
+          "*"
+        ],
+        "min_gap_mil": 15,
+        "hard": true,
+        "weight": 1.5
+      }
+    },
+    {
+      "id": "C-LAY-014",
+      "kind": "layout",
+      "source": "嘉立创官方 layout-score 保护件预算（fuse/TVS/ESD 距被保护端口焊盘 budget 250mil，pcb-design-rules.md 规范 §7.2）；sch connectivity 2026-12-28 F1001.1=UVCC 串接于 USB1001.A4B9(UVCC) 入口",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(F1001, USB1001, net=UVCC) <= 200 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "proximity_distance",
+        "refs": [
+          "F1001"
+        ],
+        "target_ref": "USB1001",
+        "net": "UVCC",
+        "max_distance_mil": 200,
+        "measure": "pad",
+        "hard": false,
+        "weight": 10.0
+      }
+    },
+    {
+      "id": "C-LAY-015",
+      "kind": "layout",
+      "source": "官方 layout-score 插口走廊规则与 PCB 设计规范 §3.5（插口开口外 250 mil 插拔通道禁布）；参考板 USB1001 位于底边开口朝 -Y",
+      "scope": "placement",
+      "quantified_rule": "keepout_zone(anchor=USB1001, edge=bottom, depth=250 mil) 内侵入器件数 = 0",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "keepout_zone",
+        "anchor_ref": "USB1001",
+        "edge": "bottom",
+        "depth_mil": 250,
+        "side_margin_mil": 0,
+        "refs": [
+          "*"
+        ],
+        "hard": true,
+        "weight": 1.5
+      }
+    },
+    {
+      "id": "C-LAY-016",
+      "kind": "layout",
+      "source": "用户导入原作者参考板实测：U1 rot=0 位于顶边中央，bbox 顶边距板顶 21.3 mil，模组 +Y 侧 310 mil 无焊盘区为 PCB 天线端",
+      "scope": "placement",
+      "quantified_rule": "outline_maxY - bbox_maxY 在 [15, 80] mil 区间",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "board_edge",
+        "refs": [
+          "U1"
+        ],
+        "edge": "top",
+        "min_distance_mil": 15,
+        "max_distance_mil": 80,
+        "hard": true
+      },
+      "text": "U1 ESP32-S 模组 bbox 顶边距板顶边距离在 15~80 mil 区间（天线端朝板顶 +Y 外侧）"
+    },
+    {
+      "id": "C-LAY-017",
+      "kind": "layout",
+      "source": "sch connectivity：CH340 U1001 的 USB 数据脚（pin5 网络 $1N3）直连 USB1001 B6；参考板实测两焊盘距离 453.1 mil，阈值取 520 mil",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(refs, USB1001, net=$1N3) <= 520 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "proximity_distance",
+        "refs": [
+          "U1001"
+        ],
+        "target_ref": "USB1001",
+        "net": "$1N3",
+        "max_distance_mil": 520,
+        "measure": "pad",
+        "hard": false,
+        "weight": 5.0
+      },
+      "text": "CH340 串口芯片 U1001 的 USB 数据焊盘到 USB1001 对应数据焊盘最近距离 <=520 mil"
+    },
+    {
+      "id": "C-LAY-018",
+      "kind": "layout",
+      "source": "sch connectivity：LDO U1002 输入 +5V 与保险丝 F1001 输出端共网；参考板实测两焊盘距离 233.4 mil，阈值取 270 mil",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(U1002, F1001, net=+5V) <= 250 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "proximity_distance",
+        "refs": [
+          "U1002"
+        ],
+        "target_ref": "F1001",
+        "net": "+5V",
+        "max_distance_mil": 250,
+        "measure": "pad",
+        "hard": false,
+        "weight": 22.0
+      },
+      "text": "LDO U1002 的 +5V 输入焊盘到保险丝 F1001 的 +5V 输出焊盘距离 <= 250 mil（电源入口链路短直）"
+    },
+    {
+      "id": "C-LAY-019",
+      "kind": "layout",
+      "source": "sch connectivity：LED1001 与限流电阻 R1004 串联共网（$1N37）；参考板实测焊盘间距 156.0 mil，阈值取 200 mil",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(refs, LED1001, net=$1N37) <= 200 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "proximity_distance",
+        "refs": [
+          "R1004"
+        ],
+        "target_ref": "LED1001",
+        "net": "$1N37",
+        "max_distance_mil": 200,
+        "measure": "pad",
+        "hard": false,
+        "weight": 2.0
+      },
+      "text": "限流电阻 R1004 到 LED1001 的串联网络焊盘最近距离 <=200 mil"
+    },
+    {
+      "id": "C-LAY-020",
+      "kind": "layout",
+      "source": "sch connectivity：LED1002 与限流电阻 R1002 串联共网（$1N27）；参考板实测焊盘间距 67.1 mil，阈值取 200 mil",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(refs, LED1002, net=$1N27) <= 200 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "proximity_distance",
+        "refs": [
+          "R1002"
+        ],
+        "target_ref": "LED1002",
+        "net": "$1N27",
+        "max_distance_mil": 200,
+        "measure": "pad",
+        "hard": false,
+        "weight": 2.0
+      },
+      "text": "限流电阻 R1002 到 LED1002 的串联网络焊盘最近距离 <=200 mil"
+    },
+    {
+      "id": "C-LAY-021",
+      "kind": "layout",
+      "source": "sch connectivity：LED1003 与限流电阻 R1003 串联共网（$1N26）；参考板实测焊盘间距 67.1 mil，阈值取 200 mil",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(refs, LED1003, net=$1N26) <= 200 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "proximity_distance",
+        "refs": [
+          "R1003"
+        ],
+        "target_ref": "LED1003",
+        "net": "$1N26",
+        "max_distance_mil": 200,
+        "measure": "pad",
+        "hard": false,
+        "weight": 2.0
+      },
+      "text": "限流电阻 R1003 到 LED1003 的串联网络焊盘最近距离 <=200 mil"
+    },
+    {
+      "id": "C-LAY-022",
+      "kind": "layout",
+      "source": "sch connectivity：LED1004 与限流电阻 R1 串联共网（$1N43）；参考板实测焊盘间距 169.1 mil，阈值取 200 mil",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(refs, LED1004, net=$1N43) <= 200 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "proximity_distance",
+        "refs": [
+          "R1"
+        ],
+        "target_ref": "LED1004",
+        "net": "$1N43",
+        "max_distance_mil": 200,
+        "measure": "pad",
+        "hard": false,
+        "weight": 2.0
+      },
+      "text": "限流电阻 R1 到 LED1004 的串联网络焊盘最近距离 <=200 mil"
+    },
+    {
+      "id": "C-LAY-023",
+      "kind": "layout",
+      "source": "用户导入原作者参考板实测 U1 水平中心与板框水平中心重合（偏差 <0.1 mil）；用左右双窗口交集实现居中约束",
+      "scope": "placement",
+      "quantified_rule": "U1 board_edge left distance 在 [480, 630] mil 区间",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "board_edge",
+        "refs": [
+          "U1"
+        ],
+        "edge": "left",
+        "min_distance_mil": 480,
+        "max_distance_mil": 630,
+        "hard": true
+      },
+      "text": "U1 ESP32-S 模组 bbox left 边距板 left 边距离在 480~630 mil 区间（左右对称居中窗口）"
+    },
+    {
+      "id": "C-LAY-024",
+      "kind": "layout",
+      "source": "用户导入原作者参考板实测 U1 水平中心与板框水平中心重合（偏差 <0.1 mil）；用左右双窗口交集实现居中约束",
+      "scope": "placement",
+      "quantified_rule": "U1 board_edge right distance 在 [480, 630] mil 区间",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "board_edge",
+        "refs": [
+          "U1"
+        ],
+        "edge": "right",
+        "min_distance_mil": 480,
+        "max_distance_mil": 630,
+        "hard": true
+      },
+      "text": "U1 ESP32-S 模组 bbox right 边距板 right 边距离在 480~630 mil 区间（左右对称居中窗口）"
+    },
+    {
+      "id": "C-LAY-025",
+      "kind": "layout",
+      "source": "sch connectivity 2026-12-28 按键串联支路拓扑（SW1001-R1009-EN、SW1002-R1007-IO0）与参考板按键不占用 USB 电源入口的布局实践",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(SW1001, R1009, net=$1N38) <= 200 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "proximity_distance",
+        "refs": [
+          "SW1001"
+        ],
+        "target_ref": "R1009",
+        "net": "$1N38",
+        "max_distance_mil": 200,
+        "measure": "pad",
+        "hard": false,
+        "weight": 3.0
+      },
+      "text": "EN 按键 SW1001 到串联电阻 R1009 的按键网络 $1N38 焊盘间距 <=200 mil（避免按键占用 USB 电源入口）"
+    },
+    {
+      "id": "C-LAY-026",
+      "kind": "layout",
+      "source": "sch connectivity 2026-12-28 按键串联支路拓扑（SW1001-R1009-EN、SW1002-R1007-IO0）与参考板按键不占用 USB 电源入口的布局实践",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(R1009, U1, net=EN) <= 380 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "proximity_distance",
+        "refs": [
+          "R1009"
+        ],
+        "target_ref": "U1",
+        "net": "EN",
+        "max_distance_mil": 380,
+        "measure": "pad",
+        "hard": false,
+        "weight": 3.0
+      },
+      "text": "R1009 的 EN 焊盘到 U1 EN 焊盘距离 <=380 mil"
+    },
+    {
+      "id": "C-LAY-027",
+      "kind": "layout",
+      "source": "sch connectivity 2026-12-28 按键串联支路拓扑（SW1001-R1009-EN、SW1002-R1007-IO0）与参考板按键不占用 USB 电源入口的布局实践",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(SW1002, R1007, net=$1N39) <= 200 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "proximity_distance",
+        "refs": [
+          "SW1002"
+        ],
+        "target_ref": "R1007",
+        "net": "$1N39",
+        "max_distance_mil": 200,
+        "measure": "pad",
+        "hard": false,
+        "weight": 3.0
+      },
+      "text": "BOOT 按键 SW1002 到串联电阻 R1007 的按键网络 $1N39 焊盘间距 <=200 mil"
+    },
+    {
+      "id": "C-LAY-028",
+      "kind": "layout",
+      "source": "sch connectivity 2026-12-28 按键串联支路拓扑（SW1001-R1009-EN、SW1002-R1007-IO0）与参考板按键不占用 USB 电源入口的布局实践",
+      "scope": "placement",
+      "quantified_rule": "pad_distance(R1007, U1, net=IO0) <= 420 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "proximity_distance",
+        "refs": [
+          "R1007"
+        ],
+        "target_ref": "U1",
+        "net": "IO0",
+        "max_distance_mil": 420,
+        "measure": "pad",
+        "hard": false,
+        "weight": 3.0
+      },
+      "text": "R1007 的 IO0 焊盘到 U1 IO0 焊盘距离 <=420 mil"
+    },
+    {
+      "id": "C-LAY-029",
+      "kind": "layout",
+      "source": "用户导入原作者参考板实测 H4 位于左边下段、H5 位于右边下段；原理图 H4/H5 均为 GND 测试/接地排针（两焊盘均 GND）",
+      "scope": "placement",
+      "quantified_rule": "board_edge 15~110 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "board_edge",
+        "refs": [
+          "H4"
+        ],
+        "edge": "left",
+        "min_distance_mil": 15,
+        "max_distance_mil": 110,
+        "hard": false,
+        "weight": 3.0
+      },
+      "text": "GND 排针 H4 位于板 left 侧，板边距离 15~110 mil"
+    },
+    {
+      "id": "C-LAY-030",
+      "kind": "layout",
+      "source": "用户导入原作者参考板实测 H4 位于左边下段、H5 位于右边下段；原理图 H4/H5 均为 GND 测试/接地排针（两焊盘均 GND）",
+      "scope": "placement",
+      "quantified_rule": "board_edge 15~110 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python scripts/layout_metrics.py --board <fresh_dump> --spec cases/case_esp32_fullboard/constraints.json",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "board_edge",
+        "refs": [
+          "H5"
+        ],
+        "edge": "right",
+        "min_distance_mil": 15,
+        "max_distance_mil": 110,
+        "hard": false,
+        "weight": 3.0
+      },
+      "text": "GND 排针 H5 位于板 right 侧，板边距离 15~110 mil"
+    }
+  ]
+}

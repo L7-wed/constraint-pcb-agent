@@ -126,7 +126,8 @@ def cmd_apply(args) -> int:
     (out_dir / "pre-write-list.json").write_text(json.dumps(live["items"], ensure_ascii=False, indent=2), encoding="utf-8")
     save_dump(args.project, args.doc, out_dir / "pre-write-board.json")
 
-    entries = [e for e in pl["placements"] if e.get("movable") and e.get("moved") and not e.get("locked")]
+    entries = [e for e in pl["placements"] if e.get("movable") and not e.get("locked")
+               and (e.get("moved") or e.get("rotated"))]
     refusals = []
     targets = []
     for e in entries:
@@ -135,12 +136,15 @@ def cmd_apply(args) -> int:
         if cur is None:
             refusals.append(f"{ref}: 在实时板上找不到")
             continue
-        if cur["locked"]:
-            dist = ((cur["_center"][0] - e["x"]) ** 2 + (cur["_center"][1] - e["y"]) ** 2) ** 0.5
-            refusals.append(f"{ref}: 当前在 EDA 中已锁定（locked=true），拒绝移动（位移需求 {dist:.1f} mil）")
-            continue
         dist = ((cur["_center"][0] - e["x"]) ** 2 + (cur["_center"][1] - e["y"]) ** 2) ** 0.5
-        if dist > args.tolerance:
+        target_rot = float(e.get("rotation", cur.get("rotation") or 0))
+        cur_rot = float(cur.get("rotation") or 0)
+        rot_diff = min(abs(cur_rot - target_rot) % 360.0, 360.0 - (abs(cur_rot - target_rot) % 360.0))
+        rot_changed = rot_diff > 0.01
+        if cur["locked"]:
+            refusals.append(f"{ref}: 当前在 EDA 中已锁定（locked=true），拒绝移动/旋转（位移需求 {dist:.1f} mil，角度变化 {rot_diff:.1f}°）")
+            continue
+        if dist > args.tolerance or rot_changed:
             targets.append((ref, cur, e))
     # 额外保护：placement 声明 locked 的器件若目标位置偏离当前，同样拒绝
     for e in pl["placements"]:
@@ -196,7 +200,7 @@ def cmd_apply(args) -> int:
     (out_dir / "after-list.json").write_text(json.dumps(after_live["items"], ensure_ascii=False, indent=2), encoding="utf-8")
     save_dump(args.project, args.doc, out_dir / "after-board.json")
 
-    max_pos_err = 0.0
+    max_pos_err, max_rot_err = 0.0, 0.0
     pos_errs = {}
     for ref, _, e in targets:
         a = after_live["by_ref"].get(ref)
@@ -204,6 +208,10 @@ def cmd_apply(args) -> int:
             err = ((a["_center"][0] - e["x"]) ** 2 + (a["_center"][1] - e["y"]) ** 2) ** 0.5
             max_pos_err = max(max_pos_err, err)
             pos_errs[ref] = round(err, 4)
+            target_rot = float(e.get("rotation", a.get("rotation") or 0))
+            rerr = abs(float(a.get("rotation") or 0) - target_rot) % 360.0
+            rerr = min(rerr, 360.0 - rerr)
+            max_rot_err = max(max_rot_err, rerr)
 
     locked_drift = {}
     for it in live["items"]:
@@ -217,6 +225,7 @@ def cmd_apply(args) -> int:
                     locked_drift[it["designator"]] = round(d, 4)
 
     fixed_drift = []
+    fixed_rot_drift = []
     target_refs = {t[0] for t in targets}
     for it in live["items"]:
         if it["designator"] not in target_refs:
@@ -225,15 +234,21 @@ def cmd_apply(args) -> int:
                 d = ((a["_center"][0] - it["_center"][0]) ** 2 + (a["_center"][1] - it["_center"][1]) ** 2) ** 0.5
                 if d > args.tolerance:
                     fixed_drift.append({"ref": it["designator"], "driftMil": round(d, 3)})
+                rdiff = abs(float(a.get("rotation") or 0) - float(it.get("rotation") or 0)) % 360.0
+                rdiff = min(rdiff, 360.0 - rdiff)
+                if rdiff > 0.01:
+                    fixed_rot_drift.append({"ref": it["designator"], "deltaDeg": round(rdiff, 3)})
 
     ev = run_evidence(args.project, args.doc, out_dir)
     report = {
-        "ok": bad == 0 and not locked_drift and not fixed_drift and max_pos_err <= args.tolerance,
+        "ok": bad == 0 and not locked_drift and not fixed_drift and not fixed_rot_drift
+              and max_pos_err <= args.tolerance and max_rot_err <= 0.05,
         "plannedTargets": len(targets), "writeErrors": bad,
         "modifySteps": steps, "lockResult": lock_res,
         "saveExit": s1["exit_code"], "reloadExit": s2["exit_code"], "postSaveReloadOk": post_save_ok,
         "maxTargetCenterErrorMil": round(max_pos_err, 4), "targetCenterErrors": pos_errs,
-        "lockedDrift": locked_drift, "nonTargetDrift": fixed_drift,
+        "maxTargetRotationErrorDeg": round(max_rot_err, 4),
+        "lockedDrift": locked_drift, "nonTargetDrift": fixed_drift, "nonTargetRotationDrift": fixed_rot_drift,
         "lockedPreserved": not locked_drift,
         "evidence": ev,
     }

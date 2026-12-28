@@ -69,6 +69,138 @@
         "iterations": {
           "type": "integer",
           "minimum": 1
+        },
+        "rotationAngles": {
+          "type": "array",
+          "description": "全局允许的目标旋转角（0~360 内 90 的整数倍，绝对角度）；缺省保持各器件初始角不变",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 360
+          },
+          "minItems": 1
+        },
+        "rotationByRef": {
+          "type": "object",
+          "description": "按位号覆盖允许的目标旋转角列表（优先级高于 rotationAngles）",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 360
+            },
+            "minItems": 1
+          }
+        },
+        "fixedRotationRefs": {
+          "type": "array",
+          "description": "强制保持初始旋转角的位号（如连接器、天线模组）",
+          "items": {
+            "type": "string"
+          }
+        },
+        "wirelengthWeight": {
+          "type": "number",
+          "minimum": 0,
+          "description": "非电源地网络半周长线长（HPWL）软目标权重，0 表示关闭"
+        },
+        "netWeights": {
+          "type": "object",
+          "description": "按网络名覆盖 HPWL/MST 权重（未列出的网络默认权重 1.0）",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "excludeNetsFromWirelength": {
+          "type": "array",
+          "description": "不计入 HPWL 软目标的高扇出网络（默认 ['GND']）",
+          "items": {
+            "type": "string"
+          }
+        },
+        "displacementWeight": {
+          "type": "number",
+          "minimum": 0,
+          "description": "相对初始布局位移正则项权重，默认 0.01"
+        },
+        "mstWeight": {
+          "type": "number",
+          "minimum": 0,
+          "description": "非排除网络最小生成树（MST）飞线总长权重，0 表示关闭"
+        },
+        "crossingPenalty": {
+          "type": "number",
+          "minimum": 0,
+          "description": "异网 MST 飞线两两交叉惩罚（每对交叉折算的 mil 代价），用于减少飞线交叉"
+        },
+        "saStartTemp": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "模拟退火初始温度，默认 400"
+        },
+        "saEndTemp": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "模拟退火终止温度，默认 0.5"
+        },
+        "swapMoveRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5,
+          "description": "同层可动器件两两互换中心位置提案概率（0~0.5），默认 0"
+        },
+        "focusBias": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "软目标器件池采样偏置概率（0~1），默认 0.55"
+        },
+        "gridSnapMil": {
+          "type": "number",
+          "minimum": 0,
+          "description": "末端网格吸附步长 mil（0 表示不吸附；仅在保持硬约束可行时采纳）"
+        },
+        "neighborJumpRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5,
+          "description": "沿非 GND 网络邻居（扇出<=8）的引脚位置跨障碍跳变提案概率（0~0.5），用于跳出大型模组 bbox 造成的局部几何陷阱"
+        },
+        "greedySwapPasses": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "末端成对位置交换贪心精修的最大轮数（0 表示关闭），用于进一步减少飞线交叉"
+        },
+        "adaptiveFocus": {
+          "type": "boolean",
+          "description": "启用未满足软约束自适应聚焦（周期统计违规约束并提高相关器件采样与就近提案概率），默认 false"
+        },
+        "pushMoveRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5,
+          "description": "推挤式成组移动提案概率：目标件移至目标焊盘附近并局部推开阻挡的非锚点邻居，默认 0"
+        },
+        "pushMaxBlockers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "description": "单次推挤提案允许的最大连带移动器件数（默认 10）"
+        },
+        "topologyInit": {
+          "type": "boolean",
+          "description": "初始合法化优先采用拓扑引导构造式落位（锚点优先，其余靠近已落位网络邻居与目标焊盘）"
+        },
+        "padLevelMst": {
+          "type": "boolean",
+          "description": "MST 飞线长与交叉按每个焊盘独立节点计算（对齐官方 layout-lint 口径；默认 false 按器件焊盘均值节点）"
+        },
+        "originGridSnap": {
+          "type": "boolean",
+          "description": "配合 gridSnapMil 使用：按器件原点（anchor）对齐网格并做网格约束坐标下降精修（默认 false 按 bbox 中心吸附）"
         }
       }
     },
@@ -190,7 +322,9 @@
             "decoupling_distance",
             "loop_perimeter",
             "board_edge",
-            "min_spacing"
+            "min_spacing",
+            "proximity_distance",
+            "keepout_zone"
           ]
         },
         "hard": {
@@ -227,6 +361,14 @@
               },
               "ic_ref": {
                 "type": "string"
+              },
+              "ic_refs": {
+                "type": "array",
+                "description": "可选：多个候选目标 IC 位号，去耦距离或回路周长取到任一 IC 的最近值（对齐官方 layout-score 最近 IC 电源脚口径）",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
               },
               "power_net": {
                 "type": "string"
@@ -270,6 +412,14 @@
               },
               "ic_ref": {
                 "type": "string"
+              },
+              "ic_refs": {
+                "type": "array",
+                "description": "可选：多个候选目标 IC 位号，去耦距离或回路周长取到任一 IC 的最近值（对齐官方 layout-score 最近 IC 电源脚口径）",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
               },
               "power_net": {
                 "type": "string"
@@ -317,7 +467,8 @@
               },
               "min_distance_mil": {
                 "type": "number",
-                "minimum": 0
+                "minimum": -100,
+                "description": "允许负值（>=-100 mil）表示插接类连接器外壳允许微凸出板框，使插口平齐或微凸"
               },
               "max_distance_mil": {
                 "type": "number",
@@ -350,6 +501,96 @@
               "min_gap_mil": {
                 "type": "number",
                 "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "proximity_distance"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "refs",
+              "target_ref",
+              "net",
+              "max_distance_mil"
+            ],
+            "properties": {
+              "refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "target_ref": {
+                "type": "string"
+              },
+              "net": {
+                "type": "string"
+              },
+              "max_distance_mil": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "measure": {
+                "type": "string",
+                "enum": [
+                  "pad",
+                  "center"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "keepout_zone"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "anchor_ref",
+              "edge",
+              "depth_mil",
+              "refs"
+            ],
+            "properties": {
+              "anchor_ref": {
+                "type": "string"
+              },
+              "edge": {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "right",
+                  "top",
+                  "bottom"
+                ]
+              },
+              "depth_mil": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "side_margin_mil": {
+                "type": "number",
+                "minimum": 0
+              },
+              "refs": {
+                "type": "array",
+                "description": "禁止进入该禁布区的位号列表，['*'] 表示除 anchor_ref 外全部器件",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
               }
             }
           }

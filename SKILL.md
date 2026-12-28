@@ -31,7 +31,7 @@ description: 面向嘉立创 EDA Pro 的约束驱动型 PCB 质量管控 Agent S
 4. **规则注入（A 类）**：`scripts/compile_plan.py` 把显式声明 `eda_action` 的 A 类约束编译为实测支持的 CLI 命令白名单（`pcb config track / via / clearance / bind`、`pcb net-class create`），默认只出 dry-run；`scripts/apply_rules.py --execute` 执行写入并做 `save → doc reload → 严格逐字段回读`（容差 1e-9），比对声明变更与实际 diff。
    - 已实测的平台差异如实标注：`net-class create` 无 `--dry-run`，改用只读 `--help` 能力探测；`config bind` 的 dry-run 依赖前序类创建，标为 `dependent-dry-run`，不隐藏失败。
 5. **AI 策略调度**：`scripts/strategy.py` 依据规范表 scope 与优先级推导网络权重，输出布线顺序、拓扑要求、锁定策略、冲突裁决留痕字段、rip-up 重排候选与迭代上限；产物自检 `no_coordinate_leak=true`，**不直接输出走线坐标**。
-   - **前置子流程（可选）：layout 布局约束最小验证**。规范表条目可声明 `kind="layout"` 与 `layout` 字段（类型：`decoupling_distance` / `loop_perimeter` / `board_edge` / `min_spacing`，仅允许 B/C 层、禁止 `eda_action`）。流程：实验前 `project export-source` 备份 `.epro2`（`.gitignore` 排除）→ 基于 `pcb dump` 离线用 `scripts/layout_opt.py` 做硬约束合法化（锁定/非子集器件不动、板框与 bbox 间距、硬板边窗口）+ 软约束局部搜索 → 输出 `placement.json`（bbox 中心语义）、`placement.svg` 与逐条满足报告 → 用 `scripts/apply_layout.py` 分步 `pcb modify --center`、`pcb lock`、`save → doc reload`（写前实时检查 `locked=true` 即拒绝，exit 2），再跑 `layout-lint` / `layout-score` / `pcb check` / `drc` 举证；官方 `place-constrained` / `auto-place` 作对照基线（在导入的副本工程上执行，不碰原工程）。
+   - **前置子流程：layout 约束驱动自动布局（支持整板与 90° 旋转）**。规范表条目可声明 `kind="layout"` 与 `layout` 字段（6 类：`decoupling_distance` / `loop_perimeter` / `board_edge`（支持 -100~min 负值外壳微凸出）/ `min_spacing` / `proximity_distance`（保护件到端口距离）/ `keepout_zone`（插拔通道等锚定禁布矩形），仅允许 B/C 层、禁止 `eda_action`）。`layoutOptions` 支持 `rotationAngles` / `rotationByRef` / `fixedRotationRefs`（90° 整数倍，排针类器件非必要不锁死单角度，允许 `[90,270]` 让交叉优化自动选姿态）与 `wirelengthWeight`（HPWL 线长），以及 `mstWeight` / `crossingPenalty`（飞线长与交叉惩罚）、`padLevelMst`（与官方 `layout-lint` 一致的 46 信号网逐焊盘 MST 口径，排除 `GND/3V3/+5V/UVCC`）、`pushMoveRate` / `pushMaxBlockers`（拥挤板上推挤非保护邻居的成组移动）、`topologyInit`（拓扑引导初始落位）与 `originGridSnap`（器件原点网格代价精修，提升 tidy 的 `onGridRatio`）；`decoupling_distance`/`loop_perimeter` 可用可选 `ic_refs` 声明多个候选供电 IC 并按最近者计距（贴合官方 `layout-score` 去耦保护分口径，避免错误锁死到单一 IC 或因外凸窗口 `-60` 过深导致 Type-C 外壳 TH 焊盘板边 DRC 违规）。流程：实验前 `project export-source` 备份 `.epro2`（`.gitignore` 排除）→ 基于 `pcb dump` 离线用 `scripts/layout_opt.py` 做硬约束合法化（锁定/非子集器件位置与角度不动、板框与 bbox 间距、硬板边窗口、硬禁布区）+ 模拟退火位置与角度联合搜索 → 输出 `placement.json`、`placement.svg` 与逐条满足报告 → 用 `scripts/apply_layout.py`（只转不移目标按先 `rotation` 后 `--center` 顺序写回）做 `save → doc reload`（写前实时检查 `locked=true` 位置或角度变更即拒绝，exit 2），再跑 `layout-lint` / `layout-score` / `pcb check` / `drc` 举证；官方 `place-constrained` / `auto-place` 作对照基线。
 6. **自研确定性求解（几何）**：`pcb dump --include-copper` 导出真实板快照（或离线复用 `cases/*/board.json`）→ `scripts/solver.py` 以八方向 45° A* + 精确几何净距计算候选路径（支持双层换孔、多网顺序与 rip-up）→ 单层零过孔输出兼容并由官方 `pcb route check` 按独立需求复验端点、网、层、线宽、45° 转向与整段净距；board/request/plan 三方 SHA256 绑定。官方 `pcb route solve` 保留为交叉校验基线。首版限定 TOP/BOTTOM 两层、单网最多 2 过孔。
 7. **写回与举证**：`scripts/apply_plan.py`（双层路径附 `--detail <*.detail.json>`）将复验通过的路径经 typed action 写入 track/via，P0 关键网执行 `pcb track-lock`（非 P0 可用 `--no-lock` 保留重排余地）；每轮 `save → doc reload → fresh readback`，再运行 `pcb drc --json`、`pcb check`、`pcb report`、`pcb net-path --through` 逐项对照规范表。
 8. **逐条举证聚合**：`scripts/verify_evidence.py` 把每条约束映射到机器证据：A 类须严格回读通过才记 `machine_verified`，B 类有原始校验输出记 `machine_measured`，C 类明确记 `human_review_required`，缺证据记 `evidence_missing`，绝不静默算通过。
@@ -47,7 +47,7 @@ description: 面向嘉立创 EDA Pro 的约束驱动型 PCB 质量管控 Agent S
 - 不使用预设结果代替真实运行；所有指标附原始日志路径与命令出处。
 - 规则写入必须严格回读，不放宽数值容差来消除 `verified:false`。
 - 写铜后的即时读取可能带 `staleRisk`，最终证据必须来自 `save → doc reload → fresh readback`。
-- 官方 `autoroute` 仅作为对照基线，不作为主力；不以命令 `success:true` 代替布通与 DRC 通过。
+- 单网求解对照中官方 `route solve`/`autoroute` 作为独立基线；整板分级布线流程采用「自研求解器先布 P0 电源/关键短边（铺铜前求解）→ 锁定 P0 → 官方原生 `autoroute` 补剩余非 GND 网 → GND 铺铜 + `pour-rebuild` → 剩余断连定向补线」并报告各阶段真实 DRC 收敛。任何场景都不以命令 `success:true` 代替布通与 DRC 实测。
 - 项目文档与答辩不使用「全自动」「零错误」「可直接下单打样」等绝对表述。
 
 ## 目录
@@ -55,7 +55,7 @@ description: 面向嘉立创 EDA Pro 的约束驱动型 PCB 质量管控 Agent S
 - `schema/` 约束规范表 JSON Schema
 - `rules/` 七域普遍性规则库 127 条（制造/电气/SI/电源热/器件模板/DFT/系统方法），含 `INDEX.md` 速查表与 `sources.json` 资料总表
 - `scripts/` 20 个脚本：规则库校验、探针、校验（含 layout 字段硬门禁）、编译、策略、自研布线求解器、双向对比、冲突轮次独立复验、布线写回、布局指标核心 `layout_core.py`、布局优化 `layout_opt.py`、布局测量 `layout_metrics.py`、布局写回与恢复 `apply_layout.py`、布局对照实验 `run_layout_experiment.py`、举证与三类自检、一键运行
-- `cases/` 4 个可运行测试案例（case1–3 布线规范表案例 + `case_b4_layout` B4 子集布局约束案例）
+- `cases/` 5 个可运行测试案例（case1–3 布线规范表案例 + `case_b4_layout` B4 子集布局约束案例 + `case_esp32_fullboard` ESP32 整板布局约束案例）
 - `evidence/phase0`、`evidence/phase1`、`evidence/<case>/` 真实运行日志与原始 JSON
 - `docs/demo-script.md` 演示视频脚本、`docs/experiment.md` 对照实验设计
 - `acceptance.md` 目标验收表

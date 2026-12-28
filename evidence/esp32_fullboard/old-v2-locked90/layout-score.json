@@ -1,0 +1,690 @@
+{
+  "report": {
+    "ok": true,
+    "incomplete": false,
+    "coverage": {
+      "complete": true,
+      "componentsInventoryKnown": true,
+      "padsInventoryKnown": true,
+      "componentCount": 37,
+      "totalPads": 180,
+      "knownGeometryPads": 180,
+      "unsupportedGeometryPads": 0,
+      "unknownGeometryPads": 0,
+      "legacyGeometryPads": 0
+    },
+    "overall": 71,
+    "verdict": "fair",
+    "dimensions": [
+      {
+        "id": "partition",
+        "title": "功能分区",
+        "status": "degraded",
+        "score": 40,
+        "weight": 1.2,
+        "reason": "modules inferred from signal-net connectivity (no spec modules[].parts) — cluster boundaries are a heuristic, not the designer's declared intent; 2 cluster(s) formed; every one of the 1 module pairs interleaves at ~100% — that usually means the module granularity is too coarse (e.g. schematic PAGES fed in as modules) rather than a badly placed board; declare finer functional domains via `pcb zones set` or spec modules[] and re-score",
+        "contributors": [
+          {
+            "designator": "LED1001",
+            "penalty": 30,
+            "detail": "straddles the net:C1001 ↔ net:LED1001 module boundary"
+          },
+          {
+            "designator": "R1004",
+            "penalty": 30,
+            "detail": "straddles the net:C1001 ↔ net:LED1001 module boundary"
+          }
+        ],
+        "findings": [
+          {
+            "type": "module-interleave",
+            "level": "WARN",
+            "designator": "LED1001",
+            "primitives": [
+              "LED1001",
+              "R1004"
+            ],
+            "message": "modules net:C1001 and net:LED1001 interleave: their member envelopes overlap by 100% of the smaller one (offenders: LED1001, R1004) — keep each functional block in its own territory [规范 §3.3 模拟 / 数字分区 — pcb-design-rules.md]",
+            "at": {
+              "x": 489.19,
+              "y": 2070.43
+            }
+          }
+        ],
+        "metrics": {
+          "interleavePenalty": 60,
+          "interleavedPairs": 1,
+          "judgedParts": 26,
+          "looseParts": 11,
+          "meanSpreadMil": 403.63,
+          "meanSpreadRatio": 0.84,
+          "moduleCount": 2,
+          "singletonModules": 11,
+          "specDriven": 0,
+          "specMissingParts": 0,
+          "spreadPenalty": 0,
+          "worstOverlapRatio": 1
+        }
+      },
+      {
+        "id": "flow-order",
+        "title": "信号流向",
+        "status": "skipped",
+        "score": 0,
+        "weight": 0.8,
+        "reason": "no S0 spec supplied (--spec) — without a declared flow there is no intent to score the layout against"
+      },
+      {
+        "id": "edge-io",
+        "title": "对外接口与板沿",
+        "status": "scored",
+        "score": 100,
+        "weight": 1.2,
+        "metrics": {
+          "connectors": 1,
+          "edgeBandMil": 300,
+          "edgeConcentration": 1,
+          "external": 1,
+          "groupingCandidates": 1,
+          "internal": 0,
+          "internalOnEdge": 0,
+          "internalOnEdgeSpec": 0,
+          "matingBlocked": 0,
+          "offEdge": 0,
+          "onDominantEdge": 1,
+          "openingInward": 0,
+          "openingSideways": 0,
+          "openingUnknown": 0,
+          "outlinePolygon": 1,
+          "plugConflicts": 0,
+          "plugWidthFallback": 0,
+          "plugWidthUnknown": 0,
+          "strayEdge": 0
+        }
+      },
+      {
+        "id": "protection",
+        "title": "保护件/去耦就近",
+        "status": "scored",
+        "score": 84.4,
+        "weight": 1,
+        "contributors": [
+          {
+            "designator": "C1002",
+            "penalty": 4.2,
+            "detail": "decoupling: 116.4mil (2.96mm) from the nearest 3V3 IC pin, budget 100mil"
+          },
+          {
+            "designator": "C1",
+            "penalty": 4,
+            "detail": "decoupling: 112.6mil (2.86mm) from the nearest 3V3 IC pin, budget 100mil"
+          },
+          {
+            "designator": "C1004",
+            "penalty": 3.7,
+            "detail": "decoupling: 107.5mil (2.73mm) from the nearest +5V IC pin, budget 100mil"
+          },
+          {
+            "designator": "C1005",
+            "penalty": 3.7,
+            "detail": "decoupling: 107.0mil (2.72mm) from the nearest 3V3 IC pin, budget 100mil"
+          }
+        ],
+        "findings": [
+          {
+            "type": "decap-too-far",
+            "level": "WARN",
+            "net": "3V3",
+            "designator": "C1",
+            "message": "decoupling cap C1 sits 113mil (2.9mm) from the nearest 3V3 pin U1.2 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+            "at": {
+              "x": 1332.8,
+              "y": 1907
+            }
+          },
+          {
+            "type": "decap-too-far",
+            "level": "WARN",
+            "net": "3V3",
+            "designator": "C1002",
+            "message": "decoupling cap C1002 sits 116mil (3.0mm) from the nearest 3V3 pin U1001.16 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+            "at": {
+              "x": 1240.7,
+              "y": 1531.1
+            }
+          },
+          {
+            "type": "decap-too-far",
+            "level": "WARN",
+            "net": "+5V",
+            "designator": "C1004",
+            "message": "decoupling cap C1004 sits 107mil (2.7mm) from the nearest +5V pin U1002.3 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+            "at": {
+              "x": 2061,
+              "y": 796.6
+            }
+          },
+          {
+            "type": "decap-too-far",
+            "level": "WARN",
+            "net": "3V3",
+            "designator": "C1005",
+            "message": "decoupling cap C1005 sits 107mil (2.7mm) from the nearest 3V3 pin U1002.2 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+            "at": {
+              "x": 1893.5,
+              "y": 802.9
+            }
+          }
+        ],
+        "metrics": {
+          "decapBudgetMil": 100,
+          "decapParts": 6,
+          "decapSubscore": 69,
+          "decapTooFar": 4,
+          "protectionBudgetMil": 250,
+          "protectionJudged": 1,
+          "protectionParts": 1,
+          "protectionSubscore": 100,
+          "protectionTooFar": 0,
+          "protectionUnmatched": 0,
+          "worstDecapDistMil": 116.4,
+          "worstProtectionDistMil": 85.5
+        }
+      },
+      {
+        "id": "tidy",
+        "title": "齐整度",
+        "status": "scored",
+        "score": 38.9,
+        "weight": 0.5,
+        "reason": "退出加权的子规则：array-irregular（板上没有 ≥3 件成行/成列（同轴 ±2mil）、且含未锁定件的同类阵列）",
+        "contributors": [
+          {
+            "designator": "C1001",
+            "penalty": 3.17,
+            "detail": "anchor(953.9009, 1980.7634) 离最近 5mil 格点 1.0991mil；C@top 组朝向 270°，不在多数派 {90°, 180°} 内；朝向 270°（§9.3 仅在 pin-1/极性需要时才该用）；位号在本体 right 侧，C@top 组多数派是 left"
+          },
+          {
+            "designator": "R1001",
+            "penalty": 3.17,
+            "detail": "anchor(833.2338, 2007.6572) 离最近 5mil 格点 2.3428mil；R@top 组朝向 180°，不在多数派 {90°, 270°} 内；朝向 180°（§9.3 仅在 pin-1/极性需要时才该用）；位号在本体 bottom 侧，R@top 组多数派是 left"
+          },
+          {
+            "designator": "R1009",
+            "penalty": 3.17,
+            "detail": "anchor(1235.7496, 1064.5884) 离最近 5mil 格点 0.7496mil；R@top 组朝向 180°，不在多数派 {90°, 270°} 内；朝向 180°（§9.3 仅在 pin-1/极性需要时才该用）；位号在本体 bottom 侧，R@top 组多数派是 left"
+          },
+          {
+            "designator": "C1005",
+            "penalty": 2.88,
+            "detail": "anchor(1865.9669, 802.8725) 离最近 5mil 格点 2.1275mil；C@top 组朝向 0°，不在多数派 {90°, 180°} 内；位号在本体 top 侧，C@top 组多数派是 left"
+          },
+          {
+            "designator": "R1003",
+            "penalty": 2.88,
+            "detail": "anchor(2332.5734, 1488.6665) 离最近 5mil 格点 2.4266mil；R@top 组朝向 0°，不在多数派 {90°, 270°} 内；位号在本体 top 侧，R@top 组多数派是 left"
+          },
+          {
+            "designator": "C1004",
+            "penalty": 2.22,
+            "detail": "anchor(2021.6229, 796.5929) 离最近 5mil 格点 1.6229mil；朝向 180°（§9.3 仅在 pin-1/极性需要时才该用）；位号在本体 bottom 侧，C@top 组多数派是 left"
+          },
+          {
+            "designator": "C1006",
+            "penalty": 2.22,
+            "detail": "anchor(1053.2773, 1768.5546) 离最近 5mil 格点 1.7227mil；朝向 180°（§9.3 仅在 pin-1/极性需要时才该用）；位号在本体 bottom 侧，C@top 组多数派是 left"
+          },
+          {
+            "designator": "C2",
+            "penalty": 2.22,
+            "detail": "anchor(747.1546, 1065.2055) 离最近 5mil 格点 2.1546mil；朝向 180°（§9.3 仅在 pin-1/极性需要时才该用）；位号在本体 bottom 侧，C@top 组多数派是 left"
+          },
+          {
+            "designator": "R1002",
+            "penalty": 2.22,
+            "detail": "anchor(2274.6997, 1334.0179) 离最近 5mil 格点 0.9821mil；朝向 270°（§9.3 仅在 pin-1/极性需要时才该用）；位号在本体 right 侧，R@top 组多数派是 left"
+          },
+          {
+            "designator": "R1006",
+            "penalty": 2.22,
+            "detail": "anchor(974.6759, 1265.8225) 离最近 5mil 格点 0.8225mil；朝向 270°（§9.3 仅在 pin-1/极性需要时才该用）；位号在本体 right 侧，R@top 组多数派是 left"
+          },
+          {
+            "designator": "R1007",
+            "penalty": 2.22,
+            "detail": "anchor(2336.5500, 1727.6878) 离最近 5mil 格点 2.3122mil；朝向 270°（§9.3 仅在 pin-1/极性需要时才该用）；位号在本体 right 侧，R@top 组多数派是 left"
+          },
+          {
+            "designator": "R1008",
+            "penalty": 2.22,
+            "detail": "anchor(1362.5063, 1101.9084) 离最近 5mil 格点 2.4937mil；朝向 270°（§9.3 仅在 pin-1/极性需要时才该用）；位号在本体 right 侧，R@top 组多数派是 left"
+          },
+          {
+            "designator": "U1001",
+            "penalty": 2.22,
+            "detail": "anchor(977.0923, 1568.6966) 离最近 5mil 格点 2.0923mil；朝向 180°（§9.3 仅在 pin-1/极性需要时才该用）；位号在本体 bottom 侧，U@top 组多数派是 right"
+          },
+          {
+            "designator": "R1",
+            "penalty": 2.13,
+            "detail": "anchor(1380.2173, 2329.7013) 离最近 5mil 格点 0.2987mil；R@top 组朝向 0°，不在多数派 {90°, 270°} 内"
+          },
+          {
+            "designator": "H4",
+            "penalty": 1.99,
+            "detail": "H@top 组朝向 270°，不在多数派 {0°, 90°} 内；朝向 270°（§9.3 仅在 pin-1/极性需要时才该用）；位号在本体 right 侧，H@top 组多数派是 left"
+          },
+          {
+            "designator": "LED1002",
+            "penalty": 1.94,
+            "detail": "anchor(2337.5290, 1593.0463) 离最近 5mil 格点 2.4710mil；位号在本体 top 侧，LED@top 组多数派是 right"
+          },
+          {
+            "designator": "U1",
+            "penalty": 1.94,
+            "detail": "anchor(1799.7391, 1603.3432) 离最近 5mil 格点 1.6568mil；位号在本体 top 侧，U@top 组多数派是 right"
+          },
+          {
+            "designator": "LED1001",
+            "penalty": 1.46,
+            "detail": "anchor(541.4950, 2126.7638) 离最近 5mil 格点 1.7638mil；朝向 270°（§9.3 仅在 pin-1/极性需要时才该用）"
+          },
+          {
+            "designator": "LED1003",
+            "penalty": 1.46,
+            "detail": "anchor(2274.3287, 1115.0947) 离最近 5mil 格点 0.6713mil；朝向 270°（§9.3 仅在 pin-1/极性需要时才该用）"
+          },
+          {
+            "designator": "LED1004",
+            "penalty": 1.46,
+            "detail": "anchor(1321.5436, 2142.5783) 离最近 5mil 格点 2.4217mil；朝向 270°（§9.3 仅在 pin-1/极性需要时才该用）"
+          }
+        ],
+        "findings": [
+          {
+            "type": "off-grid",
+            "level": "WARN",
+            "designator": "R1008",
+            "message": "30/30 free component(s) are off the 5mil grid (worst first: R1008(2.4937mil), LED1002(2.4710mil), R1003(2.4266mil), LED1004(2.4217mil), R1005(2.4192mil), R1001(2.3428mil), R1007(2.3122mil), SW1002(2.2943mil) +22 more) — sub-mil drift left by auto-place/GUI dragging; `pcb grid-snap --grid 5` fixes it (#153 measured max shift 1.998mil with no new `pcb check` findings). Locked / metric-pitch / mechanical-anchor parts are excluded [约定 §9.1 吸栅——排除公制/锚定件 — pcb-layout-conventions.md]",
+            "at": {
+              "x": 1362.51,
+              "y": 1101.91
+            }
+          },
+          {
+            "type": "rotation-inconsistent",
+            "level": "WARN",
+            "message": "C@top group (n=8) uses 4 distinct rotations {0°:1, 90°:3, 180°:3, 270°:1} — same-type parts should settle on at most two (0°/90°); off-majority: C1001(270°), C1005(0°) [约定 §9.3 旋转只取 90° 步进 — pcb-layout-conventions.md]"
+          },
+          {
+            "type": "rotation-inconsistent",
+            "level": "INFO",
+            "message": "C@top group has 4 part(s) at 180°/270° (C1001(270°), C1004(180°), C1006(180°), C2(180°)) — legitimate only when pin-1/polarity demands it; the API exposes no such intent, so verify by hand before flipping [约定 §9.3 旋转只取 90° 步进 — pcb-layout-conventions.md]"
+          },
+          {
+            "type": "rotation-inconsistent",
+            "level": "WARN",
+            "message": "H@top group (n=5) uses 3 distinct rotations {0°:1, 90°:3, 270°:1} — same-type parts should settle on at most two (0°/90°); off-majority: H4(270°) [约定 §9.3 旋转只取 90° 步进 — pcb-layout-conventions.md]"
+          },
+          {
+            "type": "rotation-inconsistent",
+            "level": "INFO",
+            "message": "H@top group has 1 part(s) at 180°/270° (H4(270°)) — legitimate only when pin-1/polarity demands it; the API exposes no such intent, so verify by hand before flipping [约定 §9.3 旋转只取 90° 步进 — pcb-layout-conventions.md]"
+          },
+          {
+            "type": "rotation-inconsistent",
+            "level": "INFO",
+            "message": "LED@top group has 3 part(s) at 180°/270° (LED1001(270°), LED1003(270°), LED1004(270°)) — legitimate only when pin-1/polarity demands it; the API exposes no such intent, so verify by hand before flipping [约定 §9.3 旋转只取 90° 步进 — pcb-layout-conventions.md]"
+          },
+          {
+            "type": "rotation-inconsistent",
+            "level": "WARN",
+            "message": "R@top group (n=11) uses 4 distinct rotations {0°:2, 90°:3, 180°:2, 270°:4} — same-type parts should settle on at most two (0°/90°); off-majority: R1(0°), R1001(180°), R1003(0°), R1009(180°) [约定 §9.3 旋转只取 90° 步进 — pcb-layout-conventions.md]"
+          },
+          {
+            "type": "rotation-inconsistent",
+            "level": "INFO",
+            "message": "R@top group has 6 part(s) at 180°/270° (R1001(180°), R1002(270°), R1006(270°), R1007(270°), R1008(270°), R1009(180°)) — legitimate only when pin-1/polarity demands it; the API exposes no such intent, so verify by hand before flipping [约定 §9.3 旋转只取 90° 步进 — pcb-layout-conventions.md]"
+          },
+          {
+            "type": "rotation-inconsistent",
+            "level": "WARN",
+            "message": "U@top group (n=3) uses 3 distinct rotations {0°:1, 180°:1, 270°:1} — same-type parts should settle on at most two (0°/90°); off-majority: U1002(270°) [约定 §9.3 旋转只取 90° 步进 — pcb-layout-conventions.md]"
+          },
+          {
+            "type": "rotation-inconsistent",
+            "level": "INFO",
+            "message": "U@top group has 2 part(s) at 180°/270° (U1001(180°), U1002(270°)) — legitimate only when pin-1/polarity demands it; the API exposes no such intent, so verify by hand before flipping [约定 §9.3 旋转只取 90° 步进 — pcb-layout-conventions.md]"
+          },
+          {
+            "type": "silk-side-inconsistent",
+            "level": "WARN",
+            "layer": 3,
+            "message": "C@top group (n=8): 5 designator(s) sit on a different side than the majority \"left\" — C1001(right), C1004(bottom), C1005(top), C1006(bottom), C2(bottom). NOTE: `pcb silk-align --side` is a COLLISION-AVOIDANCE tool and its --side is a soft hint (#153 measured 69 parts in, only 10 moved, side distribution unchanged), so this needs `pcb silk-set` per part; re-run `pcb check` afterwards — silk-align has been observed creating fresh silk-over-pad findings [约定 §9.4 丝印——同类件位号放同一相对侧 — pcb-layout-conventions.md]"
+          },
+          {
+            "type": "silk-side-inconsistent",
+            "level": "WARN",
+            "layer": 3,
+            "message": "H@top group (n=5): 3 designator(s) sit on a different side than the majority \"left\" — H1(bottom), H2(bottom), H4(right). NOTE: `pcb silk-align --side` is a COLLISION-AVOIDANCE tool and its --side is a soft hint (#153 measured 69 parts in, only 10 moved, side distribution unchanged), so this needs `pcb silk-set` per part; re-run `pcb check` afterwards — silk-align has been observed creating fresh silk-over-pad findings [约定 §9.4 丝印——同类件位号放同一相对侧 — pcb-layout-conventions.md]"
+          },
+          {
+            "type": "silk-side-inconsistent",
+            "level": "WARN",
+            "layer": 3,
+            "message": "LED@top group (n=4): 1 designator(s) sit on a different side than the majority \"right\" — LED1002(top). NOTE: `pcb silk-align --side` is a COLLISION-AVOIDANCE tool and its --side is a soft hint (#153 measured 69 parts in, only 10 moved, side distribution unchanged), so this needs `pcb silk-set` per part; re-run `pcb check` afterwards — silk-align has been observed creating fresh silk-over-pad findings [约定 §9.4 丝印——同类件位号放同一相对侧 — pcb-layout-conventions.md]"
+          },
+          {
+            "type": "silk-side-inconsistent",
+            "level": "WARN",
+            "layer": 3,
+            "message": "R@top group (n=11): 7 designator(s) sit on a different side than the majority \"left\" — R1001(bottom), R1002(right), R1003(top), R1006(right), R1007(right), R1008(right), R1009(bottom). NOTE: `pcb silk-align --side` is a COLLISION-AVOIDANCE tool and its --side is a soft hint (#153 measured 69 parts in, only 10 moved, side distribution unchanged), so this needs `pcb silk-set` per part; re-run `pcb check` afterwards — silk-align has been observed creating fresh silk-over-pad findings [约定 §9.4 丝印——同类件位号放同一相对侧 — pcb-layout-conventions.md]"
+          },
+          {
+            "type": "silk-side-inconsistent",
+            "level": "WARN",
+            "layer": 3,
+            "message": "U@top group (n=3): 2 designator(s) sit on a different side than the majority \"right\" — U1(top), U1001(bottom). NOTE: `pcb silk-align --side` is a COLLISION-AVOIDANCE tool and its --side is a soft hint (#153 measured 69 parts in, only 10 moved, side distribution unchanged), so this needs `pcb silk-set` per part; re-run `pcb check` afterwards — silk-align has been observed creating fresh silk-over-pad findings [约定 §9.4 丝印——同类件位号放同一相对侧 — pcb-layout-conventions.md]"
+          }
+        ],
+        "metrics": {
+          "fontSizeOutliers": 0,
+          "gridEligible": 30,
+          "gridMil": 5,
+          "offGridCount": 30,
+          "onGridRatio": 0,
+          "rotationKinds": 4,
+          "rotationOddCount": 16,
+          "rotationOutliers": 8,
+          "rotationPopulation": 31,
+          "scoreOffGrid": 0,
+          "scoreRotationInconsistent": 58.7,
+          "scoreSilkSideInconsistent": 41.9,
+          "scoreSilkStyleInconsistent": 100,
+          "silkSideBottom": 10,
+          "silkSideLeft": 10,
+          "silkSideMajorityRatio": 0.419,
+          "silkSideResolved": 31,
+          "silkSideRight": 12,
+          "silkSideTop": 5,
+          "silkTextsStyled": 121,
+          "worstOffGridMil": 2.4937
+        }
+      },
+      {
+        "id": "compact",
+        "title": "紧凑度",
+        "status": "degraded",
+        "score": 100,
+        "weight": 0.8,
+        "reason": "无 courtyard 数据：用渲染 bbox（含丝印，实测比本体大 40%+）当包络，利用率系统性偏高，拐点为待校准初值",
+        "metrics": {
+          "boardAreaMil2": 6240000,
+          "compAreaMil2": 2294547.01,
+          "componentsUnknownSide": 0,
+          "componentsWithoutBBox": 0,
+          "hardCollisions": 0,
+          "medianNeighborGapMil": 15.17,
+          "utilization": 0.37,
+          "utilizationBottom": 0,
+          "utilizationTop": 0.37
+        }
+      },
+      {
+        "id": "rf",
+        "title": "射频",
+        "status": "skipped",
+        "score": 0,
+        "weight": 1,
+        "reason": "no antenna/RF part on the board (device keywords WROOM/WROVER/ANTENNA/2450AT/ANT-SMD or an ANT* designator)"
+      },
+      {
+        "id": "routable",
+        "title": "可布性",
+        "status": "scored",
+        "score": 29.7,
+        "weight": 1.5,
+        "reason": "contributors truncated to the worst 12 (6 more not shown)",
+        "contributors": [
+          {
+            "designator": "U1",
+            "penalty": 31.74,
+            "detail": "靠近 494 处跨网飞线交叉（如 $1N10↔IO12 @(1081,1413)）；离所属信号网重心共 26274mil（最远 IO14 1057mil）"
+          },
+          {
+            "designator": "H2",
+            "penalty": 15.52,
+            "detail": "靠近 261 处跨网飞线交叉（如 $1N26↔CLK @(2274,1333)）；离所属信号网重心共 7186mil（最远 IO0 708mil）"
+          },
+          {
+            "designator": "H1",
+            "penalty": 12.9,
+            "detail": "靠近 199 处跨网飞线交叉（如 $1N10↔IO12 @(1081,1413)）；离所属信号网重心共 11193mil（最远 IO13 936mil）"
+          },
+          {
+            "designator": "U1001",
+            "penalty": 1.82,
+            "detail": "靠近 22 处跨网飞线交叉（如 $1N10↔$1N9 @(1093,1395)）；离所属信号网重心共 3360mil（最远 UART_RX 1046mil）"
+          },
+          {
+            "designator": "Q1002",
+            "penalty": 1.42,
+            "detail": "靠近 25 处跨网飞线交叉（如 $1N10↔$1N31 @(1162,1292)）；离所属信号网重心共 355mil（最远 EN 183mil）"
+          },
+          {
+            "designator": "R1003",
+            "penalty": 1.24,
+            "detail": "靠近 21 处跨网飞线交叉（如 $1N26↔CLK @(2274,1333)）；离所属信号网重心共 512mil（最远 UART_TX 344mil）"
+          },
+          {
+            "designator": "R1002",
+            "penalty": 1,
+            "detail": "靠近 17 处跨网飞线交叉（如 $1N26↔UART_RX @(2274,1277)）；离所属信号网重心共 428mil（最远 UART_RX 270mil）"
+          },
+          {
+            "designator": "LED1003",
+            "penalty": 0.91,
+            "detail": "靠近 16 处跨网飞线交叉（如 $1N26↔CLK @(2274,1333)）；离所属信号网重心共 212mil（最远 $1N26 212mil）"
+          },
+          {
+            "designator": "LED1004",
+            "penalty": 0.77,
+            "detail": "靠近 12 处跨网飞线交叉（如 $1N3↔IO13 @(961,1980)）；离所属信号网重心共 641mil（最远 IO13 523mil）"
+          },
+          {
+            "designator": "Q1001",
+            "penalty": 0.66,
+            "detail": "靠近 9 处跨网飞线交叉（如 $1N10↔$1N31 @(1162,1292)）；离所属信号网重心共 923mil（最远 IO0 761mil）"
+          },
+          {
+            "designator": "R1005",
+            "penalty": 0.57,
+            "detail": "靠近 10 处跨网飞线交叉（如 $1N10↔$1N31 @(1162,1292)）；离所属信号网重心共 166mil（最远 $1N10 110mil）"
+          },
+          {
+            "designator": "USB1001",
+            "penalty": 0.39,
+            "detail": "靠近 5 处跨网飞线交叉（如 $1N3↔$1N7 @(962,2013)）；离所属信号网重心共 635mil（最远 $1N4 271mil）"
+          }
+        ],
+        "findings": [
+          {
+            "type": "ratline-crossing",
+            "level": "WARN",
+            "nets": [
+              "$1N10",
+              "EN"
+            ],
+            "message": "$1N10 ↔ EN ratlines cross 2× — each crossing costs a via or a detour to route",
+            "at": {
+              "x": 1136.87,
+              "y": 1182.51
+            }
+          },
+          {
+            "type": "ratline-crossing",
+            "level": "WARN",
+            "nets": [
+              "$1N9",
+              "IO12"
+            ],
+            "message": "$1N9 ↔ IO12 ratlines cross 2× — each crossing costs a via or a detour to route",
+            "at": {
+              "x": 1053.93,
+              "y": 1421.05
+            }
+          },
+          {
+            "type": "ratline-crossing",
+            "level": "WARN",
+            "nets": [
+              "$1N9",
+              "IO14"
+            ],
+            "message": "$1N9 ↔ IO14 ratlines cross 2× — each crossing costs a via or a detour to route",
+            "at": {
+              "x": 1058.7,
+              "y": 1417.87
+            }
+          },
+          {
+            "type": "ratline-crossing",
+            "level": "WARN",
+            "nets": [
+              "CMD",
+              "IO13"
+            ],
+            "message": "CMD ↔ IO13 ratlines cross 2× — each crossing costs a via or a detour to route",
+            "at": {
+              "x": 1601.41,
+              "y": 1312.94
+            }
+          },
+          {
+            "type": "ratline-crossing",
+            "level": "WARN",
+            "nets": [
+              "IO0",
+              "IO16"
+            ],
+            "message": "IO0 ↔ IO16 ratlines cross 2× — each crossing costs a via or a detour to route",
+            "at": {
+              "x": 2272.3,
+              "y": 1240.45
+            }
+          },
+          {
+            "type": "ratline-crossing",
+            "level": "WARN",
+            "nets": [
+              "IO0",
+              "IO17"
+            ],
+            "message": "IO0 ↔ IO17 ratlines cross 2× — each crossing costs a via or a detour to route",
+            "at": {
+              "x": 2326.36,
+              "y": 1209.6
+            }
+          },
+          {
+            "type": "ratline-crossing",
+            "level": "WARN",
+            "nets": [
+              "IO0",
+              "IO18"
+            ],
+            "message": "IO0 ↔ IO18 ratlines cross 2× — each crossing costs a via or a detour to route",
+            "at": {
+              "x": 2324.71,
+              "y": 1210.54
+            }
+          },
+          {
+            "type": "ratline-crossing",
+            "level": "WARN",
+            "nets": [
+              "IO0",
+              "IO19"
+            ],
+            "message": "IO0 ↔ IO19 ratlines cross 2× — each crossing costs a via or a detour to route",
+            "at": {
+              "x": 2272.3,
+              "y": 1240.45
+            }
+          },
+          {
+            "type": "ratline-crossing",
+            "level": "WARN",
+            "nets": [
+              "IO0",
+              "IO21"
+            ],
+            "message": "IO0 ↔ IO21 ratlines cross 2× — each crossing costs a via or a detour to route",
+            "at": {
+              "x": 2272.3,
+              "y": 1240.45
+            }
+          },
+          {
+            "type": "ratline-crossing",
+            "level": "WARN",
+            "nets": [
+              "IO0",
+              "IO22"
+            ],
+            "message": "IO0 ↔ IO22 ratlines cross 2× — each crossing costs a via or a detour to route",
+            "at": {
+              "x": 2323.39,
+              "y": 1211.3
+            }
+          },
+          {
+            "type": "ratsnest-sprawl",
+            "level": "WARN",
+            "message": "ratsnest averages 27% of the board span per signal net (15% is tidy) — related parts are not grouped"
+          }
+        ],
+        "metrics": {
+          "crossPenalty": 60,
+          "crossPerNet": 6,
+          "crossings": 276,
+          "ratsnestLenMil": 43370.79,
+          "ratsnestPenalty": 10.26,
+          "ratsnestPerNetSpan": 0.27,
+          "referenceSpanMil": 3552.49,
+          "signalNets": 46
+        }
+      },
+      {
+        "id": "clearance",
+        "title": "装配间距",
+        "status": "degraded",
+        "score": 100,
+        "weight": 1.5,
+        "reason": "hand-solder iron-access corridor NOT checked (needs a hand-solder assembly profile) — this score covers pairwise spacing only; gap threshold 6.0mil is below the 7.9mil SMD-to-SMD assembly minimum — only near-touching pairs were caught; pass --min-gap or set a hand-solder profile [规范 §3.4 元件间距 — pcb-design-rules.md]",
+        "metrics": {
+          "accessBlocked": 0,
+          "accessMil": 0,
+          "accessPenalty": 0,
+          "minGapMil": 5.98,
+          "tightPairs": 0,
+          "tightPenalty": 0,
+          "worstGapMil": 15
+        }
+      }
+    ],
+    "dimensionScores": {
+      "clearance": 100,
+      "compact": 100,
+      "edge-io": 100,
+      "partition": 40,
+      "protection": 84.4,
+      "routable": 29.7,
+      "tidy": 38.9
+    },
+    "componentCount": 37,
+    "scoredDims": 7,
+    "skippedDims": 2,
+    "summary": "overall 71.0/100 over 7 dimension(s), 2 skipped (not scored — see reasons)"
+  }
+}

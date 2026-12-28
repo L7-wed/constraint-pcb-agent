@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "passed": 32,
+  "passed": 34,
   "failed": 0,
-  "total": 32,
+  "total": 34,
   "results": [
     {
       "name": "geom:orthogonal_segments",
@@ -161,6 +161,16 @@
     },
     {
       "name": "ripup:official_check_pass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "th_pad:blocks_layer1_and_layer2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "th_pad:th_to_bottom_smd_routes_without_via",
       "pass": true,
       "detail": ""
     }

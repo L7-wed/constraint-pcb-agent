@@ -1,0 +1,1282 @@
+{
+  "schemaVersion": 1,
+  "kind": "placement",
+  "coordinateSemantics": "bbox_center_translate_and_rotate90",
+  "boardSource": "",
+  "boardSha256": "",
+  "specSource": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\output\\esp32\\v4\\warm_cp800_t2000_s555\\constraints_used.json",
+  "specSha256": "fa0791068fa31338a02bc4cc51535c736ee88afba69c83b75f73ef553982edd6",
+  "movableRefs": [
+    "C1",
+    "C1001",
+    "C1002",
+    "C1003",
+    "C1004",
+    "C1005",
+    "C1006",
+    "C2",
+    "F1001",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "LED1001",
+    "LED1002",
+    "LED1003",
+    "LED1004",
+    "Q1001",
+    "Q1002",
+    "R1",
+    "R1001",
+    "R1002",
+    "R1003",
+    "R1004",
+    "R1005",
+    "R1006",
+    "R1007",
+    "R1008",
+    "R1009",
+    "R1010",
+    "SW1001",
+    "SW1002",
+    "U1",
+    "U1001",
+    "U1002",
+    "USB1001"
+  ],
+  "lockedRefs": [],
+  "fixedRefs": [],
+  "placements": [
+    {
+      "designator": "C1",
+      "primitiveId": "ab1350192d193aeb",
+      "x": 535.0,
+      "y": 1540.0,
+      "center": [
+        535.0,
+        1540.0
+      ],
+      "rotation": 270.0,
+      "initialRotation": 90,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -797.7605,
+        -406.3432
+      ]
+    },
+    {
+      "designator": "C1001",
+      "primitiveId": "0d2b11192a7e13de",
+      "x": 644.9985,
+      "y": 550.002,
+      "center": [
+        644.9985,
+        550.002
+      ],
+      "rotation": 90.0,
+      "initialRotation": -90.00000000000001,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -308.9039,
+        -1430.7594
+      ]
+    },
+    {
+      "designator": "C1002",
+      "primitiveId": "8b9398d7449633ab",
+      "x": 783.7645,
+      "y": 466.9173,
+      "center": [
+        783.7645,
+        466.9173
+      ],
+      "rotation": 270.0,
+      "initialRotation": 90,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -456.9421,
+        -1091.762
+      ]
+    },
+    {
+      "designator": "C1003",
+      "primitiveId": "d4f9828c8f15afb8",
+      "x": 535.0,
+      "y": 340.0,
+      "center": [
+        535.0,
+        340.0
+      ],
+      "rotation": 0.0,
+      "initialRotation": 90,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -1592.093,
+        -590.6442
+      ]
+    },
+    {
+      "designator": "C1004",
+      "primitiveId": "d025a82b2efaf857",
+      "x": 599.3208,
+      "y": 199.8915,
+      "center": [
+        599.3208,
+        199.8915
+      ],
+      "rotation": 270.0,
+      "initialRotation": 180,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -1422.3021,
+        -596.7014
+      ]
+    },
+    {
+      "designator": "C1005",
+      "primitiveId": "ae0fc3f45580165d",
+      "x": 870.0015,
+      "y": 649.998,
+      "center": [
+        870.0015,
+        649.998
+      ],
+      "rotation": 270.0,
+      "initialRotation": 0,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -995.9674,
+        -152.876
+      ]
+    },
+    {
+      "designator": "C1006",
+      "primitiveId": "fecb6f28bbdba2cc",
+      "x": 755.002,
+      "y": 575.0015,
+      "center": [
+        755.002,
+        575.0015
+      ],
+      "rotation": 0.0,
+      "initialRotation": 180,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -298.2733,
+        -1193.5516
+      ]
+    },
+    {
+      "designator": "C2",
+      "primitiveId": "6ce004039cb118a4",
+      "x": 385.002,
+      "y": 1020.0015,
+      "center": [
+        385.002,
+        1020.0015
+      ],
+      "rotation": 0.0,
+      "initialRotation": 180,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -362.1506,
+        -45.2025
+      ]
+    },
+    {
+      "designator": "F1001",
+      "primitiveId": "4cb4c82cccb3dd51",
+      "x": 721.4194,
+      "y": 219.2692,
+      "center": [
+        721.4194,
+        219.2692
+      ],
+      "rotation": 90.0,
+      "initialRotation": -90.00000000000001,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -348.5401,
+        -1720.1482
+      ]
+    },
+    {
+      "designator": "H1",
+      "primitiveId": "617cfd3f49a87234",
+      "x": 205.0,
+      "y": 1090.0,
+      "center": [
+        205.0,
+        1090.0
+      ],
+      "rotation": 270.0,
+      "initialRotation": 90,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        45.129,
+        -325.0327
+      ]
+    },
+    {
+      "designator": "H2",
+      "primitiveId": "63b81e7a7dd2cc71",
+      "x": 1780.0,
+      "y": 1195.0,
+      "center": [
+        1780.0,
+        1195.0
+      ],
+      "rotation": 270.0,
+      "initialRotation": 90,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -660.4647,
+        271.9893
+      ]
+    },
+    {
+      "designator": "H3",
+      "primitiveId": "9ff73e5b96a8a7d7",
+      "x": 1568.5125,
+      "y": 185.3165,
+      "center": [
+        1568.5125,
+        185.3165
+      ],
+      "rotation": 0.0,
+      "initialRotation": 0,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": false,
+      "deltaMil": [
+        351.9213,
+        -12.4825
+      ]
+    },
+    {
+      "designator": "H4",
+      "primitiveId": "22fce167ec564aa7",
+      "x": 130.0,
+      "y": 340.0,
+      "center": [
+        130.0,
+        340.0
+      ],
+      "rotation": 90.0,
+      "initialRotation": -90.00000000000001,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -792.4433,
+        -575.98
+      ]
+    },
+    {
+      "designator": "H5",
+      "primitiveId": "1a3414979441a85d",
+      "x": 470.0,
+      "y": 1865.0,
+      "center": [
+        470.0,
+        1865.0
+      ],
+      "rotation": 180.0,
+      "initialRotation": 90,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -2011.7937,
+        108.651
+      ]
+    },
+    {
+      "designator": "LED1001",
+      "primitiveId": "be7191d493c3168c",
+      "x": 1875.0,
+      "y": 135.4495,
+      "center": [
+        1875.0,
+        135.4495
+      ],
+      "rotation": 90.0,
+      "initialRotation": -90.00000000000001,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        1333.505,
+        -1995.8648
+      ]
+    },
+    {
+      "designator": "LED1002",
+      "primitiveId": "91b872b8dae36946",
+      "x": 1495.0,
+      "y": 1494.5505,
+      "center": [
+        1495.0,
+        1494.5505
+      ],
+      "rotation": 270.0,
+      "initialRotation": 0,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -837.9785,
+        -98.4958
+      ]
+    },
+    {
+      "designator": "LED1003",
+      "primitiveId": "86c6bc6364145e6d",
+      "x": 1374.5505,
+      "y": 475.0,
+      "center": [
+        1374.5505,
+        475.0
+      ],
+      "rotation": 180.0,
+      "initialRotation": -90.00000000000001,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -899.7782,
+        -644.6452
+      ]
+    },
+    {
+      "designator": "LED1004",
+      "primitiveId": "be4edf564011cd4f",
+      "x": 65.0,
+      "y": 1714.5505,
+      "center": [
+        65.0,
+        1714.5505
+      ],
+      "rotation": 270.0,
+      "initialRotation": -90.00000000000001,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": false,
+      "deltaMil": [
+        -1256.5436,
+        -432.5783
+      ]
+    },
+    {
+      "designator": "Q1001",
+      "primitiveId": "d54d7a9ef9c74326",
+      "x": 1271.849,
+      "y": 740.0,
+      "center": [
+        1271.849,
+        740.0
+      ],
+      "rotation": 180.0,
+      "initialRotation": 0,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        173.0242,
+        -589.564
+      ]
+    },
+    {
+      "designator": "Q1002",
+      "primitiveId": "0961925cd2987920",
+      "x": 513.151,
+      "y": 1705.0,
+      "center": [
+        513.151,
+        1705.0
+      ],
+      "rotation": 0.0,
+      "initialRotation": 180,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -578.311,
+        516.7673
+      ]
+    },
+    {
+      "designator": "R1",
+      "primitiveId": "63cf8b9f9034837f",
+      "x": 220.0,
+      "y": 1770.0,
+      "center": [
+        220.0,
+        1770.0
+      ],
+      "rotation": 0.0,
+      "initialRotation": 0,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": false,
+      "deltaMil": [
+        -1160.2173,
+        -559.7013
+      ]
+    },
+    {
+      "designator": "R1001",
+      "primitiveId": "e0ab2ab47a90544e",
+      "x": 655.0,
+      "y": 435.0,
+      "center": [
+        655.0,
+        435.0
+      ],
+      "rotation": 180.0,
+      "initialRotation": 180,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": false,
+      "deltaMil": [
+        -178.2338,
+        -1572.6572
+      ]
+    },
+    {
+      "designator": "R1002",
+      "primitiveId": "65d58fae1ff2f4dc",
+      "x": 1600.0,
+      "y": 1490.0,
+      "center": [
+        1600.0,
+        1490.0
+      ],
+      "rotation": 270.0,
+      "initialRotation": -90.00000000000001,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": false,
+      "deltaMil": [
+        -674.6997,
+        155.9821
+      ]
+    },
+    {
+      "designator": "R1003",
+      "primitiveId": "bc27aedd7d294152",
+      "x": 1360.0,
+      "y": 580.0,
+      "center": [
+        1360.0,
+        580.0
+      ],
+      "rotation": 180.0,
+      "initialRotation": 0,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -972.5734,
+        -908.6665
+      ]
+    },
+    {
+      "designator": "R1004",
+      "primitiveId": "da2e507db6177132",
+      "x": 1875.0,
+      "y": 350.0,
+      "center": [
+        1875.0,
+        350.0
+      ],
+      "rotation": 270.0,
+      "initialRotation": 90,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        1438.1167,
+        -1659.538
+      ]
+    },
+    {
+      "designator": "R1005",
+      "primitiveId": "cfa3c484a7f2cbc6",
+      "x": 1120.0,
+      "y": 775.0,
+      "center": [
+        1120.0,
+        775.0
+      ],
+      "rotation": 0.0,
+      "initialRotation": 90,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -95.3701,
+        -477.4192
+      ]
+    },
+    {
+      "designator": "R1006",
+      "primitiveId": "b5941d87a4fc303a",
+      "x": 1120.0,
+      "y": 680.0,
+      "center": [
+        1120.0,
+        680.0
+      ],
+      "rotation": 0.0,
+      "initialRotation": -90.00000000000001,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        145.3241,
+        -585.8225
+      ]
+    },
+    {
+      "designator": "R1007",
+      "primitiveId": "2399f2761cbc9893",
+      "x": 1590.0,
+      "y": 980.0,
+      "center": [
+        1590.0,
+        980.0
+      ],
+      "rotation": 90.0,
+      "initialRotation": -90.00000000000001,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -746.55,
+        -747.6878
+      ]
+    },
+    {
+      "designator": "R1008",
+      "primitiveId": "cde07f365ce48c04",
+      "x": 1495.0,
+      "y": 1030.0,
+      "center": [
+        1495.0,
+        1030.0
+      ],
+      "rotation": 90.0,
+      "initialRotation": -90.00000000000001,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        132.4937,
+        -71.9084
+      ]
+    },
+    {
+      "designator": "R1009",
+      "primitiveId": "6111f873efccd081",
+      "x": 440.0,
+      "y": 1530.0,
+      "center": [
+        440.0,
+        1530.0
+      ],
+      "rotation": 90.0,
+      "initialRotation": 180,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -795.7496,
+        465.4116
+      ]
+    },
+    {
+      "designator": "R1010",
+      "primitiveId": "4683f446895137e6",
+      "x": 400.0,
+      "y": 930.0,
+      "center": [
+        400.0,
+        930.0
+      ],
+      "rotation": 180.0,
+      "initialRotation": 90,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -461.8483,
+        -177.7119
+      ]
+    },
+    {
+      "designator": "SW1001",
+      "primitiveId": "f1c021cb97e0b95a",
+      "x": 439.998,
+      "y": 1265.0,
+      "center": [
+        439.998,
+        1265.0
+      ],
+      "rotation": 270.0,
+      "initialRotation": -90.00000000000001,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": false,
+      "deltaMil": [
+        -834.7165,
+        431.7444
+      ]
+    },
+    {
+      "designator": "SW1002",
+      "primitiveId": "f0d4e5b464afff66",
+      "x": 1579.998,
+      "y": 715.0,
+      "center": [
+        1579.998,
+        715.0
+      ],
+      "rotation": 270.0,
+      "initialRotation": 90,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -756.1954,
+        -1277.2943
+      ]
+    },
+    {
+      "designator": "U1",
+      "primitiveId": "64712079febe0dcc",
+      "x": 1005.0,
+      "y": 1370.945,
+      "center": [
+        1005.0,
+        1370.945
+      ],
+      "rotation": 0.0,
+      "initialRotation": 0,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": false,
+      "deltaMil": [
+        -794.7391,
+        -358.3432
+      ]
+    },
+    {
+      "designator": "U1001",
+      "primitiveId": "bea772bdb26b8377",
+      "x": 1040.998,
+      "y": 424.0121,
+      "center": [
+        1040.998,
+        424.0121
+      ],
+      "rotation": 0.0,
+      "initialRotation": 180,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        57.508,
+        -1146.752
+      ]
+    },
+    {
+      "designator": "U1002",
+      "primitiveId": "a55a13762110fd08",
+      "x": 385.0,
+      "y": 150.0,
+      "center": [
+        385.0,
+        150.0
+      ],
+      "rotation": 0.0,
+      "initialRotation": -90,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        -1554.4604,
+        -861.1318
+      ]
+    },
+    {
+      "designator": "USB1001",
+      "primitiveId": "b944d39f110669ea",
+      "x": 995.0,
+      "y": 96.95,
+      "center": [
+        995.0,
+        96.95
+      ],
+      "rotation": 0.0,
+      "initialRotation": 180,
+      "layer": 1,
+      "movable": true,
+      "locked": false,
+      "moved": true,
+      "rotated": true,
+      "deltaMil": [
+        40.3419,
+        -2124.4412
+      ]
+    }
+  ],
+  "initialPositions": {
+    "U1": [
+      1799.7391,
+      1729.2882
+    ],
+    "C1": [
+      1332.7605,
+      1946.3432
+    ],
+    "C1001": [
+      953.9024,
+      1980.7614
+    ],
+    "C1002": [
+      1240.7066,
+      1558.6793
+    ],
+    "C1003": [
+      2127.093,
+      930.6442
+    ],
+    "C1004": [
+      2021.6229,
+      796.5929
+    ],
+    "C1005": [
+      1865.9689,
+      802.874
+    ],
+    "C1006": [
+      1053.2753,
+      1768.5531
+    ],
+    "C2": [
+      747.1526,
+      1065.204
+    ],
+    "F1001": [
+      1069.9595,
+      1939.4174
+    ],
+    "H1": [
+      159.871,
+      1415.0327
+    ],
+    "H2": [
+      2440.4647,
+      923.0107
+    ],
+    "H3": [
+      1216.5912,
+      197.799
+    ],
+    "H4": [
+      922.4433,
+      915.98
+    ],
+    "H5": [
+      2481.7937,
+      1756.349
+    ],
+    "LED1001": [
+      541.495,
+      2131.3143
+    ],
+    "LED1002": [
+      2332.9785,
+      1593.0463
+    ],
+    "LED1003": [
+      2274.3287,
+      1119.6452
+    ],
+    "LED1004": [
+      1321.5436,
+      2147.1288
+    ],
+    "Q1001": [
+      1098.8248,
+      1329.564
+    ],
+    "Q1002": [
+      1091.462,
+      1188.2327
+    ],
+    "R1": [
+      1380.2173,
+      2329.7013
+    ],
+    "R1001": [
+      833.2338,
+      2007.6572
+    ],
+    "R1002": [
+      2274.6997,
+      1334.0179
+    ],
+    "R1003": [
+      2332.5734,
+      1488.6665
+    ],
+    "R1004": [
+      436.8833,
+      2009.538
+    ],
+    "R1005": [
+      1215.3701,
+      1252.4192
+    ],
+    "R1006": [
+      974.6759,
+      1265.8225
+    ],
+    "R1007": [
+      2336.55,
+      1727.6878
+    ],
+    "R1008": [
+      1362.5063,
+      1101.9084
+    ],
+    "R1009": [
+      1235.7496,
+      1064.5884
+    ],
+    "R1010": [
+      861.8483,
+      1107.7119
+    ],
+    "SW1001": [
+      1274.7145,
+      833.2556
+    ],
+    "SW1002": [
+      2336.1934,
+      1992.2943
+    ],
+    "U1001": [
+      983.49,
+      1570.7641
+    ],
+    "U1002": [
+      1939.4604,
+      1011.1318
+    ],
+    "USB1001": [
+      954.6581,
+      2221.3912
+    ]
+  },
+  "finalPositions": {
+    "U1": [
+      1005.0,
+      1370.945
+    ],
+    "C1": [
+      535.0,
+      1540.0
+    ],
+    "C1001": [
+      644.9985,
+      550.002
+    ],
+    "C1002": [
+      783.7645,
+      466.9173
+    ],
+    "C1003": [
+      535.0,
+      340.0
+    ],
+    "C1004": [
+      599.3208,
+      199.8915
+    ],
+    "C1005": [
+      870.0015,
+      649.998
+    ],
+    "C1006": [
+      755.002,
+      575.0015
+    ],
+    "C2": [
+      385.002,
+      1020.0015
+    ],
+    "F1001": [
+      721.4194,
+      219.2692
+    ],
+    "H1": [
+      205.0,
+      1090.0
+    ],
+    "H2": [
+      1780.0,
+      1195.0
+    ],
+    "H3": [
+      1568.5125,
+      185.3165
+    ],
+    "H4": [
+      130.0,
+      340.0
+    ],
+    "H5": [
+      470.0,
+      1865.0
+    ],
+    "LED1001": [
+      1875.0,
+      135.4495
+    ],
+    "LED1002": [
+      1495.0,
+      1494.5505
+    ],
+    "LED1003": [
+      1374.5505,
+      475.0
+    ],
+    "LED1004": [
+      65.0,
+      1714.5505
+    ],
+    "Q1001": [
+      1271.849,
+      740.0
+    ],
+    "Q1002": [
+      513.151,
+      1705.0
+    ],
+    "R1": [
+      220.0,
+      1770.0
+    ],
+    "R1001": [
+      655.0,
+      435.0
+    ],
+    "R1002": [
+      1600.0,
+      1490.0
+    ],
+    "R1003": [
+      1360.0,
+      580.0
+    ],
+    "R1004": [
+      1875.0,
+      350.0
+    ],
+    "R1005": [
+      1120.0,
+      775.0
+    ],
+    "R1006": [
+      1120.0,
+      680.0
+    ],
+    "R1007": [
+      1590.0,
+      980.0
+    ],
+    "R1008": [
+      1495.0,
+      1030.0
+    ],
+    "R1009": [
+      440.0,
+      1530.0
+    ],
+    "R1010": [
+      400.0,
+      930.0
+    ],
+    "SW1001": [
+      439.998,
+      1265.0
+    ],
+    "SW1002": [
+      1579.998,
+      715.0
+    ],
+    "U1001": [
+      1040.998,
+      424.0121
+    ],
+    "U1002": [
+      385.0,
+      150.0
+    ],
+    "USB1001": [
+      995.0,
+      96.95
+    ]
+  },
+  "initialAngles": {
+    "U1": 0,
+    "C1": 90,
+    "C1001": -90.00000000000001,
+    "C1002": 90,
+    "C1003": 90,
+    "C1004": 180,
+    "C1005": 0,
+    "C1006": 180,
+    "C2": 180,
+    "F1001": -90.00000000000001,
+    "H1": 90,
+    "H2": 90,
+    "H3": 0,
+    "H4": -90.00000000000001,
+    "H5": 90,
+    "LED1001": -90.00000000000001,
+    "LED1002": 0,
+    "LED1003": -90.00000000000001,
+    "LED1004": -90.00000000000001,
+    "Q1001": 0,
+    "Q1002": 180,
+    "R1": 0,
+    "R1001": 180,
+    "R1002": -90.00000000000001,
+    "R1003": 0,
+    "R1004": 90,
+    "R1005": 90,
+    "R1006": -90.00000000000001,
+    "R1007": -90.00000000000001,
+    "R1008": -90.00000000000001,
+    "R1009": 180,
+    "R1010": 90,
+    "SW1001": -90.00000000000001,
+    "SW1002": 90,
+    "U1001": 180,
+    "U1002": -90,
+    "USB1001": 180
+  },
+  "finalAngles": {
+    "U1": 0.0,
+    "C1": 270.0,
+    "C1001": 90.0,
+    "C1002": 270.0,
+    "C1003": 0.0,
+    "C1004": 270.0,
+    "C1005": 270.0,
+    "C1006": 0.0,
+    "C2": 0.0,
+    "F1001": 90.0,
+    "H1": 270.0,
+    "H2": 270.0,
+    "H3": 0.0,
+    "H4": 90.0,
+    "H5": 180.0,
+    "LED1001": 90.0,
+    "LED1002": 270.0,
+    "LED1003": 180.0,
+    "LED1004": 270.0,
+    "Q1001": 180.0,
+    "Q1002": 0.0,
+    "R1": 0.0,
+    "R1001": 180.0,
+    "R1002": 270.0,
+    "R1003": 180.0,
+    "R1004": 270.0,
+    "R1005": 0.0,
+    "R1006": 0.0,
+    "R1007": 90.0,
+    "R1008": 90.0,
+    "R1009": 90.0,
+    "R1010": 180.0,
+    "SW1001": 270.0,
+    "SW1002": 270.0,
+    "U1001": 0.0,
+    "U1002": 0.0,
+    "USB1001": 0.0
+  },
+  "summary": {
+    "B_layer_constraints": 29,
+    "B_layer_satisfied": 25,
+    "B_layer_violated": 4,
+    "B_layer_pass_rate_pct": 86.21,
+    "C_layer_count": 0,
+    "hard_feasible": true,
+    "hard_violations": [],
+    "hard_violation_count": 0,
+    "decoupling_mean_distance_mil": 100.144,
+    "decoupling_max_distance_mil": 119.473,
+    "loop_mean_perimeter_mil": 583.149,
+    "loop_max_perimeter_mil": 729.223,
+    "edge_mean_distance_mil": 318.766,
+    "min_bbox_gap_mil": 15.008,
+    "overlap_pairs": 0,
+    "off_board_count": 0,
+    "net_hpwl_mil": 29405.681,
+    "mst_len_mil": 25910.1,
+    "mst_crossings": 29,
+    "rotated_movable_count": 30
+  },
+  "beforeSummary": {
+    "B_layer_constraints": 29,
+    "B_layer_satisfied": 13,
+    "B_layer_violated": 16,
+    "B_layer_pass_rate_pct": 44.83,
+    "C_layer_count": 0,
+    "hard_feasible": false,
+    "hard_violations": [
+      "angle_not_allowed:USB1001",
+      "bbox_bounds_or_hard_edge:C1",
+      "bbox_bounds_or_hard_edge:C1001",
+      "bbox_bounds_or_hard_edge:C1003",
+      "bbox_bounds_or_hard_edge:C1004",
+      "bbox_bounds_or_hard_edge:F1001",
+      "bbox_bounds_or_hard_edge:H2",
+      "bbox_bounds_or_hard_edge:H5",
+      "bbox_bounds_or_hard_edge:LED1001",
+      "bbox_bounds_or_hard_edge:LED1002",
+      "bbox_bounds_or_hard_edge:LED1003",
+      "bbox_bounds_or_hard_edge:LED1004",
+      "bbox_bounds_or_hard_edge:R1",
+      "bbox_bounds_or_hard_edge:R1001",
+      "bbox_bounds_or_hard_edge:R1002",
+      "bbox_bounds_or_hard_edge:R1003",
+      "bbox_bounds_or_hard_edge:R1004",
+      "bbox_bounds_or_hard_edge:R1007",
+      "bbox_bounds_or_hard_edge:SW1002",
+      "bbox_bounds_or_hard_edge:U1",
+      "bbox_bounds_or_hard_edge:U1002",
+      "bbox_bounds_or_hard_edge:USB1001",
+      "hard_constraint:C-LAY-001",
+      "hard_constraint:C-LAY-003",
+      "hard_constraint:C-LAY-015",
+      "hard_constraint:C-LAY-016",
+      "hard_constraint:C-LAY-023",
+      "hard_constraint:C-LAY-024",
+      "outside_outline:C1",
+      "outside_outline:C1001"
+    ],
+    "hard_violation_count": 49,
+    "decoupling_mean_distance_mil": 251.941,
+    "decoupling_max_distance_mil": 987.771,
+    "loop_mean_perimeter_mil": 809.48,
+    "loop_max_perimeter_mil": 2384.182,
+    "edge_mean_distance_mil": 308.059,
+    "min_bbox_gap_mil": 15.005,
+    "overlap_pairs": 0,
+    "off_board_count": 21,
+    "net_hpwl_mil": 50205.55,
+    "mst_len_mil": 43370.789,
+    "mst_crossings": 276,
+    "rotated_movable_count": 0
+  }
+}

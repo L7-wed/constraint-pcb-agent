@@ -81,7 +81,7 @@ python3 scripts/run_case.py --case case3_smartcar_camera \
 - 再打开 `case1-strategy.json` 的 `rip_up_order` 与 `iteration_policy`，说明「失败按优先级逆序重排、不拆已锁定 P0 铜、最多 4 轮、不收敛输出人工介入清单」。
 
 ### 7:00–7:30 收尾
-- 跑 `python3 scripts/check_rules.py --write-index`、`python3 scripts/test_pipeline.py` 与 `python3 scripts/test_solver.py && python3 scripts/test_layout.py`，拍到 127 条规则校验通过、438 + 32 + 29 项断言全通过。
+- 跑 `python3 scripts/check_rules.py --write-index`、`python3 scripts/test_pipeline.py` 与 `python3 scripts/test_solver.py && python3 scripts/test_layout.py`，拍到 127 条规则校验通过、440 + 34 + 73 项断言全通过。
 - 口播总结：规范表可编译、求解可独立复验、写回可严格回读、违规可量化收敛、异常可阻断留痕。
 - 给出仓库地址与连续 Commit 记录（画面切到 GitHub 提交历史）。
 

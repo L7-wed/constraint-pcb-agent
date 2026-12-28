@@ -4,7 +4,7 @@
 坐标契约：
 - 所有位置均为「器件渲染包围盒（bbox）几何中心」，单位 mil，与
   `easyeda pcb modify --id <pid> --center --x <cx> --y <cy>` 语义一致；
-- 最小验证首版仅做平移（不改变 rotation），因此焊盘坐标 = 器件新中心 + 焊盘相对原 bbox 中心的固定偏移；
+- 支持 90° 整数倍旋转（围绕 bbox 中心旋转，焊盘相对偏移 (dx, dy) 随角度精确旋转，宽高在 90/270° 互换）与平移；
 - 回路周长定义：IC 电源焊盘 → 电容电源焊盘 → 电容地焊盘 → IC 地焊盘 → IC 电源焊盘
   的四段欧氏长度之和（在两端各自匹配网络的焊盘组合中取最小值，代表最小物理环路）；
 - 板边距离定义：器件 bbox 指定外侧边到板框 bbox 对应边的向内正距离（越界为负）。
@@ -21,7 +21,36 @@ DEFAULT_HARD = {
     "loop_perimeter": False,
     "board_edge": True,
     "min_spacing": True,
+    "proximity_distance": False,
+    "keepout_zone": True,
 }
+
+
+def keepout_rect(board, lc: dict, positions: dict, angles: dict | None = None) -> tuple:
+    """keepout_zone 矩形：锚定器件 bbox 沿 edge 向外延伸 depth_mil，两侧各加 side_margin_mil。
+
+    独立模块级函数（不依赖 LayoutBoard 类型前向引用，运行时按 duck-typing 访问 board.comps）。
+    """
+    anchor = lc["anchor_ref"]
+    a = (angles or {}).get(anchor)
+    ab = board.comps[anchor].bbox_at(positions[anchor], a if a is not None else board.comps[anchor].rotation)
+    d = float(lc["depth_mil"])
+    sm = float(lc.get("side_margin_mil", 0.0))
+    e = lc["edge"]
+    if e == "top":
+        return (ab[0] - sm, ab[3], ab[2] + sm, ab[3] + d)
+    if e == "bottom":
+        return (ab[0] - sm, ab[1] - d, ab[2] + sm, ab[1])
+    if e == "left":
+        return (ab[0] - d, ab[1] - sm, ab[0], ab[3] + sm)
+    if e == "right":
+        return (ab[2], ab[1] - sm, ab[2] + d, ab[3] + sm)
+    raise ValueError(f"unknown keepout edge {e}")
+
+
+def keepout_targets(board, lc: dict) -> list:
+    refs = expand_refs(board, lc["refs"])
+    return [r for r in refs if r != lc["anchor_ref"]]
 
 
 def sha256_file(p) -> str:
@@ -59,6 +88,8 @@ class Comp:
         self.primitiveId = c["primitiveId"]
         self.cx0 = (bx["minX"] + bx["maxX"]) / 2
         self.cy0 = (bx["minY"] + bx["maxY"]) / 2
+        self.ox0 = float(c.get("x", self.cx0))
+        self.oy0 = float(c.get("y", self.cy0))
         self.w = bx["maxX"] - bx["minX"]
         self.h = bx["maxY"] - bx["minY"]
         self.rotation = c.get("rotation", 0)
@@ -73,14 +104,54 @@ class Comp:
                 "dy": p["y"] - self.cy0,
             })
 
-    def bbox_at(self, center) -> tuple:
+    @staticmethod
+    def rot_off(dx: float, dy: float, da: float) -> tuple:
+        """y-up 坐标系逆时针旋转 da 度（支持任意角度，90 倍数走精确分支）。"""
+        a = da % 360.0
+        if abs(a) < 1e-9 or abs(a - 360.0) < 1e-9:
+            return dx, dy
+        if abs(a - 90.0) < 1e-9:
+            return -dy, dx
+        if abs(a - 180.0) < 1e-9:
+            return -dx, -dy
+        if abs(a - 270.0) < 1e-9:
+            return dy, -dx
+        rad = math.radians(da)
+        return dx * math.cos(rad) - dy * math.sin(rad), dx * math.sin(rad) + dy * math.cos(rad)
+
+    def size_at(self, angle: float | None = None) -> tuple:
+        a = self.rotation if angle is None else angle
+        w, h = self.w, self.h
+        for k in range(4):
+            cur = (self.rotation + 90 * k) % 360.0
+            if abs((a - cur) % 360.0) < 1e-6 or abs((a - cur) % 360.0 - 360.0) < 1e-6:
+                return (h, w) if k % 2 else (w, h)
+        rad = math.radians(a - self.rotation)
+        ca, sa = abs(math.cos(rad)), abs(math.sin(rad))
+        return (w * ca + h * sa, w * sa + h * ca)
+
+    def bbox_at(self, center, angle: float | None = None) -> tuple:
         cx, cy = center
-        hw, hh = self.w / 2, self.h / 2
+        w, h = self.size_at(angle)
+        hw, hh = w / 2, h / 2
         return (cx - hw, cy - hh, cx + hw, cy + hh)
 
-    def pads_at(self, center, net: str) -> list:
+    def pads_at(self, center, net: str, angle: float | None = None) -> list:
         cx, cy = center
-        return [(cx + p["dx"], cy + p["dy"]) for p in self.pads if p["net"] == net]
+        a = self.rotation if angle is None else angle
+        da = (a - self.rotation) % 360.0
+        out = []
+        for p in self.pads:
+            if p["net"] == net:
+                rx, ry = self.rot_off(p["dx"], p["dy"], da)
+                out.append((cx + rx, cy + ry))
+        return out
+
+    def pad_points_at(self, center, angle: float | None = None) -> list:
+        cx, cy = center
+        a = self.rotation if angle is None else angle
+        da = (a - self.rotation) % 360.0
+        return [(cx + self.rot_off(p["dx"], p["dy"], da)[0], cy + self.rot_off(p["dx"], p["dy"], da)[1], p["net"]) for p in self.pads]
 
 
 class LayoutBoard:
@@ -99,6 +170,7 @@ class LayoutBoard:
             comp = Comp(c, locked=(c["designator"] in locked_set))
             self.comps[comp.ref] = comp
         self.initial_centers = {r: [c.cx0, c.cy0] for r, c in self.comps.items()}
+        self.initial_angles = {r: c.rotation for r, c in self.comps.items()}
 
     def net_pads(self, ref: str, net: str, center=None) -> list:
         c = self.comps[ref]
@@ -106,37 +178,63 @@ class LayoutBoard:
         return c.pads_at(ctr, net)
 
 
-def pad_distance(board: LayoutBoard, cap_ref: str, ic_ref: str, power_net: str,
-                 positions: dict, measure: str = "pad") -> float | None:
-    cc = positions[cap_ref]
-    ic = positions[ic_ref]
-    if measure == "center":
-        return math.hypot(cc[0] - ic[0], cc[1] - ic[1])
-    cp = board.comps[cap_ref].pads_at(cc, power_net)
-    ip = board.comps[ic_ref].pads_at(ic, power_net)
-    if not cp or not ip:
-        return None
-    return min(math.hypot(a[0] - b[0], a[1] - b[1]) for a in cp for b in ip)
+def _as_ref_list(ic_ref) -> list:
+    return [ic_ref] if isinstance(ic_ref, str) else list(ic_ref)
 
 
-def loop_perimeter(board: LayoutBoard, ic_ref: str, cap_ref: str, power_net: str,
-                   ground_net: str, positions: dict) -> float | None:
-    ic_c, cap_c = positions[ic_ref], positions[cap_ref]
-    iv = board.comps[ic_ref].pads_at(ic_c, power_net)
-    ig = board.comps[ic_ref].pads_at(ic_c, ground_net)
-    cv = board.comps[cap_ref].pads_at(cap_c, power_net)
-    cg = board.comps[cap_ref].pads_at(cap_c, ground_net)
-    if not iv or not ig or not cv or not cg:
+def lc_ic_refs(lc: dict) -> list:
+    """去耦/回路约束的目标 IC 列表：可选 ic_refs 表示任一最近 IC，缺省回退 ic_ref。"""
+    return list(lc["ic_refs"]) if lc.get("ic_refs") else [lc["ic_ref"]]
+
+
+def pad_distance(board: LayoutBoard, cap_ref: str, ic_ref, power_net: str,
+                 positions: dict, measure: str = "pad", angles: dict | None = None) -> float | None:
+    a_map = angles or {}
+    cp = board.comps[cap_ref].pads_at(positions[cap_ref], power_net, a_map.get(cap_ref))
+    if not cp:
         return None
     best = None
-    for a in iv:
-        for b in ig:
-            for c in cv:
-                for d in cg:
-                    per = (math.hypot(a[0] - c[0], a[1] - c[1]) + math.hypot(c[0] - d[0], c[1] - d[1])
-                           + math.hypot(d[0] - b[0], d[1] - b[1]) + math.hypot(b[0] - a[0], b[1] - a[1]))
-                    if best is None or per < best:
-                        best = per
+    for ic_r in _as_ref_list(ic_ref):
+        if ic_r not in positions or ic_r not in board.comps:
+            continue
+        ic = positions[ic_r]
+        if measure == "center":
+            dmin = math.hypot(positions[cap_ref][0] - ic[0], positions[cap_ref][1] - ic[1])
+        else:
+            ip = board.comps[ic_r].pads_at(ic, power_net, a_map.get(ic_r))
+            if not ip:
+                continue
+            dmin = min(math.hypot(a[0] - b[0], a[1] - b[1]) for a in cp for b in ip)
+        if best is None or dmin < best:
+            best = dmin
+    return best
+
+
+def loop_perimeter(board: LayoutBoard, ic_ref, cap_ref: str, power_net: str,
+                   ground_net: str, positions: dict, angles: dict | None = None) -> float | None:
+    cap_c = positions[cap_ref]
+    a_map = angles or {}
+    cv = board.comps[cap_ref].pads_at(cap_c, power_net, a_map.get(cap_ref))
+    cg = board.comps[cap_ref].pads_at(cap_c, ground_net, a_map.get(cap_ref))
+    if not cv or not cg:
+        return None
+    best = None
+    for ic_r in _as_ref_list(ic_ref):
+        if ic_r not in positions or ic_r not in board.comps:
+            continue
+        ic_c = positions[ic_r]
+        iv = board.comps[ic_r].pads_at(ic_c, power_net, a_map.get(ic_r))
+        ig = board.comps[ic_r].pads_at(ic_c, ground_net, a_map.get(ic_r))
+        if not iv or not ig:
+            continue
+        for a in iv:
+            for b in ig:
+                for c in cv:
+                    for d in cg:
+                        per = (math.hypot(a[0] - c[0], a[1] - c[1]) + math.hypot(c[0] - d[0], c[1] - d[1])
+                               + math.hypot(d[0] - b[0], d[1] - b[1]) + math.hypot(b[0] - a[0], b[1] - a[1]))
+                        if best is None or per < best:
+                            best = per
     return best
 
 
@@ -190,17 +288,190 @@ class LayoutProblem:
         self.fixed_refs = sorted(r for r in board.comps if r not in set(self.movable_refs))
         self.immovable_refs = set(self.locked_refs) | set(self.fixed_refs)
         self.min_gap_pairs = self._build_gap_rules()
+        self.fixed_rot_refs = set(lo.get("fixedRotationRefs", []))
+        self.default_angles = lo.get("rotationAngles")
+        self.rotation_by_ref = lo.get("rotationByRef", {}) or {}
+        self.allowed_angles = {}
+        for r, c in self.board.comps.items():
+            init_a = c.rotation % 360.0
+            if r in self.immovable_refs or r in self.fixed_rot_refs:
+                al = [init_a]
+            elif r in self.rotation_by_ref:
+                al = [float(a) % 360.0 for a in self.rotation_by_ref[r]]
+            elif self.default_angles is not None:
+                al = [float(a) % 360.0 for a in self.default_angles]
+            else:
+                al = [init_a]
+            self.allowed_angles[r] = sorted(set(round(a, 6) for a in al))
+        self.wirelength_weight = float(lo.get("wirelengthWeight", 0.0))
+        self.net_weights = {str(k): float(v) for k, v in (lo.get("netWeights") or {}).items()}
+        self.exclude_wl_nets = set(lo.get("excludeNetsFromWirelength", ["GND"]))
+        self.disp_weight = float(lo.get("displacementWeight", 0.01))
+        self.sa_t0 = float(lo.get("saStartTemp", 400.0))
+        self.sa_tend = float(lo.get("saEndTemp", 0.5))
+        self.swap_rate = float(lo.get("swapMoveRate", 0.0))
+        self.focus_bias = float(lo.get("focusBias", 0.55))
+        self.grid_snap = float(lo.get("gridSnapMil", 0.0))
+        self.greedy_swap_passes = int(lo.get("greedySwapPasses", 0) or 0)
+        self.neighbor_jump_rate = float(lo.get("neighborJumpRate", 0.0))
+        # 网络邻居表（排除 GND 与高扇出总线 net 节点数 >8）：供跨障碍邻居跳变提案使用
+        net_members = {}
+        for r, c in board.comps.items():
+            for n in {p["net"] for p in c.pads if p["net"] and p["net"] != "GND"}:
+                net_members.setdefault(n, set()).add(r)
+        self.net_neighbors = {}
+        for n, rs in net_members.items():
+            if not (2 <= len(rs) <= 8):
+                continue
+            for r in rs:
+                for o in rs:
+                    if o != r:
+                        self.net_neighbors.setdefault(r, []).append((o, n))
+        for r in self.net_neighbors:
+            self.net_neighbors[r] = sorted(set(self.net_neighbors[r]))
+        # 显式声明负 min_distance_mil 的 board_edge 允许连接器外壳微凸出板框（不超过 |min|）
+        self.overhang_allow = {}
+        for it in self.constraints:
+            if it.get("enforce_layer") != "B":
+                continue
+            lc = it["layout"]
+            if lc["type"] == "board_edge" and float(lc.get("min_distance_mil", 0.0)) < 0:
+                mn = float(lc["min_distance_mil"])
+                for r in expand_refs(board, lc["refs"]):
+                    cur = self.overhang_allow.setdefault(r, {})
+                    cur[lc["edge"]] = min(cur.get(lc["edge"], 0.0), mn)
+        self.hard_keepouts = [it["layout"] for it in self.constraints
+                              if it.get("enforce_layer") == "B" and it["layout"]["type"] == "keepout_zone"
+                              and constraint_hard(it)]
         self.bbox_interior = self._interior_bounds()
+        # 预构建 HPWL 网络表（net -> (weight, [(ref, dx0, dy0), ...])，每个器件对该网取全部焊盘中心均值以加速）
+        net_pts = {}
+        for r, c in self.board.comps.items():
+            by_net = {}
+            for p in c.pads:
+                if p["net"]:
+                    by_net.setdefault(p["net"], []).append((p["dx"], p["dy"]))
+            for net, pts in by_net.items():
+                if net in self.exclude_wl_nets:
+                    continue
+                mx = sum(x for x, _ in pts) / len(pts)
+                my = sum(y for _, y in pts) / len(pts)
+                net_pts.setdefault(net, []).append((r, mx, my))
+        self.hpwl_nets = []
+        for net, pts in net_pts.items():
+            refs_in_net = {x[0] for x in pts}
+            if len(refs_in_net) < 2:
+                continue
+            w = self.net_weights.get(net, 1.0)
+            if w <= 0:
+                continue
+            self.hpwl_nets.append((net, w, pts))
+        self.mst_weight = float(lo.get("mstWeight", 0.0))
+        self.cross_penalty = float(lo.get("crossingPenalty", 0.0))
+        self.pad_level_mst = bool(lo.get("padLevelMst", False))
+        if self.pad_level_mst:
+            # 焊盘级 MST（官方 layout-lint 飞线口径）：每个同网络焊盘都是独立节点
+            pad_nets = {}
+            for r, c in self.board.comps.items():
+                for p in c.pads:
+                    if p["net"] and p["net"] not in self.exclude_wl_nets:
+                        pad_nets.setdefault(p["net"], []).append((r, p["dx"], p["dy"]))
+            self.mst_nets = []
+            for net, pts in sorted(pad_nets.items()):
+                w = self.net_weights.get(net, 1.0)
+                if w > 0 and len({x[0] for x in pts}) >= 2:
+                    self.mst_nets.append((net, w, pts))
+        else:
+            self.mst_nets = self.hpwl_nets if (self.mst_weight > 0 or self.cross_penalty > 0) else []
+        self.ref_to_mst = {}
+        for idx, (_, _, pts) in enumerate(self.mst_nets):
+            for r in {p[0] for p in pts}:
+                self.ref_to_mst.setdefault(r, set()).add(idx)
+
+    def _net_points(self, pts: list, positions: dict, angles: dict | None) -> list:
+        a_map = angles or {}
+        out = []
+        for ref, dx0, dy0 in pts:
+            c = self.board.comps[ref]
+            a = a_map.get(ref, c.rotation)
+            rx, ry = Comp.rot_off(dx0, dy0, (a - c.rotation) % 360.0)
+            out.append((positions[ref][0] + rx, positions[ref][1] + ry, ref))
+        return out
+
+    def _mst_segments_for(self, net_idx: int, positions: dict, angles: dict | None) -> tuple:
+        """返回 (mst_len, [(x1,y1,x2,y2), ...])，Prim 最小生成树边作为飞线近似。"""
+        _, _, raw = self.mst_nets[net_idx]
+        pts = [(x, y) for x, y, _ in self._net_points(raw, positions, angles)]
+        n = len(pts)
+        if n < 2:
+            return 0.0, []
+        used = [False] * n
+        dist = [float("inf")] * n
+        parent = [0] * n
+        dist[0] = 0.0
+        segs = []
+        total = 0.0
+        for _ in range(n):
+            u = -1
+            best = float("inf")
+            for i in range(n):
+                if not used[i] and dist[i] < best:
+                    best, u = dist[i], i
+            used[u] = True
+            for v in range(n):
+                if used[v]:
+                    continue
+                d = math.hypot(pts[u][0] - pts[v][0], pts[u][1] - pts[v][1])
+                if d < dist[v]:
+                    dist[v], parent[v] = d, u
+        total = 0.0
+        for i in range(1, n):
+            p = parent[i]
+            total += math.hypot(pts[i][0] - pts[p][0], pts[i][1] - pts[p][1])
+            segs.append((pts[i][0], pts[i][1], pts[p][0], pts[p][1]))
+        return total, segs
+
+    def mst_cross_metrics(self, positions: dict, angles: dict | None = None) -> tuple:
+        """全量计算非排除网络的 MST 总长 (mil) 与异网 MST 线段交叉对数。"""
+        if not self.mst_nets:
+            return 0.0, 0
+        all_segs = []
+        total_len = 0.0
+        for i in range(len(self.mst_nets)):
+            ln, segs = self._mst_segments_for(i, positions, angles)
+            total_len += self.mst_nets[i][1] * ln
+            all_segs.extend(segs)
+        cross = 0
+        for a in range(len(all_segs)):
+            for b in range(a + 1, len(all_segs)):
+                if _seg_proper_cross(all_segs[a], all_segs[b]):
+                    cross += 1
+        return total_len, cross
+
+    def _overhang_vec(self, r: str) -> tuple:
+        """返回 (左, 下, 右, 上) 四侧允许凸出板框外的正距离 mil（默认 0）。"""
+        oh = self.overhang_allow.get(r, {})
+        return (-oh.get("left", 0.0), -oh.get("bottom", 0.0), -oh.get("right", 0.0), -oh.get("top", 0.0))
+
+    def _interior_bounds_for(self, r: str, angle: float | None = None) -> tuple:
+        ox0, oy0, ox1, oy1 = self.board.outline_bbox
+        c = self.board.comps[r]
+        w, h = c.size_at(angle)
+        m = self.margin
+        ol, ob, orr, ot = self._overhang_vec(r)
+        return ((ox0 - ol + w / 2) if ol > m else (ox0 + m + w / 2),
+                (oy0 - ob + h / 2) if ob > m else (oy0 + m + h / 2),
+                (ox1 + orr - w / 2) if orr > m else (ox1 - m - w / 2),
+                (oy1 + ot - h / 2) if ot > m else (oy1 - m - h / 2))
 
     def _interior_bounds(self) -> dict:
-        ox0, oy0, ox1, oy1 = self.board.outline_bbox
-        m = self.margin
-        out = {}
-        for r, c in self.board.comps.items():
-            lo_x, hi_x = ox0 + m + c.w / 2, ox1 - m - c.w / 2
-            lo_y, hi_y = oy0 + m + c.h / 2, oy1 - m - c.h / 2
-            out[r] = (lo_x, lo_y, hi_x, hi_y)
-        return out
+        return {r: self._interior_bounds_for(r, c.rotation) for r, c in self.board.comps.items()}
+
+    def angle_for(self, ref: str, angles: dict | None) -> float:
+        return self.board.comps[ref].rotation if angles is None else angles.get(ref, self.board.comps[ref].rotation)
+
+    def bbox_of(self, ref: str, positions: dict, angles: dict | None = None) -> tuple:
+        return self.board.comps[ref].bbox_at(positions[ref], self.angle_for(ref, angles))
 
     def _build_gap_rules(self) -> dict:
         reqs = {}
@@ -226,10 +497,11 @@ class LayoutProblem:
     def gap_req(self, a: str, b: str) -> float:
         return self.min_gap_pairs.get(tuple(sorted((a, b))), self.min_gap_default)
 
-    def hard_edge_bounds(self, ref: str) -> tuple | None:
+    def hard_edge_bounds(self, ref: str, angle: float | None = None) -> tuple | None:
         """返回指定器件的硬 board_edge 约束区间，把 (cx, cy) 允许范围叠加到 interior_bounds。"""
-        c = self.board.comps[ref]
-        lo_x, lo_y, hi_x, hi_y = self.bbox_interior[ref]
+        a = self.angle_for(ref, {ref: angle} if angle is not None else None)
+        w, h = self.board.comps[ref].size_at(a)
+        lo_x, lo_y, hi_x, hi_y = self._interior_bounds_for(ref, a)
         ox0, oy0, ox1, oy1 = self.board.outline_bbox
         for it in self.constraints:
             lc = it["layout"]
@@ -239,47 +511,71 @@ class LayoutProblem:
             mx = float(lc["max_distance_mil"])
             e = lc["edge"]
             if e == "left":
-                # mn <= cx - w/2 - ox0 <= mx
-                lo_x = max(lo_x, ox0 + mn + c.w / 2)
-                hi_x = min(hi_x, ox0 + mx + c.w / 2)
+                lo_x = max(lo_x, ox0 + mn + w / 2)
+                hi_x = min(hi_x, ox0 + mx + w / 2)
             elif e == "right":
-                # mn <= ox1 - (cx + w/2) <= mx
-                lo_x = max(lo_x, ox1 - mx - c.w / 2)
-                hi_x = min(hi_x, ox1 - mn - c.w / 2)
+                lo_x = max(lo_x, ox1 - mx - w / 2)
+                hi_x = min(hi_x, ox1 - mn - w / 2)
             elif e == "bottom":
-                lo_y = max(lo_y, oy0 + mn + c.h / 2)
-                hi_y = min(hi_y, oy0 + mx + c.h / 2)
+                lo_y = max(lo_y, oy0 + mn + h / 2)
+                hi_y = min(hi_y, oy0 + mx + h / 2)
             elif e == "top":
-                lo_y = max(lo_y, oy1 - mx - c.h / 2)
-                hi_y = min(hi_y, oy1 - mn - c.h / 2)
+                lo_y = max(lo_y, oy1 - mx - h / 2)
+                hi_y = min(hi_y, oy1 - mn - h / 2)
         if lo_x > hi_x + 1e-3 or lo_y > hi_y + 1e-3:
             return None  # 区间自相矛盾（不可行）
         return (lo_x, lo_y, hi_x, hi_y)
 
-    def box_bounds(self, ref: str) -> tuple | None:
-        bb = self.bbox_interior[ref]
-        eb = self.hard_edge_bounds(ref)
+    def box_bounds(self, ref: str, angle: float | None = None) -> tuple | None:
+        a = self.angle_for(ref, {ref: angle} if angle is not None else None)
+        bb = self._interior_bounds_for(ref, a)
+        eb = self.hard_edge_bounds(ref, a)
         if eb is None:
             return None
         return (max(bb[0], eb[0]), max(bb[1], eb[1]), min(bb[2], eb[2]), min(bb[3], eb[3]))
 
-    def move_is_legal(self, positions: dict, ref: str, center) -> bool:
+    def move_is_legal(self, positions: dict, ref: str, center, angle: float | None = None,
+                      angles: dict | None = None) -> bool:
         if ref not in self.movable_refs:
-            return all(abs(center[i] - positions[ref][i]) < EPS for i in range(2))
-        cb = self.box_bounds(ref)
+            same_xy = all(abs(center[i] - positions[ref][i]) < EPS for i in range(2))
+            a_ok = angle is None or abs((angle - self.angle_for(ref, angles)) % 360.0) < 1e-6 or abs((angle - self.angle_for(ref, angles)) % 360.0 - 360.0) < 1e-6
+            return same_xy and a_ok
+        eff_angle = angle if angle is not None else self.angle_for(ref, angles)
+        if not any(abs((eff_angle - al) % 360.0) < 1e-5 or abs((eff_angle - al) % 360.0 - 360.0) < 1e-5 for al in self.allowed_angles[ref]):
+            return False
+        cb = self.box_bounds(ref, eff_angle)
         if cb is None or not (cb[0] - EPS <= center[0] <= cb[2] + EPS and cb[1] - EPS <= center[1] <= cb[3] + EPS):
             return False
         c = self.board.comps[ref]
-        nb = c.bbox_at(center)
+        nb = c.bbox_at(center, eff_angle)
+        if not self._bbox_inside_outline(nb, ref):
+            return False
         for other_ref, other in self.board.comps.items():
             if other_ref == ref or other.layer != c.layer:
                 continue
-            ob = other.bbox_at(positions[other_ref])
+            oa = angles.get(other_ref) if angles is not None else other.rotation
+            ob = other.bbox_at(positions[other_ref], oa)
             if bbox_gap(nb, ob) < self.gap_req(ref, other_ref) - EPS:
                 return False
+        if self.hard_keepouts:
+            pos_ov = dict(positions)
+            pos_ov[ref] = list(center)
+            ang_ov = dict(angles) if angles is not None else {}
+            if angle is not None:
+                ang_ov[ref] = eff_angle
+            for kl in self.hard_keepouts:
+                targets = keepout_targets(self.board, kl)
+                if ref != kl["anchor_ref"] and ref not in targets:
+                    continue
+                rect = keepout_rect(self.board, kl, pos_ov, ang_ov)
+                for tr in targets:
+                    ta = self.angle_for(tr, ang_ov)
+                    tb = self.board.comps[tr].bbox_at(pos_ov[tr], ta)
+                    if bbox_gap(rect, tb) < -0.01:
+                        return False
         return True
 
-    def hard_violations(self, positions: dict, check_targets: list | None = None) -> list:
+    def hard_violations(self, positions: dict, check_targets: list | None = None, angles: dict | None = None) -> list:
         out = []
         refs = check_targets or sorted(self.board.comps.keys())
         for r in refs:
@@ -287,13 +583,18 @@ class LayoutProblem:
                 init = self.board.initial_centers[r]
                 if math.hypot(positions[r][0] - init[0], positions[r][1] - init[1]) > 1e-3:
                     out.append(f"immovable_moved:{r}")
+                if angles is not None and abs((angles.get(r, self.board.comps[r].rotation) - self.board.comps[r].rotation) % 360.0) > 1e-3:
+                    out.append(f"immovable_rotated:{r}")
+            elif angles is not None:
+                av = angles.get(r, self.board.comps[r].rotation)
+                if not any(abs((av - al) % 360.0) < 1e-4 or abs((av - al) % 360.0 - 360.0) < 1e-4 for al in self.allowed_angles[r]):
+                    out.append(f"angle_not_allowed:{r}")
         checked_pairs = set()
         for r in refs:
-            cb = self.box_bounds(r)
-            nb = self.board.comps[r].bbox_at(positions[r])
-            inside = self.board.outline_poly is None or all(
-                point_in_poly(px, py, self.board.outline_poly)
-                for px, py in ((nb[0], nb[1]), (nb[2], nb[1]), (nb[2], nb[3]), (nb[0], nb[3])))
+            a = self.angle_for(r, angles)
+            cb = self.box_bounds(r, a)
+            nb = self.board.comps[r].bbox_at(positions[r], a)
+            inside = self._bbox_inside_outline(nb, r)
             if r in self.movable_refs and (cb is None or not (cb[0] - EPS <= positions[r][0] <= cb[2] + EPS and cb[1] - EPS <= positions[r][1] <= cb[3] + EPS)):
                 out.append(f"bbox_bounds_or_hard_edge:{r}")
             if r in self.movable_refs and not inside:
@@ -303,23 +604,42 @@ class LayoutProblem:
                     continue
                 pk = tuple(sorted((r, o)))
                 if pk[0] not in self.movable_refs and pk[1] not in self.movable_refs:
-                    continue  # 固定-固定对不纳入优化器硬门，其重叠在 summary.overlap_pairs 单独统计
+                    continue
                 if pk in checked_pairs:
                     continue
                 checked_pairs.add(pk)
-                ob = self.board.comps[o].bbox_at(positions[o])
+                ob = self.board.comps[o].bbox_at(positions[o], self.angle_for(o, angles))
                 if bbox_gap(nb, ob) < self.gap_req(r, o) - EPS:
                     out.append(f"spacing:{pk[0]}-{pk[1]}")
-        # 硬性 B 类质量约束（去耦距离 / 回路周长）
         for it in self.constraints:
             if it.get("enforce_layer") != "B" or not constraint_hard(it):
                 continue
-            res = self._eval_one(it, positions)
+            res = self._eval_one(it, positions, angles)
             if not res["satisfied"]:
                 out.append(f"hard_constraint:{it['id']}")
         return sorted(set(out))
 
-    def _eval_one(self, it: dict, positions: dict) -> dict:
+    def _bbox_inside_outline(self, nb: tuple, r: str) -> bool:
+        # 与 box_bounds / edge_distance 统一使用 outline_bbox 作为板边基准，避免线宽外扩造成基准偏移
+        ox0, oy0, ox1, oy1 = self.board.outline_bbox
+        poly = self.board.outline_poly
+        ol, ob, orr, ot = self._overhang_vec(r)
+        for px, py in ((nb[0], nb[1]), (nb[2], nb[1]), (nb[2], nb[3]), (nb[0], nb[3])):
+            ok = (poly is None and (ox0 - EPS <= px <= ox1 + EPS and oy0 - EPS <= py <= oy1 + EPS)) or (
+                poly is not None and point_in_poly(px, py, poly))
+            if not ok:
+                # 仅允许在该器件显式声明负 min_distance_mil 对应的外凸带内越界（连续覆盖至板框 bbox 内部）
+                in_x = (ox0 - EPS <= px <= ox1 + EPS)
+                in_y = (oy0 - EPS <= py <= oy1 + EPS)
+                in_strip = ((ol > 0 and in_y and ox0 - ol - EPS <= px <= ox1 + EPS) or
+                            (orr > 0 and in_y and ox0 - EPS <= px <= ox1 + orr + EPS) or
+                            (ob > 0 and in_x and oy0 - ob - EPS <= py <= oy1 + EPS) or
+                            (ot > 0 and in_x and oy0 - EPS <= py <= oy1 + ot + EPS))
+                if not in_strip:
+                    return False
+        return True
+
+    def _eval_one(self, it: dict, positions: dict, angles: dict | None = None) -> dict:
         lc = it["layout"]
         t = lc["type"]
         hard = constraint_hard(it)
@@ -329,9 +649,10 @@ class LayoutProblem:
         details = []
         if t == "decoupling_distance":
             lim = float(lc["max_distance_mil"])
+            ics = lc_ic_refs(lc)
             for cap in lc["cap_refs"]:
-                d = pad_distance(self.board, cap, lc["ic_ref"], lc["power_net"], positions, lc.get("measure", "pad"))
-                details.append({"cap": cap, "ic_ref": lc["ic_ref"], "power_net": lc["power_net"],
+                d = pad_distance(self.board, cap, ics, lc["power_net"], positions, lc.get("measure", "pad"), angles)
+                details.append({"cap": cap, "ic_ref": lc["ic_ref"], "ic_refs": ics, "power_net": lc["power_net"],
                                 "distance_mil": round(d, 3) if d is not None else None,
                                 "max_distance_mil": lim, "ok": d is not None and d <= lim + 0.01})
             vals = [x["distance_mil"] for x in details if x["distance_mil"] is not None]
@@ -343,9 +664,10 @@ class LayoutProblem:
         elif t == "loop_perimeter":
             lim = float(lc["max_perimeter_mil"])
             gnet = lc.get("ground_net", "GND")
+            ics = lc_ic_refs(lc)
             for cap in lc["cap_refs"]:
-                p = loop_perimeter(self.board, lc["ic_ref"], cap, lc["power_net"], gnet, positions)
-                details.append({"cap": cap, "ic_ref": lc["ic_ref"], "power_net": lc["power_net"],
+                p = loop_perimeter(self.board, ics, cap, lc["power_net"], gnet, positions, angles)
+                details.append({"cap": cap, "ic_ref": lc["ic_ref"], "ic_refs": ics, "power_net": lc["power_net"],
                                 "ground_net": gnet,
                                 "perimeter_mil": round(p, 3) if p is not None else None,
                                 "max_perimeter_mil": lim, "ok": p is not None and p <= lim + 0.01})
@@ -358,7 +680,7 @@ class LayoutProblem:
         elif t == "board_edge":
             mn, mx, e = float(lc.get("min_distance_mil", 0.0)), float(lc["max_distance_mil"]), lc["edge"]
             for r in lc["refs"]:
-                d = edge_distance(self.board.comps[r].bbox_at(positions[r]), e, self.board.outline_bbox)
+                d = edge_distance(self.board.comps[r].bbox_at(positions[r], self.angle_for(r, angles)), e, self.board.outline_bbox)
                 details.append({"ref": r, "edge": e, "distance_mil": round(d, 3),
                                 "min_distance_mil": mn, "max_distance_mil": mx,
                                 "ok": mn - 0.01 <= d <= mx + 0.01})
@@ -380,7 +702,7 @@ class LayoutProblem:
                     if self.board.comps[a].layer != self.board.comps[b].layer:
                         continue
                     pairs_checked += 1
-                    gap = bbox_gap(self.board.comps[a].bbox_at(positions[a]), self.board.comps[b].bbox_at(positions[b]))
+                    gap = bbox_gap(self.bbox_of(a, positions, angles), self.bbox_of(b, positions, angles))
                     if gap < g - 0.01:
                         bad += 1
                         details.append({"pair": f"{a}-{b}", "gap_mil": round(gap, 3), "min_gap_mil": g, "ok": False})
@@ -393,19 +715,62 @@ class LayoutProblem:
             base["satisfied"] = ok
             base["status"] = ("satisfied" if ok else "violated") if layer == "B" else "human_review_required"
             return base
+        elif t == "proximity_distance":
+            lim = float(lc["max_distance_mil"])
+            meas = lc.get("measure", "pad")
+            net = lc["net"]
+            for r in lc["refs"]:
+                d = pad_distance(self.board, r, lc["target_ref"], net, positions, meas, angles)
+                details.append({"ref": r, "target_ref": lc["target_ref"], "net": net, "measure": meas,
+                                "distance_mil": round(d, 3) if d is not None else None,
+                                "max_distance_mil": lim, "ok": d is not None and d <= lim + 0.01})
+            vals = [x["distance_mil"] for x in details if x["distance_mil"] is not None]
+            ok = len(vals) == len(details) and all(x["ok"] for x in details)
+            base.update(metric="max_proximity_distance_mil",
+                        measured=round(max(vals), 3) if vals else None,
+                        mean_measured=round(sum(vals) / len(vals), 3) if vals else None,
+                        threshold=lim)
+        elif t == "keepout_zone":
+            rect = keepout_rect(self.board, lc, positions, angles)
+            bad = []
+            for tr in keepout_targets(self.board, lc):
+                tb = self.bbox_of(tr, positions, angles)
+                gap = bbox_gap(rect, tb)
+                if gap < -0.01:
+                    ox = min(rect[2], tb[2]) - max(rect[0], tb[0])
+                    oy = min(rect[3], tb[3]) - max(rect[1], tb[1])
+                    bad.append({"ref": tr, "overlap_area_mil2": round(ox * oy, 2),
+                                "penetration_mil": round(-gap, 3), "ok": False})
+            ok = not bad
+            details.extend(bad)
+            base.update(metric="keepout_intruding_refs", measured=len(bad),
+                        threshold=0, keepout_rect_mil=[round(v, 2) for v in rect])
         base["details"] = details
         base["satisfied"] = ok
         base["status"] = ("satisfied" if ok else "violated") if layer == "B" else "human_review_required"
         return base
 
-    def evaluate(self, positions: dict) -> dict:
-        cres = [self._eval_one(it, positions) for it in self.constraints]
+    def net_hpwl(self, positions: dict, angles: dict | None = None) -> float:
+        total = 0.0
+        a_map = angles or {}
+        for _, w, pts in self.hpwl_nets:
+            xs, ys = [], []
+            for ref, dx0, dy0 in pts:
+                c = self.board.comps[ref]
+                a = a_map.get(ref, c.rotation)
+                rx, ry = Comp.rot_off(dx0, dy0, (a - c.rotation) % 360.0)
+                px, py = positions[ref]
+                xs.append(px + rx)
+                ys.append(py + ry)
+            total += w * ((max(xs) - min(xs)) + (max(ys) - min(ys)))
+        return total
+
+    def evaluate(self, positions: dict, angles: dict | None = None) -> dict:
+        cres = [self._eval_one(it, positions, angles) for it in self.constraints]
         b_items = [r for r in cres if r["enforce_layer"] == "B"]
         sat = sum(1 for r in b_items if r["satisfied"])
-        # 汇总对比指标（不依赖阈值，跨基线同口径）
         dec_vals, loop_vals, edge_vals = [], [], []
-        for it in self.constraints:
-            r = self._eval_one(it, positions)
+        for r in cres:
             if r["type"] == "decoupling_distance":
                 dec_vals.extend(d["distance_mil"] for d in r["details"] if d["distance_mil"] is not None)
             elif r["type"] == "loop_perimeter":
@@ -419,7 +784,7 @@ class LayoutProblem:
             for b in refs[i + 1:]:
                 if self.board.comps[a].layer != self.board.comps[b].layer:
                     continue
-                g = bbox_gap(self.board.comps[a].bbox_at(positions[a]), self.board.comps[b].bbox_at(positions[b]))
+                g = bbox_gap(self.bbox_of(a, positions, angles), self.bbox_of(b, positions, angles))
                 if g < -0.01:
                     overlaps += 1
                 if min_gap is None or g < min_gap:
@@ -427,10 +792,12 @@ class LayoutProblem:
         off_board = 0
         ox0, oy0, ox1, oy1 = self.board.outline_bbox
         for r in refs:
-            bx = self.board.comps[r].bbox_at(positions[r])
-            if bx[0] < ox0 - 0.01 or bx[1] < oy0 - 0.01 or bx[2] > ox1 + 0.01 or bx[3] > oy1 + 0.01:
+            if not self._bbox_inside_outline(self.bbox_of(r, positions, angles), r):
                 off_board += 1
-        hv = self.hard_violations(positions)
+        hv = self.hard_violations(positions, angles=angles)
+        rot_refs = sorted(r for r in self.movable_refs
+                          if abs((self.angle_for(r, angles) - self.board.comps[r].rotation) % 360.0) > 1e-4
+                          and abs((self.angle_for(r, angles) - self.board.comps[r].rotation) % 360.0 - 360.0) > 1e-4)
         return {
             "constraints": cres,
             "summary": {
@@ -450,51 +817,268 @@ class LayoutProblem:
                 "min_bbox_gap_mil": round(min_gap, 3) if min_gap is not None else None,
                 "overlap_pairs": overlaps,
                 "off_board_count": off_board,
+                "net_hpwl_mil": round(self.net_hpwl(positions, angles), 3),
+                "mst_len_mil": (round(self.mst_cross_metrics(positions, angles)[0], 3) if self.mst_nets else None),
+                "mst_crossings": (self.mst_cross_metrics(positions, angles)[1] if self.mst_nets else None),
+                "rotated_movable_count": len(rot_refs),
             },
         }
 
-    def soft_cost(self, positions: dict) -> float:
+    def soft_item_cost(self, it: dict, positions: dict, angles: dict | None = None) -> float:
+        lc = it["layout"]
+        t = lc["type"]
+        w = float(lc.get("weight", 1.0))
+        cost = 0.0
+        if t == "decoupling_distance":
+            lim = float(lc["max_distance_mil"])
+            ics = lc_ic_refs(lc)
+            for cap in lc["cap_refs"]:
+                d = pad_distance(self.board, cap, ics, lc["power_net"], positions, lc.get("measure", "pad"), angles)
+                d = 100000.0 if d is None else d
+                cost += w * (max(0.0, d - lim) * 20.0 + d)
+        elif t == "loop_perimeter":
+            lim = float(lc["max_perimeter_mil"])
+            gnet = lc.get("ground_net", "GND")
+            ics = lc_ic_refs(lc)
+            for cap in lc["cap_refs"]:
+                p = loop_perimeter(self.board, ics, cap, lc["power_net"], gnet, positions, angles)
+                p = 100000.0 if p is None else p
+                cost += w * (max(0.0, p - lim) * 10.0 + p)
+        elif t == "board_edge":
+            mn, mx, e = float(lc.get("min_distance_mil", 0.0)), float(lc["max_distance_mil"]), lc["edge"]
+            for r in expand_refs(self.board, lc["refs"]):
+                d = edge_distance(self.board.comps[r].bbox_at(positions[r], self.angle_for(r, angles)), e, self.board.outline_bbox)
+                cost += w * (max(0.0, mn - d) + max(0.0, d - mx)) * 20.0
+        elif t == "min_spacing":
+            refs = expand_refs(self.board, lc["refs"])
+            g = float(lc["min_gap_mil"])
+            for i, a in enumerate(refs):
+                for b in refs[i + 1:]:
+                    if self.board.comps[a].layer != self.board.comps[b].layer:
+                        continue
+                    gap = bbox_gap(self.bbox_of(a, positions, angles), self.bbox_of(b, positions, angles))
+                    cost += w * max(0.0, g - gap) * 20.0
+        elif t == "proximity_distance":
+            lim = float(lc["max_distance_mil"])
+            for r in lc["refs"]:
+                d = pad_distance(self.board, r, lc["target_ref"], lc["net"], positions,
+                                 lc.get("measure", "pad"), angles)
+                d = 100000.0 if d is None else d
+                cost += w * (max(0.0, d - lim) * 20.0 + 0.5 * d)
+        elif t == "keepout_zone":
+            rect = keepout_rect(self.board, lc, positions, angles)
+            for tr in keepout_targets(self.board, lc):
+                tb = self.bbox_of(tr, positions, angles)
+                gap = bbox_gap(rect, tb)
+                if gap < 0:
+                    ox = min(rect[2], tb[2]) - max(rect[0], tb[0])
+                    oy = min(rect[3], tb[3]) - max(rect[1], tb[1])
+                    cost += w * (5000.0 + min(ox, oy) * 50.0)
+        return cost
+
+    def soft_item_deps(self, it: dict) -> set | None:
+        """返回影响该软约束代价的位号集合；返回 None 表示依赖面过大每次全量重算。"""
+        lc = it["layout"]
+        t = lc["type"]
+        if t == "decoupling_distance" or t == "loop_perimeter":
+            out = set(lc["cap_refs"]) | set(lc_ic_refs(lc))
+            return out
+        if t == "proximity_distance":
+            return set(lc["refs"]) | {lc["target_ref"]}
+        if t == "board_edge":
+            refs = expand_refs(self.board, lc["refs"])
+            return set(refs) if len(refs) <= 12 else None
+        if t == "keepout_zone":
+            tgts = keepout_targets(self.board, lc)
+            return ({lc["anchor_ref"]} | set(tgts)) if len(tgts) <= 12 else None
+        return None  # min_spacing 等两两约束直接全量重算
+
+    def soft_cost(self, positions: dict, angles: dict | None = None, include_wire: bool = True) -> float:
         cost = 0.0
         for it in self.constraints:
             if it.get("enforce_layer") != "B":
                 continue
-            lc = it["layout"]
-            t = lc["type"]
-            w = float(lc.get("weight", 1.0))
             if constraint_hard(it):
-                continue  # 硬约束由可行性门负责，不进入软代价
-            if t == "decoupling_distance":
-                lim = float(lc["max_distance_mil"])
-                for cap in lc["cap_refs"]:
-                    d = pad_distance(self.board, cap, lc["ic_ref"], lc["power_net"], positions, lc.get("measure", "pad"))
-                    d = 100000.0 if d is None else d
-                    cost += w * (max(0.0, d - lim) * 20.0 + d)
-            elif t == "loop_perimeter":
-                lim = float(lc["max_perimeter_mil"])
-                gnet = lc.get("ground_net", "GND")
-                for cap in lc["cap_refs"]:
-                    p = loop_perimeter(self.board, lc["ic_ref"], cap, lc["power_net"], gnet, positions)
-                    p = 100000.0 if p is None else p
-                    cost += w * (max(0.0, p - lim) * 10.0 + p)
-            elif t == "board_edge":
-                mn, mx, e = float(lc.get("min_distance_mil", 0.0)), float(lc["max_distance_mil"]), lc["edge"]
-                for r in lc["refs"]:
-                    d = edge_distance(self.board.comps[r].bbox_at(positions[r]), e, self.board.outline_bbox)
-                    cost += w * (max(0.0, mn - d) + max(0.0, d - mx)) * 20.0
-            elif t == "min_spacing":
-                refs = expand_refs(self.board, lc["refs"])
-                g = float(lc["min_gap_mil"])
-                for i, a in enumerate(refs):
-                    for b in refs[i + 1:]:
-                        if self.board.comps[a].layer != self.board.comps[b].layer:
-                            continue
-                        gap = bbox_gap(self.board.comps[a].bbox_at(positions[a]), self.board.comps[b].bbox_at(positions[b]))
-                        cost += w * max(0.0, g - gap) * 20.0
-        # 轻微位移正则项：同等质量下尽量接近初始布局
+                continue
+            cost += self.soft_item_cost(it, positions, angles)
         disp = sum(math.hypot(positions[r][0] - self.board.initial_centers[r][0],
                               positions[r][1] - self.board.initial_centers[r][1])
                    for r in self.movable_refs)
-        return cost + 0.01 * disp
+        base_wl = cost + self.disp_weight * disp + (self.wirelength_weight * self.net_hpwl(positions, angles) if include_wire else 0.0)
+        if include_wire and (self.mst_weight > 0 or self.cross_penalty > 0):
+            mst_len, cross_n = self.mst_cross_metrics(positions, angles)
+            base_wl += self.mst_weight * mst_len + self.cross_penalty * cross_n
+        return base_wl
+
+
+def _seg_proper_cross(s1: tuple, s2: tuple) -> bool:
+    """两线段严格内部相交（共享端点或共线接触不计，避免同器件相邻飞线误报）。"""
+    x1, y1, x2, y2 = s1
+    x3, y3, x4, y4 = s2
+    if max(x1, x2) < min(x3, x4) - 1e-6 or max(x3, x4) < min(x1, x2) - 1e-6:
+        return False
+    if max(y1, y2) < min(y3, y4) - 1e-6 or max(y3, y4) < min(y1, y2) - 1e-6:
+        return False
+
+    def cross(ox, oy, ax, ay, bx, by):
+        return (ax - ox) * (by - oy) - (ay - oy) * (bx - ox)
+
+    d1 = cross(x1, y1, x2, y2, x3, y3)
+    d2 = cross(x1, y1, x2, y2, x4, y4)
+    if d1 * d2 < -1e-6:
+        d3 = cross(x3, y3, x4, y4, x1, y1)
+        d4 = cross(x3, y3, x4, y4, x2, y2)
+        return d3 * d4 < -1e-6
+    return False
+
+
+class RatsnestTracker:
+    """增量维护 MST 飞线长与异网交叉数，使 SA 单次移动只需重算受影响网络。"""
+
+    def __init__(self, problem: LayoutProblem, positions: dict, angles: dict):
+        self.p = problem
+        self.enabled = bool(problem.mst_nets) and (problem.mst_weight > 0 or problem.cross_penalty > 0)
+        self.net_segs: dict[int, list] = {}
+        self.net_len: dict[int, float] = {}
+        self.mst_sum = 0.0
+        self.cross_sum = 0
+        if self.enabled:
+            for i in range(len(problem.mst_nets)):
+                ln, segs = problem._mst_segments_for(i, positions, angles)
+                self.net_len[i] = ln
+                self.net_segs[i] = segs
+                self.mst_sum += problem.mst_nets[i][1] * ln
+            flat = [s for i in sorted(self.net_segs) for s in self.net_segs[i]]
+            self.cross_sum = self._cross_count(flat, flat, self_cross=True)
+
+    @staticmethod
+    def _cross_count(a_segs: list, b_segs: list, self_cross: bool = False) -> int:
+        n_a, n_b = len(a_segs), len(b_segs)
+        cnt = 0
+        if self_cross:
+            for i in range(n_a):
+                for j in range(i + 1, n_a):
+                    if _seg_proper_cross(a_segs[i], a_segs[j]):
+                        cnt += 1
+        else:
+            for i in range(n_a):
+                ai = a_segs[i]
+                for j in range(n_b):
+                    if _seg_proper_cross(ai, b_segs[j]):
+                        cnt += 1
+        return cnt
+
+    def _local_cross(self, seg_map: dict, changed: set) -> int:
+        chg = [s for i in sorted(changed) for s in seg_map.get(i, [])]
+        rest = [s for i in sorted(seg_map) if i not in changed for s in seg_map[i]]
+        return self._cross_count(chg, chg, True) + self._cross_count(chg, rest, False)
+
+    def propose_delta(self, positions: dict, angles: dict, changed_refs) -> float:
+        if not self.enabled:
+            return 0.0
+        changed = set()
+        for r in changed_refs:
+            changed |= self.p.ref_to_mst.get(r, set())
+        self._pending_changed = changed
+        if not changed:
+            self._pending_segs, self._pending_mst, self._pending_cross = {}, {}, 0.0
+            return 0.0
+        new_segs, new_mst = {}, {}
+        mst_sum = self.mst_sum
+        for i in changed:
+            ln, segs = self.p._mst_segments_for(i, positions, angles)
+            new_segs[i], new_mst[i] = segs, ln
+            mst_sum += self.p.mst_nets[i][1] * ln - self.p.mst_nets[i][1] * self.net_len[i]
+        old_cross = self._local_cross(self.net_segs, changed)
+        merged = dict(self.net_segs)
+        merged.update(new_segs)
+        new_cross_local = self._local_cross(merged, changed)
+        cross_sum = self.cross_sum - old_cross + new_cross_local
+        self._pending_segs, self._pending_mst = new_segs, new_mst
+        self._pending_cross = cross_sum
+        return self.p.mst_weight * (mst_sum - self.mst_sum) + self.p.cross_penalty * (cross_sum - self.cross_sum)
+
+    def commit(self) -> None:
+        if not self.enabled or not getattr(self, "_pending_segs", None):
+            return
+        for i, segs in self._pending_segs.items():
+            self.net_segs[i] = segs
+            self.net_len[i] = self._pending_mst[i]
+        self.mst_sum = sum(self.p.mst_nets[i][1] * self.net_len[i] for i in self.net_len)
+        self.cross_sum = self._pending_cross
+        self._pending_segs, self._pending_mst = {}, {}
+
+    def current_cost(self) -> float:
+        return self.p.mst_weight * self.mst_sum + self.p.cross_penalty * self.cross_sum
+
+
+class SoftCostTracker:
+    """增量维护非硬 B 层软约束与位移代价，与 problem.soft_cost(include_wire=False) 等价。"""
+
+    def __init__(self, problem: LayoutProblem, positions: dict, angles: dict):
+        self.p = problem
+        self.items = [it for it in problem.constraints
+                      if it.get("enforce_layer") == "B" and not constraint_hard(it)]
+        self.costs = [problem.soft_item_cost(it, positions, angles) for it in self.items]
+        self.total = sum(self.costs)
+        self.mov_set = set(problem.movable_refs)
+        self.disp_sum = sum(math.hypot(positions[r][0] - problem.board.initial_centers[r][0],
+                                       positions[r][1] - problem.board.initial_centers[r][1])
+                            for r in self.mov_set)
+        self.dep_map: dict[str, set] = {}
+        self.always: set = set()
+        for idx, it in enumerate(self.items):
+            deps = problem.soft_item_deps(it)
+            if deps is None:
+                self.always.add(idx)
+            else:
+                for r in deps:
+                    self.dep_map.setdefault(r, set()).add(idx)
+        self._cur_positions = {r: list(v) for r, v in positions.items()}
+        self._pending_costs = None
+        self._pending_total = self.total
+        self._pending_disp = self.disp_sum
+
+    def _disp_of(self, r: str, pos: dict) -> float:
+        ic = self.p.board.initial_centers[r]
+        return math.hypot(pos[r][0] - ic[0], pos[r][1] - ic[1])
+
+    def propose_cost(self, positions: dict, angles: dict, changed_refs) -> float:
+        affected = set(self.always)
+        chg_mov = set()
+        for r in changed_refs:
+            affected |= self.dep_map.get(r, set())
+            if r in self.mov_set:
+                chg_mov.add(r)
+        new_costs = {}
+        total = self.total
+        for idx in affected:
+            c = self.p.soft_item_cost(self.items[idx], positions, angles)
+            new_costs[idx] = c
+            total += c - self.costs[idx]
+        disp = self.disp_sum
+        for r in chg_mov:
+            disp += self._disp_of(r, positions) - self._disp_of(r, self._cur_positions)
+        self._pending_costs = new_costs
+        self._pending_total = total
+        self._pending_disp = disp
+        self._pending_disp_refs = chg_mov
+        self._pending_pos = positions
+        return total + self.p.disp_weight * disp
+
+    def current_cost(self) -> float:
+        return self.total + self.p.disp_weight * self.disp_sum
+
+    def commit(self) -> None:
+        if self._pending_costs is None:
+            return
+        for idx, c in self._pending_costs.items():
+            self.costs[idx] = c
+        self.total = self._pending_total
+        self.disp_sum = self._pending_disp
+        for r in self._pending_disp_refs:
+            self._cur_positions[r] = list(self._pending_pos[r])
+        self._pending_costs = None
 
 
 def positions_from_board(board: LayoutBoard, snapshot: dict) -> dict:
@@ -509,7 +1093,7 @@ def positions_from_board(board: LayoutBoard, snapshot: dict) -> dict:
 
 
 def render_svg(board: LayoutBoard, positions: dict, out_path, problem: LayoutProblem | None = None,
-               title: str = "layout", prev_positions: dict | None = None) -> str:
+               title: str = "layout", prev_positions: dict | None = None, angles: dict | None = None) -> str:
     ox0, oy0, ox1, oy1 = board.outline_bbox
     pad_mil = 180.0
     w_mil, h_mil = ox1 - ox0 + 2 * pad_mil, oy1 - oy0 + 2 * pad_mil
@@ -533,8 +1117,8 @@ def render_svg(board: LayoutBoard, positions: dict, out_path, problem: LayoutPro
         lc = it["layout"]
         if lc["type"] == "decoupling_distance":
             for cap in lc["cap_refs"]:
-                cp = board.comps[cap].pads_at(positions[cap], lc["power_net"])
-                ip = board.comps[lc["ic_ref"]].pads_at(positions[lc["ic_ref"]], lc["power_net"])
+                cp = board.comps[cap].pads_at(positions[cap], lc["power_net"], (angles or {}).get(cap))
+                ip = board.comps[lc["ic_ref"]].pads_at(positions[lc["ic_ref"]], lc["power_net"], (angles or {}).get(lc["ic_ref"]))
                 if cp and ip:
                     c0 = min(cp, key=lambda a: min(math.hypot(a[0] - b[0], a[1] - b[1]) for b in ip))
                     p0 = min(ip, key=lambda b: math.hypot(c0[0] - b[0], c0[1] - b[1]))
@@ -542,10 +1126,10 @@ def render_svg(board: LayoutBoard, positions: dict, out_path, problem: LayoutPro
         elif lc["type"] == "loop_perimeter":
             gnet = lc.get("ground_net", "GND")
             for cap in lc["cap_refs"]:
-                iv = board.comps[lc["ic_ref"]].pads_at(positions[lc["ic_ref"]], lc["power_net"])
-                ig = board.comps[lc["ic_ref"]].pads_at(positions[lc["ic_ref"]], gnet)
-                cv = board.comps[cap].pads_at(positions[cap], lc["power_net"])
-                cg = board.comps[cap].pads_at(positions[cap], gnet)
+                iv = board.comps[lc["ic_ref"]].pads_at(positions[lc["ic_ref"]], lc["power_net"], (angles or {}).get(lc["ic_ref"]))
+                ig = board.comps[lc["ic_ref"]].pads_at(positions[lc["ic_ref"]], gnet, (angles or {}).get(lc["ic_ref"]))
+                cv = board.comps[cap].pads_at(positions[cap], lc["power_net"], (angles or {}).get(cap))
+                cg = board.comps[cap].pads_at(positions[cap], gnet, (angles or {}).get(cap))
                 if iv and ig and cv and cg:
                     best = None
                     for a0 in iv:
@@ -563,13 +1147,44 @@ def render_svg(board: LayoutBoard, positions: dict, out_path, problem: LayoutPro
         lines.append(f'<polyline points="{pts_s}" fill="none" stroke="#c084fc" stroke-width="1.8" stroke-dasharray="5,4"/>')
     for c0, p0, d in dec_pairs:
         lines.append(f'<line x1="{sx(c0[0]):.1f}" y1="{sy(c0[1]):.1f}" x2="{sx(p0[0]):.1f}" y2="{sy(p0[1]):.1f}" stroke="#fb923c" stroke-width="1.6"/>')
+    for it in (problem.constraints if problem else []):
+        lc = it["layout"]
+        if lc["type"] == "keepout_zone":
+            kr = keepout_rect(board, lc, positions, angles)
+            lines.append(f'<rect x="{sx(kr[0]):.2f}" y="{sy(kr[3]):.2f}" width="{(kr[2]-kr[0])*scale:.2f}" '
+                         f'height="{(kr[3]-kr[1])*scale:.2f}" fill="none" stroke="#f43f5e" stroke-width="1.4" '
+                         f'stroke-dasharray="6,4"/><text x="{sx(kr[0])+3:.1f}" y="{sy(kr[3])+12:.1f}" '
+                         f'fill="#fda4af" font-size="10">keepout {it["id"]}</text>')
 
     locked_set = set(problem.locked_refs) if problem else set()
     mov_set = set(problem.movable_refs) if problem else set()
+    # 非 GND 小扇出网络飞线提示（淡蓝细线，展示连接聚类效果）
+    if problem is not None:
+        net_by_ref = {}
+        for net, _, pts in problem.hpwl_nets:
+            if len(pts) > 8:
+                continue
+            for ref, _, _ in pts:
+                net_by_ref.setdefault(net, set()).add(ref)
+        drawn = set()
+        for refs in net_by_ref.values():
+            rs = sorted(refs)
+            if len(rs) < 2:
+                continue
+            for i in range(len(rs) - 1):
+                a, b = rs[i], rs[i + 1]
+                key = tuple(sorted((a, b)))
+                if key in drawn:
+                    continue
+                drawn.add(key)
+                pa, pb = positions[a], positions[b]
+                lines.append(f'<line x1="{sx(pa[0]):.1f}" y1="{sy(pa[1]):.1f}" x2="{sx(pb[0]):.1f}" y2="{sy(pb[1]):.1f}" stroke="#60a5fa" stroke-width="0.6" opacity="0.22"/>')
+
     for ref in sorted(board.comps.keys()):
         c = board.comps[ref]
         ctr = positions[ref]
-        bx = c.bbox_at(ctr)
+        ca = angles.get(ref) if angles is not None else None
+        bx = c.bbox_at(ctr, ca)
         rx, ry = sx(bx[0]), sy(bx[3])
         rw, rh = (bx[2] - bx[0]) * scale, (bx[3] - bx[1]) * scale
         if ref in locked_set:
@@ -580,12 +1195,10 @@ def render_svg(board: LayoutBoard, positions: dict, out_path, problem: LayoutPro
             fill, stroke = "#334155", "#64748b"
         dash = ' stroke-dasharray="4,3"' if ref in locked_set else ""
         lines.append(f'<rect x="{rx:.2f}" y="{ry:.2f}" width="{max(rw,1.5):.2f}" height="{max(rh,1.5):.2f}" fill="{fill}" fill-opacity="0.85" stroke="{stroke}" stroke-width="1.2"{dash}/>')
-        # 焊盘（按网络着色小圆点）
-        for p in c.pads:
-            px, py = ctr[0] + p["dx"], ctr[1] + p["dy"]
-            col = "#f87171" if p["net"] not in ("", "GND", "GND1", "GND2") else "#4ade80"
-            if ref in mov_set or p["net"] in ("5V", "3.3V"):
-                lines.append(f'<circle cx="{sx(px):.1f}" cy="{sy(py):.1f}" r="1.6" fill="{col}"/>')
+        for px, py, pnet in c.pad_points_at(ctr, ca):
+            col = "#f87171" if pnet not in ("", "GND", "GND1", "GND2") else "#4ade80"
+            if ref in mov_set or pnet in ("5V", "3.3V", "+5V", "3V3"):
+                lines.append(f'<circle cx="{sx(px):.1f}" cy="{sy(py):.1f}" r="1.4" fill="{col}"/>')
         fs = max(7.0, min(11.0, rw / max(1, len(ref) * 0.65)))
         label_y = ry - 3 if ref not in mov_set else ry + rh + 10
         lines.append(f'<text x="{rx:.1f}" y="{label_y:.1f}" fill="#e2e8f0" font-size="{fs:.1f}">{_esc(ref)}</text>')

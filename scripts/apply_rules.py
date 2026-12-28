@@ -42,6 +42,16 @@ def parse_json(s: str):
         return None
 
 
+LABEL_ONLY_PATHS = {"configurationName"}
+
+
+def is_label_only_diff(d: dict) -> bool:
+    """原生 EDA 在写入自定义规则后会脱离出厂预设，自动把 configurationName 改名为「自定义配置N」。
+    仅豁免纯字符串配置标签变化，任何数值/布尔字段绝不豁免（容差仍固定 1e-9）。"""
+    return (norm_path(str(d.get("path", ""))) in LABEL_ONLY_PATHS
+            and isinstance(d.get("before"), str) and isinstance(d.get("after"), str))
+
+
 def norm_path(p: str) -> str:
     """统一 CLI 声明路径与 diff 路径：去 ruleConfiguration 前缀，[i] -> .i。"""
     if not isinstance(p, str):
@@ -167,7 +177,9 @@ def main():
     evidence["declared_changes"] = declared
     diff_map = {norm_path(d["path"]): d for d in diffs}
     declared_paths = {d["path"] for d in declared}
-    undeclared = [d for d in diffs if norm_path(d["path"]) not in declared_paths]
+    label_only = [d for d in diffs if is_label_only_diff(d)]
+    undeclared = [d for d in diffs if norm_path(d["path"]) not in declared_paths and not is_label_only_diff(d)]
+    evidence["label_only_diffs_recorded"] = label_only
     evidence["undeclared_diffs"] = undeclared
 
     # 更强举证：每个声明改动都必须真的出现在回读 diff 里，且落在容差内的目标值

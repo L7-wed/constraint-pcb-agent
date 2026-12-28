@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate_spec import validate
 import strategy  # noqa: E402
-from apply_rules import norm_path, walk_diff  # noqa: E402
+from apply_rules import norm_path, walk_diff, is_label_only_diff  # noqa: E402
 from compile_plan import DRY_RUN_UNSUPPORTED, DRY_RUN_DEPENDENT  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -141,6 +141,11 @@ def main():
     d = walk_diff({"a": {"b": 0.3}}, {"a": {"b": 0.2999994}})
     results.append(check("strict_diff_detects_float_tail", len(d) == 1 and "b" in d[0]["path"]))
     results.append(check("strict_diff_tolerance", not walk_diff({"a": 1.0}, {"a": 1.0 + 1e-12})))
+    results.append(check("label_only_config_rename_allowed",
+                         is_label_only_diff({"path": "configurationName", "before": "JLCPCB Capability", "after": "自定义配置1"})))
+    results.append(check("label_only_numeric_never_exempt",
+                         not is_label_only_diff({"path": "configurationName", "before": 1, "after": 2})
+                         and not is_label_only_diff({"path": "ruleConfiguration.Track.min", "before": "a", "after": "b"})))
 
     # --- verify_evidence 诚实性：C 类绝不冒充机器通过 ---
     ver = load_json(ROOT / "evidence" / "phase1" / "case1-verification.json")

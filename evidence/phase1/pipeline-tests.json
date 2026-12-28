@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "passed": 438,
+  "passed": 440,
   "failed": 0,
-  "total": 438,
+  "total": 440,
   "results": [
     {
       "name": "rules_domain_files==7",
@@ -2096,6 +2096,16 @@
     },
     {
       "name": "strict_diff_tolerance",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "label_only_config_rename_allowed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "label_only_numeric_never_exempt",
       "pass": true,
       "detail": ""
     },

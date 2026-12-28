@@ -128,6 +128,30 @@ def main() -> int:
         results.append(check("ripup:official_check_pass",
                              bool(gnd and gnd["official_check"].get("exit_code") == 0)))
 
+    # 6b) 通孔焊盘（layer=12 / hole）在顶底双层均为障碍，且可从底层直接起止
+    th_raw = {
+        "outline": {"bbox": {"minX": 0, "minY": 0, "maxX": 400, "maxY": 300},
+                    "points": [[0, 0], [400, 0], [400, 300], [0, 300]]},
+        "rules": {"clearanceMil": 8, "clearanceTrackTrackMil": 8, "trackWidthMil": 10},
+        "components": [
+            {"designator": "H1", "layer": 1, "pads": [
+                {"padNumber": "1", "net": "SIG", "x": 100, "y": 100, "width": 50, "height": 50,
+                 "layer": 12, "hole": ["ROUND", 43.3]}]},
+            {"designator": "S1", "layer": 2, "pads": [
+                {"padNumber": "1", "net": "SIG", "x": 300, "y": 200, "width": 30, "height": 30, "layer": 2}]},
+            {"designator": "O1", "layer": 1, "pads": [
+                {"padNumber": "1", "net": "OTHER", "x": 200, "y": 100, "width": 40, "height": 40}]},
+        ],
+    }
+    thb = Board(th_raw)
+    ok_l1, _ = segment_clear(thb, "OTHER", 1, (50, 100), (150, 100), 10)
+    ok_l2, _ = segment_clear(thb, "OTHER", 2, (50, 100), (150, 100), 10)
+    results.append(check("th_pad:blocks_layer1_and_layer2", (not ok_l1) and (not ok_l2)))
+    th_r = route_pair(thb, {"net": "SIG", "from": "H1.1", "to": "S1.1", "layer": 2,
+                            "widthMil": 10, "allowVias": False, "stepMil": 10, "maxDetourMil": 400})
+    results.append(check("th_pad:th_to_bottom_smd_routes_without_via",
+                         th_r.status == "pass" and len(th_r.vias) == 0 and th_r.layers == [2], th_r.reason))
+
     out = {"ok": all(x["pass"] for x in results),
            "passed": sum(1 for x in results if x["pass"]),
            "failed": sum(1 for x in results if not x["pass"]),

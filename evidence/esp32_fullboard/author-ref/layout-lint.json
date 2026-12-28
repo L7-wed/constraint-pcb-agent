@@ -1,0 +1,267 @@
+{
+  "report": {
+    "ok": true,
+    "incomplete": false,
+    "coverage": {
+      "complete": true,
+      "componentsInventoryKnown": true,
+      "padsInventoryKnown": true,
+      "componentCount": 37,
+      "totalPads": 182,
+      "knownGeometryPads": 182,
+      "unsupportedGeometryPads": 0,
+      "unknownGeometryPads": 0,
+      "legacyGeometryPads": 0
+    },
+    "score": 0,
+    "verdict": "very-hard",
+    "componentCount": 37,
+    "minGapMil": 6,
+    "overlaps": null,
+    "outsideOutline": null,
+    "tightSpacing": null,
+    "silk": [
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "H5",
+        "primitives": [
+          "e431"
+        ],
+        "message": "silk text GND overlaps pad H5.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 4914,
+          "y": -3938.5
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "H4",
+        "primitives": [
+          "e433"
+        ],
+        "message": "silk text GND overlaps pad H4.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 3214,
+          "y": -3938.5
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1",
+        "primitives": [
+          "e464"
+        ],
+        "message": "silk text 330 overlaps pad U1.24 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 4289,
+          "y": -3493.1
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "C2",
+        "primitives": [
+          "e475"
+        ],
+        "message": "silk text 5K overlaps pad C2.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 4296.4,
+          "y": -3938.5
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1001",
+        "primitives": [
+          "e481"
+        ],
+        "message": "silk text CH340C overlaps pad U1001.11 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 3981,
+          "y": -3913.5
+        }
+      }
+    ],
+    "sides": {
+      "top": 37
+    },
+    "signalNets": 46,
+    "ratsnestLenMil": 26579.42,
+    "crossingCount": 27,
+    "crossings": [
+      {
+        "netA": "CLK",
+        "netB": "IO0",
+        "x": 4337.96,
+        "y": -3611.71
+      },
+      {
+        "netA": "CMD",
+        "netB": "EN",
+        "x": 4037.49,
+        "y": -3493.82
+      },
+      {
+        "netA": "CMD",
+        "netB": "UART_RX",
+        "x": 3880.2,
+        "y": -3568.76
+      },
+      {
+        "netA": "CMD",
+        "netB": "UART_TX",
+        "x": 3919.92,
+        "y": -3549.83
+      },
+      {
+        "netA": "EN",
+        "netB": "IO13",
+        "x": 3661.24,
+        "y": -2902.89
+      },
+      {
+        "netA": "EN",
+        "netB": "UART_RX",
+        "x": 4004.91,
+        "y": -3433.23
+      },
+      {
+        "netA": "EN",
+        "netB": "UART_TX",
+        "x": 4008.65,
+        "y": -3440.18
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO15",
+        "x": 4370.04,
+        "y": -3540.74
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO2",
+        "x": 4380.16,
+        "y": -3518.35
+      },
+      {
+        "netA": "IO0",
+        "netB": "SDI",
+        "x": 4361.04,
+        "y": -3560.65
+      },
+      {
+        "netA": "IO0",
+        "netB": "SDO",
+        "x": 4349.22,
+        "y": -3586.79
+      },
+      {
+        "netA": "IO13",
+        "netB": "S_VN",
+        "x": 3694.77,
+        "y": -2989.79
+      },
+      {
+        "netA": "IO13",
+        "netB": "S_VP",
+        "x": 3678.24,
+        "y": -2946.94
+      },
+      {
+        "netA": "IO22",
+        "netB": "UART_RX",
+        "x": 4488.61,
+        "y": -2911.45
+      },
+      {
+        "netA": "IO22",
+        "netB": "UART_RX",
+        "x": 4761.04,
+        "y": -3017.82
+      },
+      {
+        "netA": "IO22",
+        "netB": "UART_TX",
+        "x": 4451.01,
+        "y": -2896.77
+      },
+      {
+        "netA": "IO23",
+        "netB": "UART_RX",
+        "x": 4522.15,
+        "y": -2876.84
+      },
+      {
+        "netA": "IO23",
+        "netB": "UART_RX",
+        "x": 4738.31,
+        "y": -2966.02
+      },
+      {
+        "netA": "IO23",
+        "netB": "UART_TX",
+        "x": 4482.79,
+        "y": -2860.6
+      },
+      {
+        "netA": "IO23",
+        "netB": "UART_TX",
+        "x": 4779.57,
+        "y": -2983.04
+      },
+      {
+        "netA": "Q1002_1",
+        "netB": "U1001_14",
+        "x": 4103.17,
+        "y": -3835.39
+      },
+      {
+        "netA": "SD3",
+        "netB": "UART_RX",
+        "x": 3922.57,
+        "y": -3522.7
+      },
+      {
+        "netA": "SD3",
+        "netB": "UART_TX",
+        "x": 3952.76,
+        "y": -3509.25
+      },
+      {
+        "netA": "U1001_13",
+        "netB": "U1001_14",
+        "x": 4084.63,
+        "y": -3800.22
+      },
+      {
+        "netA": "UART_RX",
+        "netB": "UART_TX",
+        "x": 4609.65,
+        "y": -2786.55
+      },
+      {
+        "netA": "UART_RX",
+        "netB": "UART_TX",
+        "x": 4710.97,
+        "y": -2903.71
+      },
+      {
+        "netA": "UART_RX",
+        "netB": "UART_TX",
+        "x": 4082.65,
+        "y": -3348.75
+      }
+    ],
+    "summary": "score 0/100 (very-hard): 37 comps, 0 short, 0 overlap, 0 off-board, 0 tight; 46 signal nets, ratsnest 26579mil, 27 crossings"
+  }
+}

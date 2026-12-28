@@ -1,6 +1,6 @@
 {
-  "passed": 29,
-  "total": 29,
+  "passed": 73,
+  "total": 73,
   "all_pass": true,
   "results": [
     {
@@ -111,7 +111,7 @@
     {
       "name": "optimizer_congested_all_pass",
       "pass": true,
-      "detail": "{'B_layer_constraints': 1, 'B_layer_satisfied': 1, 'B_layer_violated': 0, 'B_layer_pass_rate_pct': 100.0, 'C_layer_count': 0, 'hard_feasible': True, 'hard_violations': [], 'hard_violation_count': 0, 'decoupling_mean_distance_mil': 82.69, 'decoupling_max_distance_mil': 83.151, 'loop_mean_perimeter_mil': None, 'loop_max_perimeter_mil': None, 'edge_mean_distance_mil': None, 'min_bbox_gap_mil': 12.053, 'overlap_pairs': 0, 'off_board_count': 0}"
+      "detail": "{'B_layer_constraints': 1, 'B_layer_satisfied': 1, 'B_layer_violated': 0, 'B_layer_pass_rate_pct': 100.0, 'C_layer_count': 0, 'hard_feasible': True, 'hard_violations': [], 'hard_violation_count': 0, 'decoupling_mean_distance_mil': 82.773, 'decoupling_max_distance_mil': 83.257, 'loop_mean_perimeter_mil': None, 'loop_max_perimeter_mil': None, 'edge_mean_distance_mil': None, 'min_bbox_gap_mil': 12.063, 'overlap_pairs': 0, 'off_board_count': 0, 'net_hpwl_mil': 257.167, 'mst_len_mil': None, 'mst_crossings': None, 'rotated_movable_count': 0}"
     },
     {
       "name": "optimizer_locked_never_moved",
@@ -145,6 +145,226 @@
     },
     {
       "name": "restore_rotates_before_center",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rotationAngles_45deg_blocks",
+      "pass": true,
+      "detail": "layoutOptions.rotationAngles 必须为 [0,360) 内 90 的倍数组成的非空数组"
+    },
+    {
+      "name": "rotationAngles_bool_blocks",
+      "pass": true,
+      "detail": "layoutOptions.rotationAngles 必须为 [0,360) 内 90 的倍数组成的非空数组"
+    },
+    {
+      "name": "rotationByRef_360_blocks",
+      "pass": true,
+      "detail": "layoutOptions.rotationByRef.C4 角度列表非法（须为 [0,360) 内 90 的倍数）"
+    },
+    {
+      "name": "wirelengthWeight_negative_blocks",
+      "pass": true,
+      "detail": "layoutOptions.wirelengthWeight 必须为 >=0 的有限数值"
+    },
+    {
+      "name": "wirelengthWeight_bool_blocks",
+      "pass": true,
+      "detail": "layoutOptions.wirelengthWeight 必须为 >=0 的有限数值"
+    },
+    {
+      "name": "fixedRotationRefs_str_blocks",
+      "pass": true,
+      "detail": "layoutOptions.fixedRotationRefs 必须为字符串数组"
+    },
+    {
+      "name": "rot90_pad_offset_ccw_exact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rot90_swaps_non_square_size",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rotation_allowed_for_C1_fixed_for_U9",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "box_bounds_swaps_width_at_90",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "move_is_legal_angle_param",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rot_optimizer_deterministic_and_legal",
+      "pass": true,
+      "detail": "ang={'U9': 0, 'C1': 270.0}"
+    },
+    {
+      "name": "hpwl_smaller_when_connected_parts_closer",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "apply_rotation_only_target_executes_and_verifies",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "layout_proximity_missing_net_blocks",
+      "pass": true,
+      "detail": "constraints[0] [C-LAY-001] proximity_distance 缺少 net"
+    },
+    {
+      "name": "layout_keepout_zero_depth_blocks",
+      "pass": true,
+      "detail": "constraints[0] [C-LAY-001] keepout_zone depth_mil 必须 >0"
+    },
+    {
+      "name": "layout_board_edge_below_minus100_blocks",
+      "pass": true,
+      "detail": "constraints[6] [C-LAY-007] board_edge min_distance_mil 必须 >=-100（负值仅用于插接件外壳微凸出板框）"
+    },
+    {
+      "name": "proximity_far_violated_and_soft_not_hard",
+      "pass": true,
+      "detail": "594.643"
+    },
+    {
+      "name": "proximity_near_satisfied",
+      "pass": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "keepout_hard_detects_intrusion_and_move_illegal",
+      "pass": true,
+      "detail": "['hard_constraint:C-KOZ-001']"
+    },
+    {
+      "name": "keepout_anchor_move_sweeping_other_part_blocked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "keepout_optimizer_legalizes_from_intrusion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "negative_board_edge_overhang_bounds_and_violations",
+      "pass": true,
+      "detail": "(-80.0, 895.0, 880.0, 980.0)"
+    },
+    {
+      "name": "seg_proper_cross_strict_geometry",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mst_crossing_penalty_drives_rotation_flip",
+      "pass": true,
+      "detail": "{'init': (180.0, (1695.1696080333672, 2)), 'opt': (0.0, (1601.9987515600628, 0))}"
+    },
+    {
+      "name": "grid_snap_preserves_hard_feasibility",
+      "pass": true,
+      "detail": "{'J1': [100.0, 500.0], 'H1': [500.0, 500.0], 'J2': [900.0, 500.0]}"
+    },
+    {
+      "name": "ratsnest_tracker_incremental_exact_with_rollback",
+      "pass": true,
+      "detail": "1.8189894035458565e-12"
+    },
+    {
+      "name": "layoutOptions_swapMoveRate_above_half_rejected",
+      "pass": true,
+      "detail": "layoutOptions.swapMoveRate 必须为 [0, 0.5] 区间内的数值"
+    },
+    {
+      "name": "layoutOptions_saEndTemp_gt_start_rejected",
+      "pass": true,
+      "detail": "layoutOptions.saEndTemp 不能大于 saStartTemp"
+    },
+    {
+      "name": "layoutOptions_negative_crossingPenalty_rejected",
+      "pass": true,
+      "detail": "layoutOptions.crossingPenalty 必须为 >=0 的有限数值"
+    },
+    {
+      "name": "layoutOptions_mst_crossing_valid_accepted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ic_refs_picks_nearest_among_multiple_ics",
+      "pass": true,
+      "detail": "nearest=80.0 U8=80.0 U9=420.0"
+    },
+    {
+      "name": "decoupling_ic_refs_valid_accepted",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "soft_cost_tracker_incremental_exact_with_rollback",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "pad_level_mst_uses_individual_pad_nodes",
+      "pass": true,
+      "detail": "nodes=3 expected=3"
+    },
+    {
+      "name": "origin_grid_polish_grid_aligned_and_hard_legal",
+      "pass": true,
+      "detail": "off_grid_bad=0 hv=[]"
+    },
+    {
+      "name": "legalize_warm_start_preserves_input_positions",
+      "pass": true,
+      "detail": "ok=True max_shift=0.0"
+    },
+    {
+      "name": "layoutOptions_pushMoveRate_above_half_rejected",
+      "pass": true,
+      "detail": "layoutOptions.pushMoveRate 必须为 [0, 0.5] 区间内的数值"
+    },
+    {
+      "name": "layoutOptions_pushMaxBlockers_zero_or_bool_rejected",
+      "pass": true,
+      "detail": "layoutOptions.pushMaxBlockers 必须为 [1,30] 内整数"
+    },
+    {
+      "name": "layoutOptions_topologyInit_non_bool_rejected",
+      "pass": true,
+      "detail": "layoutOptions.topologyInit 必须为布尔值"
+    },
+    {
+      "name": "layoutOptions_padLevelMst_non_bool_rejected",
+      "pass": true,
+      "detail": "layoutOptions.padLevelMst 必须为布尔值"
+    },
+    {
+      "name": "layoutOptions_originGridSnap_non_bool_rejected",
+      "pass": true,
+      "detail": "layoutOptions.originGridSnap 必须为布尔值"
+    },
+    {
+      "name": "decoupling_ic_refs_bad_type_rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "move_is_legal_consistent_with_outline_hard_violations",
       "pass": true,
       "detail": ""
     }

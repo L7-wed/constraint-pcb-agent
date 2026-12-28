@@ -26,7 +26,8 @@ ALLOWED_CMD = {
     "pcb config clearance", "pcb config track", "pcb config via",
     "pcb config bind", "pcb net-class create",
 }
-LAYOUT_TYPES = {"decoupling_distance", "loop_perimeter", "board_edge", "min_spacing"}
+LAYOUT_TYPES = {"decoupling_distance", "loop_perimeter", "board_edge", "min_spacing",
+                "proximity_distance", "keepout_zone"}
 EDGES = {"left", "right", "top", "bottom"}
 
 
@@ -62,6 +63,8 @@ def validate_layout(lc, tag: str) -> list:
             errs.append(f"{tag} decoupling_distance max_distance_mil 必须 >0")
         if lc.get("measure", "pad") not in ("pad", "center"):
             errs.append(f"{tag} decoupling_distance measure 仅允许 pad|center")
+        if "ic_refs" in lc and not _is_str_list(lc["ic_refs"]):
+            errs.append(f"{tag} {ltype} ic_refs 若提供必须为非空字符串数组")
     elif ltype == "loop_perimeter":
         if not _is_str_list(lc.get("cap_refs")):
             errs.append(f"{tag} loop_perimeter 需要非空字符串数组 cap_refs")
@@ -73,6 +76,8 @@ def validate_layout(lc, tag: str) -> list:
             errs.append(f"{tag} loop_perimeter ground_net 必须为非空字符串")
         if not _is_num(lc.get("max_perimeter_mil")) or lc["max_perimeter_mil"] <= 0:
             errs.append(f"{tag} loop_perimeter max_perimeter_mil 必须 >0")
+        if "ic_refs" in lc and not _is_str_list(lc["ic_refs"]):
+            errs.append(f"{tag} loop_perimeter ic_refs 若提供必须为非空字符串数组")
     elif ltype == "board_edge":
         if not _is_str_list(lc.get("refs")):
             errs.append(f"{tag} board_edge 需要非空字符串数组 refs")
@@ -81,8 +86,8 @@ def validate_layout(lc, tag: str) -> list:
         if not _is_num(lc.get("max_distance_mil")) or lc["max_distance_mil"] <= 0:
             errs.append(f"{tag} board_edge max_distance_mil 必须 >0")
         if "min_distance_mil" in lc:
-            if not _is_num(lc["min_distance_mil"]) or lc["min_distance_mil"] < 0:
-                errs.append(f"{tag} board_edge min_distance_mil 必须 >=0")
+            if not _is_num(lc["min_distance_mil"]) or lc["min_distance_mil"] < -100:
+                errs.append(f"{tag} board_edge min_distance_mil 必须 >=-100（负值仅用于插接件外壳微凸出板框）")
             elif _is_num(lc.get("max_distance_mil")) and lc["min_distance_mil"] > lc["max_distance_mil"]:
                 errs.append(f"{tag} board_edge min_distance_mil 不得大于 max_distance_mil")
     elif ltype == "min_spacing":
@@ -90,6 +95,28 @@ def validate_layout(lc, tag: str) -> list:
             errs.append(f"{tag} min_spacing 需要非空字符串数组 refs（['*'] 表示全部）")
         if not _is_num(lc.get("min_gap_mil")) or lc["min_gap_mil"] < 0:
             errs.append(f"{tag} min_spacing min_gap_mil 必须 >=0")
+    elif ltype == "proximity_distance":
+        if not _is_str_list(lc.get("refs")):
+            errs.append(f"{tag} proximity_distance 需要非空字符串数组 refs")
+        if not isinstance(lc.get("target_ref"), str) or not lc["target_ref"]:
+            errs.append(f"{tag} proximity_distance 缺少 target_ref")
+        if not isinstance(lc.get("net"), str) or not lc["net"]:
+            errs.append(f"{tag} proximity_distance 缺少 net")
+        if not _is_num(lc.get("max_distance_mil")) or lc["max_distance_mil"] <= 0:
+            errs.append(f"{tag} proximity_distance max_distance_mil 必须 >0")
+        if lc.get("measure", "pad") not in ("pad", "center"):
+            errs.append(f"{tag} proximity_distance measure 仅允许 pad|center")
+    elif ltype == "keepout_zone":
+        if not isinstance(lc.get("anchor_ref"), str) or not lc["anchor_ref"]:
+            errs.append(f"{tag} keepout_zone 缺少 anchor_ref")
+        if lc.get("edge") not in EDGES:
+            errs.append(f"{tag} keepout_zone edge 必须为 left|right|top|bottom")
+        if not _is_num(lc.get("depth_mil")) or lc["depth_mil"] <= 0:
+            errs.append(f"{tag} keepout_zone depth_mil 必须 >0")
+        if "side_margin_mil" in lc and (not _is_num(lc["side_margin_mil"]) or lc["side_margin_mil"] < 0):
+            errs.append(f"{tag} keepout_zone side_margin_mil 必须 >=0")
+        if not _is_str_list(lc.get("refs")):
+            errs.append(f"{tag} keepout_zone 需要非空字符串数组 refs（['*'] 表示除 anchor_ref 外全部）")
     return errs
 
 
@@ -200,6 +227,49 @@ def validate(spec: dict) -> dict:
             for ik in ("seed", "iterations"):
                 if ik in lo and (not isinstance(lo[ik], int) or isinstance(lo[ik], bool) or (ik == "iterations" and lo[ik] < 1)):
                     errors.append(f"layoutOptions.{ik} 必须为合法整数")
+
+            def _valid_angles(v):
+                return (isinstance(v, list) and bool(v)
+                        and all(_is_num(a) and 0 <= a < 360 and abs((a % 90.0)) < 1e-6 for a in v))
+
+            if "rotationAngles" in lo and not _valid_angles(lo["rotationAngles"]):
+                errors.append("layoutOptions.rotationAngles 必须为 [0,360) 内 90 的倍数组成的非空数组")
+            if "rotationByRef" in lo:
+                if not isinstance(lo["rotationByRef"], dict):
+                    errors.append("layoutOptions.rotationByRef 必须为对象")
+                else:
+                    for rk, rv in lo["rotationByRef"].items():
+                        if not isinstance(rk, str) or not rk or not _valid_angles(rv):
+                            errors.append(f"layoutOptions.rotationByRef.{rk} 角度列表非法（须为 [0,360) 内 90 的倍数）")
+            if "fixedRotationRefs" in lo and not isinstance(lo["fixedRotationRefs"], list):
+                errors.append("layoutOptions.fixedRotationRefs 必须为字符串数组")
+            for wk in ("wirelengthWeight", "displacementWeight", "mstWeight", "crossingPenalty", "gridSnapMil"):
+                if wk in lo and (not _is_num(lo[wk]) or lo[wk] < 0):
+                    errors.append(f"layoutOptions.{wk} 必须为 >=0 的有限数值")
+            for tk in ("saStartTemp", "saEndTemp"):
+                if tk in lo and (not _is_num(lo[tk]) or lo[tk] <= 0):
+                    errors.append(f"layoutOptions.{tk} 必须为 >0 的有限数值")
+            if _is_num(lo.get("saStartTemp")) and _is_num(lo.get("saEndTemp")) and lo["saEndTemp"] > lo["saStartTemp"]:
+                errors.append("layoutOptions.saEndTemp 不能大于 saStartTemp")
+            if "greedySwapPasses" in lo and (not isinstance(lo["greedySwapPasses"], int) or isinstance(lo["greedySwapPasses"], bool) or not (0 <= lo["greedySwapPasses"] <= 10)):
+                errors.append("layoutOptions.greedySwapPasses 必须为 [0,10] 内整数")
+            for pk, pmax in (("swapMoveRate", 0.5), ("focusBias", 1.0), ("neighborJumpRate", 0.5), ("pushMoveRate", 0.5)):
+                if pk in lo and (not _is_num(lo[pk]) or not (0 <= lo[pk] <= pmax)):
+                    errors.append(f"layoutOptions.{pk} 必须为 [0, {pmax}] 区间内的数值")
+            if "pushMaxBlockers" in lo and (not isinstance(lo["pushMaxBlockers"], int) or isinstance(lo["pushMaxBlockers"], bool) or not (1 <= lo["pushMaxBlockers"] <= 30)):
+                errors.append("layoutOptions.pushMaxBlockers 必须为 [1,30] 内整数")
+            for bk in ("adaptiveFocus", "topologyInit", "padLevelMst", "originGridSnap"):
+                if bk in lo and not isinstance(lo[bk], bool):
+                    errors.append(f"layoutOptions.{bk} 必须为布尔值")
+            if "netWeights" in lo:
+                if not isinstance(lo["netWeights"], dict):
+                    errors.append("layoutOptions.netWeights 必须为对象")
+                else:
+                    for nk, nv in lo["netWeights"].items():
+                        if not isinstance(nk, str) or not nk or not _is_num(nv) or nv < 0:
+                            errors.append(f"layoutOptions.netWeights.{nk} 必须为 >=0 的有限数值")
+            if "excludeNetsFromWirelength" in lo and not isinstance(lo["excludeNetsFromWirelength"], list):
+                errors.append("layoutOptions.excludeNetsFromWirelength 必须为字符串数组")
 
     return {"ok": not errors, "errors": errors, "warnings": warnings, "stats": stats}
 

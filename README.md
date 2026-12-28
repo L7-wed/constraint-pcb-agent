@@ -91,7 +91,7 @@ python3 scripts/verify_evidence.py --spec cases/case1_mcu_min/constraints.json \
 # 规则库完整性与索引生成（127 条 / 7 域）
 python3 scripts/check_rules.py --write-index
 
-# 离线自检：流水线（438 项）+ 布线求解器（32 项）+ 布局约束与优化器（29 项）
+# 离线自检：流水线（440 项）+ 布线求解器（34 项）+ 布局约束与优化器（73 项）
 python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
 python3 scripts/test_solver.py --out evidence/solver/solver-tests.json
 python3 scripts/test_layout.py --out evidence/layout/layout-tests.json
@@ -124,16 +124,26 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 | 写回与连通 | `net-path` 对 GND（U1.3→U2.3）与 VIN（U1.1→U2.1）均 PASS |
 | DRC 收敛 | 写回前 5 项违规（4× Connection Error + 1× Netlist Error）→ 写回后 1 项（仅 Netlist Error），**4 个断连违规全部消除** |
 | 逐条举证 | 8 条约束：3 `machine_verified`、4 `machine_measured`、1 `human_review_required`、0 `evidence_missing`；P0 机器证据率 83.33% |
-| 离线自检 | 438 项流水线断言 + 32 项求解器断言 + 29 项布局约束/优化/写回保护断言全通过，含负例阻断测试 |
+| 离线自检 | 440 项流水线断言 + 34 项求解器断言 + 73 项布局约束/优化/写回保护断言全通过，含负例阻断测试 |
 
 > 剩余 1 项 Netlist Error 来自测试夹具直接在 PCB 上加器件、未同步原理图，属夹具局限，如实保留不做掩盖。
 
 ## B4 子集约束驱动自动布局最小验证（2026-12-28 实测）
 
-- **规范表扩展**：约束条目新增 `kind: "layout"` 与 `layout` 对象（类型 `decoupling_distance` / `loop_perimeter` / `board_edge` / `min_spacing`），仅允许 B/C 层、禁止 `eda_action`，字段与阈值合法性由 `validate_spec.py` 与 `constraint_spec.schema.json` 双重约束。
-- **离线优化器**：`scripts/layout_opt.py`（纯标准库，0.9 s 级）在 `pcb dump` 快照上做硬约束合法化（锁定/非子集器件不动、板框与 bbox 净距、硬板边窗口）+ 确定性种子软约束局部搜索，输出 `placement.json`（bbox 中心平移语义）、`placement.svg` 预览与逐条满足报告。
+- **规范表扩展**：约束条目新增 `kind: "layout"` 与 `layout` 对象（6 类：`decoupling_distance` / `loop_perimeter` / `board_edge` / `min_spacing` / `proximity_distance` / `keepout_zone`），仅允许 B/C 层、禁止 `eda_action`，字段与阈值合法性由 `validate_spec.py` 与 `constraint_spec.schema.json` 双重约束。其中 `board_edge` 支持 `min_distance_mil >= -100`（插接外壳微凸出板框平齐），`proximity_distance` 量化保险丝/ESD 到被保护端口的距离，`keepout_zone` 建模插拔通道等锚定跟随式禁布矩形。
+- **离线优化器**：`scripts/layout_opt.py`（纯标准库，60k 迭代在 37 器件整板约 5 s）在 `pcb dump` 快照上做硬约束合法化（锁定/非子集器件位置与角度不动、板框与 bbox 净距、硬板边窗口、硬禁布区清空）+ 模拟退火软约束搜索（支持 90° 整数倍旋转 `rotationAngles`/`rotationByRef`/`fixedRotationRefs` 与非 GND 网络 HPWL 线长目标），输出 `placement.json`（bbox 中心平移+旋转语义）、`placement.svg` 预览与逐条满足报告。
 - **安全与写回**：实验前用 `project export-source` 备份 `.epro2`（已 `.gitignore` 排除）并导入**独立副本工程**执行全部在线基线与写回，原 B4 工程实验后只读复核 60/60 器件与 820 走线零变化；`apply_layout.py` 分步 `modify --center` → `pcb lock` → `save` → `doc reload`，写前实时检查 `locked=true` 拒绝移动，写后回读位置并跑 `layout-lint` / `layout-score` / `pcb check` / `drc`。
 - **B4 子集实测结果**（详见 `evidence/layout/REPORT.md`）：8 条 B 类布局约束满足率从初始 25%（官方 `place-constrained` 25%、`auto-place` 12.5%）提升到 **100%**；去耦平均距离 **3423.2 → 125.0 mil**，回路平均周长 **6963.0 → 705.4 mil**，CN3 右侧板边距保持 **100.788 mil**（窗口 60–130）；锁定器件与 50 个非子集器件零位移、零重叠；官方 `layout-score` 的 `protection` 维度 **5.9 → 23.2**、总分 **55.5 → 58.5**，`layout-lint` 重叠为 0（`auto-place` 为 7 处重叠 / `verdict=short`）。已布线板上因只移器件不重布旧走线导致的 DRC 增量（12→27，对比 `auto-place` 12→246）已在报告中如实分析。
+
+## ESP32 整板自动布局改进实测（2026-12-28，对照作者参考板）
+
+- **针对反馈的根因修复**：旧版把 H1/H2 旋转锁死为 `[90]` 且仅用 HPWL 线长目标，导致排针姿态未反转、飞线交叉 276 条（官方 `layout-score` 71.0）。现放开 `H1/H2` 为 `[90, 270]`，引入 `padLevelMst`（与官方 `layout-lint` 完全一致的 46 条信号网、排除 `GND/3V3/+5V/UVCC`、逐焊盘节点 MST 线长与异网交叉口径，离线复算与官方在四块板上逐位相等），优化器自主选择 **H1=270°、H2=270°**（与作者板 `-90°` 等价）。
+- **新能力与参数**：`decoupling_distance`/`loop_perimeter` 支持 `ic_refs`（多候选 IC 取最近距离，贴合官方去耦评分口径）；`layoutOptions` 新增 `pushMoveRate`/`pushMaxBlockers`（推挤非锚点邻居的成组移动）、`topologyInit`（拓扑引导初始落位）、`padLevelMst`、`originGridSnap`（器件原点 5 mil 网格代价精修）。`ic_refs` 与新增 `layoutOptions` 字段均通过 schema 与 `validate_spec.py` 严格校验，并由 73 项布局自检（含增量跟踪回滚、网格对齐、暖启动保持、板框线宽缝隙带一致性）覆盖。
+- **真机官方工具实测**（PCB1 沙盒 `save` + `doc reload` 后，作者板全程只读）：
+  - 单次冷启动（仓库 `cases/case_esp32_fullboard/constraints.json` 直接跑 CLI，seed 559）：官方 `layout-score` **84.6（good）**、交叉 29、飞线长 **25,254.16 mil**（短于作者 26,579.42）、F1001→USB `UVCC` 199.8 mil、DRC `Clearance Error=0`。
+  - 三阶段精修最终版（PCB1 当前已保存状态）：官方 `layout-score` **96.0（excellent）**（作者 **81.7 good**），partition 100（作者 40）、protection 89.1（作者 78.6）、tidy 77.3（作者 54.4）、routable 94.2（作者 83.4），交叉 **12**（作者 27、旧 v2 276），`layout-lint` 0 重叠 / 0 出界，DRC `Clearance Error=0`（未布线板剩余 168 条 Connection Error 与 1 条已知夹具 Netlist Error）。
+  - 已知弱项与边界（未隐藏）：飞线总长 27,162.45 mil 比作者略长 2.2%；C1 在 15 mil bbox 间距下距 U1 几何下限约 115 mil（作者同为 115.6 mil），官方 100 mil 去耦口径下 `decapSubscore=78.1`；96.0 为三阶段退火接力精修而非单次冷启动；全板原生 `autoroute` 在该 `add-component` 工程上超时，本轮 PCB1 保持干净的未布线状态。
+  - 完整证据、对比图、三阶段配置与复现命令见 `evidence/esp32_fullboard/SUMMARY.md`。
 
 ## 目录与证据索引
 
@@ -143,9 +153,10 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 | `schema/constraint_spec.schema.json` | 规范表数据契约 |
 | `rules/` | 七域普遍性规则库 127 条，每条带出处与适用条件；`rules/README.md` 为结构说明，`rules/INDEX.md` 为全量速查表，`rules/sources.json` 为资料总表 |
 | `scripts/` | 规则库校验、校验（含 layout 硬门禁）、编译、策略、自研布线求解器、对比、布线写回、布局优化/测量/写回与实验、自检、一键运行共 20 个脚本 |
-| `evidence/solver/` | 自研求解器实测报告、官方双向复验、双层换孔与真机写回、多网冲突 rip-up 收敛举证与 32 项自检 |
-| `evidence/layout/` | 布局最小验证报告、四臂对比 `comparison.json`、备份 SHA256、各臂官方 lint/score/check/DRC 原始证据、SVG 预览与 29 项自检 |
-| `cases/` | 4 个可运行案例目录（case1–3 布线规范表案例 + `case_b4_layout` B4 布局子集规范表） |
+| `evidence/solver/` | 自研求解器实测报告、官方双向复验、双层换孔与真机写回、多网冲突 rip-up 收敛举证与 34 项自检 |
+| `evidence/layout/` | 布局最小验证报告、四臂对比 `comparison.json`、备份 SHA256、各臂官方 lint/score/check/DRC 原始证据、SVG 预览与 73 项自检 |
+| `evidence/esp32_fullboard/` | ESP32 整板对照作者参考板的改进实测报告、四联对比图、单次冷启动与三阶段精修各阶段配置、PCB1 保存重开后的官方 lint/score/check/DRC 原始 JSON |
+| `cases/` | 5 个可运行案例目录（case1–3 布线规范表案例、`case_b4_layout` B4 布局子集规范表、`case_esp32_fullboard` ESP32 整板布局+布线规范表） |
 | `evidence/phase0/` | 第 0 阶段真机能力验证与 `REPORT.md` |
 | `evidence/phase1/` | 案例 1 在线实测完整举证（规则注入、策略、求解、写回、DRC 收敛、逐条举证） |
 | `evidence/<case>/` | 三案例离线复现报告与求解证据 |
@@ -160,7 +171,7 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 - 双层换孔路径已完成真机写回与基线恢复举证（5 段 track + 2 个焊盘外过孔、原生 DRC 零新增违规，见 `evidence/solver/live/REPORT.md`）；但多层路径下原生 `pcb net-path` 只证明单层连通，改用保存重载回读 + 原生 DRC + 自研独立几何复验组合举证。
 - 交互式智能布线（推挤、避让、差分布线、蛇形等长、扇出）无开放 `eda.*` API。
 - 受控阻抗不能从平台数据推导，需外部阻抗计算（嘉立创阻抗计算器 / IPC-2152 载流用 Saturn PCB Toolkit）并实板验证。
-- 布局最小验证首版仅做平移（不改 rotation），未把已布铜线作为移动避障；在已布线板上移动器件而不重布线会产生 DRC 增量，布局后需接布线阶段闭环。
+- 布局优化器支持平移与 90° 整数倍旋转（含硬禁布区、插接外壳微凸出），但未把已布铜线作为移动避障；在已布线板上移动器件而不重布线会产生 DRC 增量，整板流程应在未布线 PCB 上先布局再布线（见 `evidence/esp32_fullboard/`）。
 - C 类约束只能人工复核，项目明确不冒充机器通过。
 - 本项目为辅助设计工具，生成的工程需人工复核签核后才具备打样条件。
 

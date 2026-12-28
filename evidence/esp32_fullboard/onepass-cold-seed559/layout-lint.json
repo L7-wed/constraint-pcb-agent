@@ -1,0 +1,559 @@
+{
+  "report": {
+    "ok": true,
+    "incomplete": false,
+    "coverage": {
+      "complete": true,
+      "componentsInventoryKnown": true,
+      "padsInventoryKnown": true,
+      "componentCount": 37,
+      "totalPads": 180,
+      "knownGeometryPads": 180,
+      "unsupportedGeometryPads": 0,
+      "unknownGeometryPads": 0,
+      "legacyGeometryPads": 0
+    },
+    "score": 0,
+    "verdict": "very-hard",
+    "componentCount": 37,
+    "minGapMil": 5.98,
+    "overlaps": null,
+    "outsideOutline": null,
+    "tightSpacing": null,
+    "silk": [
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "C1001",
+        "primitives": [
+          "0d2b11192a7e13dee18"
+        ],
+        "message": "silk text Designator \"C1001\" overlaps pad C1001.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1072.4,
+          "y": 140
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "C1005",
+        "primitives": [
+          "8b9398d7449633abe18"
+        ],
+        "message": "silk text Designator \"C1002\" overlaps pad C1005.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 535,
+          "y": 587.6
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1002",
+        "primitives": [
+          "d025a82b2efaf857e20"
+        ],
+        "message": "silk text Designator \"C1004\" overlaps pad U1002.3 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 287.5,
+          "y": 245.5
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "USB1001",
+        "primitives": [
+          "4cb4c82cccb3dd51e18"
+        ],
+        "message": "silk text Designator \"F1001\" overlaps pad USB1001.3 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 664.9,
+          "y": 77
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "LED1001",
+        "primitives": [
+          "be7191d493c3168ce22"
+        ],
+        "message": "silk text Designator \"LED1001\" overlaps pad LED1001.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1360,
+          "y": 136.2
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "LED1002",
+        "primitives": [
+          "91b872b8dae36946e22"
+        ],
+        "message": "silk text Designator \"LED1002\" overlaps pad LED1002.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1596.2,
+          "y": 1905
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "H2",
+        "primitives": [
+          "86c6bc6364145e6de22"
+        ],
+        "message": "silk text Designator \"LED1003\" overlaps pad H2.19 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1708.6,
+          "y": 781.3
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1",
+        "primitives": [
+          "0961925cd2987920e19"
+        ],
+        "message": "silk text Designator \"Q1002\" overlaps pad U1.14 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 595.7,
+          "y": 989.5
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "R1001",
+        "primitives": [
+          "e0ab2ab47a90544ee2"
+        ],
+        "message": "silk text Designator \"R1001\" overlaps pad R1001.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1080,
+          "y": 225.6
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "LED1002",
+        "primitives": [
+          "65d58fae1ff2f4dce16"
+        ],
+        "message": "silk text Designator \"R1002\" overlaps pad LED1002.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1596.2,
+          "y": 1905
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "H2",
+        "primitives": [
+          "bc27aedd7d294152e16"
+        ],
+        "message": "silk text Designator \"R1003\" overlaps pad H2.20 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1808.6,
+          "y": 781.3
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "C1002",
+        "primitives": [
+          "b5941d87a4fc303ae2"
+        ],
+        "message": "silk text Designator \"R1006\" overlaps pad C1002.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 670,
+          "y": 732.6
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "R1007",
+        "primitives": [
+          "2399f2761cbc9893e2"
+        ],
+        "message": "silk text Designator \"R1007\" overlaps pad R1007.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1425,
+          "y": 910.6
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "H2",
+        "primitives": [
+          "cde07f365ce48c04e2"
+        ],
+        "message": "silk text Designator \"R1008\" overlaps pad H2.15 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1708.6,
+          "y": 981.3
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "R1009",
+        "primitives": [
+          "6111f873efccd081e2"
+        ],
+        "message": "silk text Designator \"R1009\" overlaps pad R1009.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1420,
+          "y": 1475.6
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "R1010",
+        "primitives": [
+          "4683f446895137e6e2"
+        ],
+        "message": "silk text Designator \"R1010\" overlaps pad R1010.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 380,
+          "y": 1664.4
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "H2",
+        "primitives": [
+          "f1c021cb97e0b95ae24"
+        ],
+        "message": "silk text Designator \"SW1001\" overlaps pad H2.6 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1808.6,
+          "y": 1481.3
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "H2",
+        "primitives": [
+          "f0d4e5b464afff66e24"
+        ],
+        "message": "silk text Designator \"SW1002\" overlaps pad H2.16 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 1808.6,
+          "y": 981.3
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "C1002",
+        "primitives": [
+          "bea772bdb26b8377e59"
+        ],
+        "message": "silk text Designator \"U1001\" overlaps pad C1002.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 670,
+          "y": 677.4
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "H4",
+        "primitives": [
+          "a55a13762110fd08e21"
+        ],
+        "message": "silk text Designator \"U1002\" overlaps pad H4.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 155,
+          "y": 375
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1001",
+        "primitives": [
+          "b944d39f110669eae61"
+        ],
+        "message": "silk text Designator \"USB1001\" overlaps pad U1001.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 675,
+          "y": 366.9
+        }
+      },
+      {
+        "type": "silk-off-board",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1",
+        "primitives": [
+          "64712079febe0dcce103"
+        ],
+        "message": "silkscreen text 'U1' extends outside the board outline (text 537..578 × 1955..2000 mil, board -5..1974 × -5..1974) — it will not be printed; move it with `pcb silk-set --ids 64712079febe0dcce103 --x … --y …`",
+        "at": {
+          "x": 536.62,
+          "y": 1955.48
+        }
+      },
+      {
+        "type": "silk-off-board",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "F1001",
+        "primitives": [
+          "4cb4c82cccb3dd51e18"
+        ],
+        "message": "silkscreen text 'F1001' extends outside the board outline (text 628..673 × -48..67 mil, board -5..1974 × -5..1974) — it will not be printed; move it with `pcb silk-set --ids 4cb4c82cccb3dd51e18 --x … --y …`",
+        "at": {
+          "x": 627.99,
+          "y": 67
+        }
+      },
+      {
+        "type": "silk-off-board",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "H5",
+        "primitives": [
+          "1a3414979441a85de2"
+        ],
+        "message": "silkscreen text 'H5' extends outside the board outline (text 1949..2001 × 346..391 mil, board -5..1974 × -5..1974) — it will not be printed; move it with `pcb silk-set --ids 1a3414979441a85de2 --x … --y …`",
+        "at": {
+          "x": 1949,
+          "y": 346
+        }
+      },
+      {
+        "type": "silk-off-board",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "R1002",
+        "primitives": [
+          "65d58fae1ff2f4dce16"
+        ],
+        "message": "silkscreen text 'R1002' extends outside the board outline (text 1516..1561 × 1850..1978 mil, board -5..1974 × -5..1974) — it will not be printed; move it with `pcb silk-set --ids 65d58fae1ff2f4dce16 --x … --y …`",
+        "at": {
+          "x": 1561.01,
+          "y": 1850.48
+        }
+      }
+    ],
+    "sides": {
+      "top": 37
+    },
+    "signalNets": 46,
+    "ratsnestLenMil": 25254.16,
+    "crossingCount": 29,
+    "crossings": [
+      {
+        "netA": "$1N10",
+        "netB": "$1N33",
+        "x": 495.03,
+        "y": 897.59
+      },
+      {
+        "netA": "CLK",
+        "netB": "IO0",
+        "x": 1140.65,
+        "y": 896.81
+      },
+      {
+        "netA": "CLK",
+        "netB": "UART_RX",
+        "x": 1002.4,
+        "y": 924.93
+      },
+      {
+        "netA": "CMD",
+        "netB": "IO13",
+        "x": 768.78,
+        "y": 931.56
+      },
+      {
+        "netA": "CMD",
+        "netB": "SD2",
+        "x": 821.2,
+        "y": 931.2
+      },
+      {
+        "netA": "EN",
+        "netB": "IO12",
+        "x": 463.86,
+        "y": 1033.53
+      },
+      {
+        "netA": "EN",
+        "netB": "IO14",
+        "x": 482.52,
+        "y": 1105.41
+      },
+      {
+        "netA": "EN",
+        "netB": "IO25",
+        "x": 511.73,
+        "y": 1217.54
+      },
+      {
+        "netA": "EN",
+        "netB": "IO26",
+        "x": 505.14,
+        "y": 1192.24
+      },
+      {
+        "netA": "EN",
+        "netB": "IO27",
+        "x": 487.74,
+        "y": 1125.55
+      },
+      {
+        "netA": "EN",
+        "netB": "IO32",
+        "x": 535.72,
+        "y": 1309.53
+      },
+      {
+        "netA": "EN",
+        "netB": "IO33",
+        "x": 527.78,
+        "y": 1279.06
+      },
+      {
+        "netA": "EN",
+        "netB": "IO34",
+        "x": 559.71,
+        "y": 1401.52
+      },
+      {
+        "netA": "EN",
+        "netB": "IO35",
+        "x": 550.42,
+        "y": 1365.87
+      },
+      {
+        "netA": "EN",
+        "netB": "S_VN",
+        "x": 573.06,
+        "y": 1452.69
+      },
+      {
+        "netA": "EN",
+        "netB": "S_VP",
+        "x": 583.7,
+        "y": 1493.51
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO15",
+        "x": 1191.66,
+        "y": 925.7
+      },
+      {
+        "netA": "IO0",
+        "netB": "IO2",
+        "x": 1205.2,
+        "y": 933.38
+      },
+      {
+        "netA": "IO0",
+        "netB": "SDI",
+        "x": 1185.04,
+        "y": 921.96
+      },
+      {
+        "netA": "IO0",
+        "netB": "SDO",
+        "x": 1156.07,
+        "y": 905.54
+      },
+      {
+        "netA": "IO13",
+        "netB": "SD3",
+        "x": 771.15,
+        "y": 931.15
+      },
+      {
+        "netA": "IO14",
+        "netB": "IO27",
+        "x": 394.43,
+        "y": 1156.71
+      },
+      {
+        "netA": "IO23",
+        "netB": "UART_RX",
+        "x": 1710.07,
+        "y": 1582.9
+      },
+      {
+        "netA": "IO25",
+        "netB": "IO26",
+        "x": 394.43,
+        "y": 1256.71
+      },
+      {
+        "netA": "IO32",
+        "netB": "IO33",
+        "x": 394.43,
+        "y": 1356.71
+      },
+      {
+        "netA": "IO34",
+        "netB": "IO35",
+        "x": 394.43,
+        "y": 1456.71
+      },
+      {
+        "netA": "SD2",
+        "netB": "SD3",
+        "x": 823.24,
+        "y": 930.83
+      },
+      {
+        "netA": "S_VN",
+        "netB": "S_VP",
+        "x": 394.43,
+        "y": 1556.71
+      },
+      {
+        "netA": "UART_RX",
+        "netB": "UART_TX",
+        "x": 1708.62,
+        "y": 1482.93
+      }
+    ],
+    "summary": "score 0/100 (very-hard): 37 comps, 0 short, 0 overlap, 0 off-board, 0 tight; 46 signal nets, ratsnest 25254mil, 29 crossings"
+  }
+}

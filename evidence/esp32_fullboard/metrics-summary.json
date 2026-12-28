@@ -1,0 +1,87 @@
+{
+  "boardCase": "ESP32 DevBoard (SCH_ESP32 project, 37 components, 2-layer)",
+  "sandboxDoc": "PCB1 (uuid bd57b7c051fd49b7)",
+  "authorRefDoc": "PCB_New-PCB-copy_2026-12-28 (uuid fb5a96d3ef844714, read-only throughout)",
+  "tool": "easyeda official pcb layout-score / layout-lint / pcb check / pcb drc (after save + doc reload)",
+  "rows": [
+    {
+      "name": "初始导入（未优化）",
+      "overall": 57.4,
+      "verdict": "fair",
+      "crossings": 390,
+      "ratsnestMil": 63110.08,
+      "h1": 90,
+      "h2": 90
+    },
+    {
+      "name": "旧版 v2（H1/H2 锁 90°，HPWL 目标）",
+      "overall": 71.0,
+      "partition": 40,
+      "protection": 84.4,
+      "tidy": 38.9,
+      "routable": 29.7,
+      "crossings": 276,
+      "ratsnestMil": 43370.79,
+      "h1": 90,
+      "h2": 90,
+      "drcClearanceErrors": 0
+    },
+    {
+      "name": "单次冷启动 seed559（仓库 constraints.json 直接 CLI 可复现）",
+      "overall": 84.6,
+      "verdict": "good",
+      "partition": 40,
+      "protection": 89.0,
+      "tidy": 79.7,
+      "routable": 82.8,
+      "crossings": 29,
+      "ratsnestMil": 25254.16,
+      "h1": 270,
+      "h2": 270,
+      "drcClearanceErrors": 0
+    },
+    {
+      "name": "三阶段精修最终版（PCB1 当前已保存状态）",
+      "overall": 96.0,
+      "verdict": "excellent",
+      "partition": 100,
+      "protection": 89.1,
+      "tidy": 77.3,
+      "compact": 100,
+      "routable": 94.2,
+      "edge-io": 100,
+      "clearance": 100,
+      "crossings": 12,
+      "ratsnestMil": 27162.45,
+      "h1": 270,
+      "h2": 270,
+      "overlaps": 0,
+      "offBoard": 0,
+      "drcClearanceErrors": 0,
+      "drcConnectionErrors": 168,
+      "drcNetlistErrors": 1
+    },
+    {
+      "name": "原作者参考板（只读导入参考）",
+      "overall": 81.7,
+      "verdict": "good",
+      "partition": 40,
+      "protection": 78.6,
+      "tidy": 54.4,
+      "compact": 100,
+      "routable": 83.4,
+      "edge-io": 100,
+      "clearance": 100,
+      "crossings": 27,
+      "ratsnestMil": 26579.42,
+      "h1": 270,
+      "h2": 270
+    }
+  ],
+  "notes": [
+    "H1/H2 角度已按 0~360 归一化：作者板 EDA 内为 -90°，等价于 270°。",
+    "ratsnestLenMil 与 crossingCount 为官方 layout-lint 的 46 条信号网络（排除 GND/3V3/+5V/UVCC）焊盘级 MST 口径；本地离线复算与官方在四块板上小数与整数均完全一致。",
+    "最终板为未布线干净布局：DRC 的 168 条 Connection Error 是未布线预期结果；1 条 Netlist Error 来自前期 add-component 导入封装元数据差异。Clearance Error 为 0。",
+    "96.0 为三阶段模拟退火精修产物（阶段规范与中间 placement 见 refinement-stages/），非单次随机冷启动；单次冷启动直接用仓库 constraints.json 得 84.6。"
+  ]
+}

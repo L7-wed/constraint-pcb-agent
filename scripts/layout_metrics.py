@@ -19,12 +19,14 @@ def measure_on_snapshot(board_json: str | dict, spec: dict, movable_refs=None,
     data = board_json if isinstance(board_json, dict) else json.loads(Path(board_json).read_text(encoding="utf-8"))
     board = LayoutBoard(data, source="" if isinstance(board_json, dict) else str(Path(board_json).resolve()))
     problem = LayoutProblem(board, spec, movable_refs=movable_refs, extra_locked_refs=extra_locked_refs)
+    angles = None
     if placement_json:
         pl = json.loads(Path(placement_json).read_text(encoding="utf-8"))
         positions = {k: list(v) for k, v in pl["finalPositions"].items()}
+        angles = pl.get("finalAngles")
     else:
         positions = positions_from_board(board, data)
-    return problem.evaluate(positions), board, problem
+    return problem.evaluate(positions, angles=angles), board, problem
 
 
 def main():
