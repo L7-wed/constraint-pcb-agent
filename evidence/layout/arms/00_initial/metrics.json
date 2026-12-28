@@ -1,0 +1,225 @@
+{
+  "constraints": [
+    {
+      "id": "C-LAY-001",
+      "type": "decoupling_distance",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "hard": false,
+      "quantified_rule": "电容 C6、C19 的 5V 焊盘到 U4 的 5V 引脚（pad 3）欧氏距离 ≤800 mil",
+      "metric": "max_decoupling_distance_mil",
+      "measured": 3677.455,
+      "mean_measured": 3565.591,
+      "threshold": 800.0,
+      "details": [
+        {
+          "cap": "C6",
+          "ic_ref": "U4",
+          "power_net": "5V",
+          "distance_mil": 3453.728,
+          "max_distance_mil": 800.0,
+          "ok": false
+        },
+        {
+          "cap": "C19",
+          "ic_ref": "U4",
+          "power_net": "5V",
+          "distance_mil": 3677.455,
+          "max_distance_mil": 800.0,
+          "ok": false
+        }
+      ],
+      "satisfied": false,
+      "status": "violated"
+    },
+    {
+      "id": "C-LAY-002",
+      "type": "decoupling_distance",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "hard": false,
+      "quantified_rule": "电容 C14、C15 的 3.3V 焊盘到 U4 的 3.3V 引脚（pad 4）欧氏距离 ≤800 mil",
+      "metric": "max_decoupling_distance_mil",
+      "measured": 3259.858,
+      "mean_measured": 3238.166,
+      "threshold": 800.0,
+      "details": [
+        {
+          "cap": "C14",
+          "ic_ref": "U4",
+          "power_net": "3.3V",
+          "distance_mil": 3216.473,
+          "max_distance_mil": 800.0,
+          "ok": false
+        },
+        {
+          "cap": "C15",
+          "ic_ref": "U4",
+          "power_net": "3.3V",
+          "distance_mil": 3259.858,
+          "max_distance_mil": 800.0,
+          "ok": false
+        }
+      ],
+      "satisfied": false,
+      "status": "violated"
+    },
+    {
+      "id": "C-LAY-003",
+      "type": "decoupling_distance",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "hard": false,
+      "quantified_rule": "电容 C4 的 5V 焊盘到 U3 的 5V 输入引脚（pad 3）欧氏距离 ≤800 mil",
+      "metric": "max_decoupling_distance_mil",
+      "measured": 3508.55,
+      "mean_measured": 3508.55,
+      "threshold": 800.0,
+      "details": [
+        {
+          "cap": "C4",
+          "ic_ref": "U3",
+          "power_net": "5V",
+          "distance_mil": 3508.55,
+          "max_distance_mil": 800.0,
+          "ok": false
+        }
+      ],
+      "satisfied": false,
+      "status": "violated"
+    },
+    {
+      "id": "C-LAY-004",
+      "type": "loop_perimeter",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "hard": false,
+      "quantified_rule": "U4.5V → C6.5V → C6.GND → U4.GND 四段欧氏回路周长 ≤2600 mil",
+      "metric": "max_loop_perimeter_mil",
+      "measured": 7045.748,
+      "mean_measured": 7045.748,
+      "threshold": 2600.0,
+      "details": [
+        {
+          "cap": "C6",
+          "ic_ref": "U4",
+          "power_net": "5V",
+          "ground_net": "GND",
+          "perimeter_mil": 7045.748,
+          "max_perimeter_mil": 2600.0,
+          "ok": false
+        }
+      ],
+      "satisfied": false,
+      "status": "violated"
+    },
+    {
+      "id": "C-LAY-005",
+      "type": "loop_perimeter",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "hard": false,
+      "quantified_rule": "U4.3.3V → C14.3.3V → C14.GND → U4.GND 四段欧氏回路周长 ≤2800 mil",
+      "metric": "max_loop_perimeter_mil",
+      "measured": 6770.2,
+      "mean_measured": 6770.2,
+      "threshold": 2800.0,
+      "details": [
+        {
+          "cap": "C14",
+          "ic_ref": "U4",
+          "power_net": "3.3V",
+          "ground_net": "GND",
+          "perimeter_mil": 6770.2,
+          "max_perimeter_mil": 2800.0,
+          "ok": false
+        }
+      ],
+      "satisfied": false,
+      "status": "violated"
+    },
+    {
+      "id": "C-LAY-006",
+      "type": "loop_perimeter",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "hard": false,
+      "quantified_rule": "U3.5V → C4.5V → C4.GND → U3.GND 四段欧氏回路周长 ≤2600 mil",
+      "metric": "max_loop_perimeter_mil",
+      "measured": 7072.971,
+      "mean_measured": 7072.971,
+      "threshold": 2600.0,
+      "details": [
+        {
+          "cap": "C4",
+          "ic_ref": "U3",
+          "power_net": "5V",
+          "ground_net": "GND",
+          "perimeter_mil": 7072.971,
+          "max_perimeter_mil": 2600.0,
+          "ok": false
+        }
+      ],
+      "satisfied": false,
+      "status": "violated"
+    },
+    {
+      "id": "C-LAY-007",
+      "type": "board_edge",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "hard": true,
+      "quantified_rule": "CN3 的 bbox 右侧边距板框右边向内距离保持在 60–130 mil 区间内",
+      "metric": "mean_edge_right_distance_mil",
+      "measured": 100.788,
+      "max_measured": 100.788,
+      "min_measured": 100.788,
+      "threshold": "[60.0, 130.0]",
+      "details": [
+        {
+          "ref": "CN3",
+          "edge": "right",
+          "distance_mil": 100.788,
+          "min_distance_mil": 60.0,
+          "max_distance_mil": 130.0,
+          "ok": true
+        }
+      ],
+      "satisfied": true,
+      "status": "satisfied"
+    },
+    {
+      "id": "C-LAY-008",
+      "type": "min_spacing",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "hard": true,
+      "quantified_rule": "全部同层器件的 bbox 净间距 ≥12 mil（不允许重叠）",
+      "metric": "min_pair_bbox_gap_mil",
+      "measured": 27.766,
+      "threshold": 12.0,
+      "violating_pairs": 0,
+      "details": [],
+      "satisfied": true,
+      "status": "satisfied"
+    }
+  ],
+  "summary": {
+    "B_layer_constraints": 8,
+    "B_layer_satisfied": 2,
+    "B_layer_violated": 6,
+    "B_layer_pass_rate_pct": 25.0,
+    "C_layer_count": 0,
+    "hard_feasible": true,
+    "hard_violations": [],
+    "hard_violation_count": 0,
+    "decoupling_mean_distance_mil": 3423.213,
+    "decoupling_max_distance_mil": 3677.455,
+    "loop_mean_perimeter_mil": 6962.973,
+    "loop_max_perimeter_mil": 7072.971,
+    "edge_mean_distance_mil": 100.788,
+    "min_bbox_gap_mil": 27.766,
+    "overlap_pairs": 0,
+    "off_board_count": 0
+  }
+}

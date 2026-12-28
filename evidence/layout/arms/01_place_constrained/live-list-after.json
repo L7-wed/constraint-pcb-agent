@@ -1,0 +1,1920 @@
+[
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7412.94,
+      "maxY": -3363.1,
+      "minX": 7226.4400000000005,
+      "minY": -3503.1
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7319.6900000000005,
+      "y": -3433.1
+    },
+    "designator": "C1",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "f59e6f558dd7e964",
+    "rotation": 0,
+    "uniqueId": "gge23",
+    "x": 7319.49,
+    "y": -3432.75,
+    "_center": [
+      7319.69,
+      -3433.1
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7159.725000041013,
+      "maxY": -3507.0429999999997,
+      "minX": 7040.2789998359995,
+      "minY": -3572.9539999999997
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7100.001999938506,
+      "y": -3539.9984999999997
+    },
+    "designator": "C2",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "a3517d6a4db6f19d",
+    "rotation": 0,
+    "uniqueId": "gge17",
+    "x": 7100,
+    "y": -3540,
+    "_center": [
+      7100.002,
+      -3539.9985
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7235.000000000001,
+      "maxY": -2960.27,
+      "minX": 7095.000000000001,
+      "minY": -3146.7700000000004
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7165.000000000001,
+      "y": -3053.5200000000004
+    },
+    "designator": "C3",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "0646349b513f8ec5",
+    "rotation": -90.00000000000001,
+    "uniqueId": "gge24",
+    "x": 7165.35,
+    "y": -3053.3199999999997,
+    "_center": [
+      7165.0,
+      -3053.52
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6527.957,
+      "maxY": -3027.3289998359996,
+      "minX": 6462.046,
+      "minY": -3146.7750000410138
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6495.0015,
+      "y": -3087.051999938507
+    },
+    "designator": "C4",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "4a7d603b39c5562d",
+    "rotation": -90,
+    "uniqueId": "gge18",
+    "x": 6495,
+    "y": -3087.05,
+    "_center": [
+      6495.0015,
+      -3087.052
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7332.957,
+      "maxY": -3027.3289998359996,
+      "minX": 7267.046,
+      "minY": -3146.7750000410138
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7300.0015,
+      "y": -3087.051999938507
+    },
+    "designator": "C5",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "d6c96d0906b61111",
+    "rotation": -90.00000000000001,
+    "uniqueId": "gge19",
+    "x": 7300,
+    "y": -3087.05,
+    "_center": [
+      7300.0015,
+      -3087.052
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6430.000000000001,
+      "maxY": -2960.27,
+      "minX": 6290.000000000001,
+      "minY": -3146.7700000000004
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6360.000000000001,
+      "y": -3053.5200000000004
+    },
+    "designator": "C6",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "af2fea7cfbe0f7fb",
+    "rotation": -90,
+    "uniqueId": "gge21",
+    "x": 6360.35,
+    "y": -3053.3199999999997,
+    "_center": [
+      6360.0,
+      -3053.52
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 3211,
+      "maxY": -3630.0000000000005,
+      "minX": 3024.5,
+      "minY": -3770.0000000000005
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 3117.75,
+      "y": -3700.0000000000005
+    },
+    "designator": "C7",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "a0ea44e1aa9f2b12",
+    "rotation": 0,
+    "uniqueId": "gge22",
+    "x": 3117.55,
+    "y": -3699.6500000000005,
+    "_center": [
+      3117.75,
+      -3700.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 3210.9950000410136,
+      "maxY": -3437.0429999999997,
+      "minX": 3091.5489998359994,
+      "minY": -3502.9539999999997
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 3151.2719999385063,
+      "y": -3469.9984999999997
+    },
+    "designator": "C8",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "62f4759965711811",
+    "rotation": 0,
+    "uniqueId": "gge20",
+    "x": 3151.27,
+    "y": -3470,
+    "_center": [
+      3151.272,
+      -3469.9985
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 8242.183,
+      "maxY": -3890.4208014045034,
+      "minX": 7226.437000000001,
+      "minY": -4215.78
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7734.310000000001,
+      "y": -4053.1004007022516
+    },
+    "designator": "C9",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "337TTA025M",
+    "name": "={Value}",
+    "primitiveId": "897af030424f1195",
+    "rotation": 180,
+    "supplierId": "C5891974",
+    "uniqueId": "gge35",
+    "x": 7734.31,
+    "y": -4053.2,
+    "_center": [
+      7734.31,
+      -4053.1004
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 5472.68,
+      "maxY": -3903.9370000000004,
+      "minX": 5147.320801404504,
+      "minY": -4919.683000000001
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 5310.000400702253,
+      "y": -4411.81
+    },
+    "designator": "C21",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "337TTA025M",
+    "name": "={Value}",
+    "primitiveId": "15cf2bac85d0d6e1",
+    "rotation": -90.00000000000001,
+    "supplierId": "C5891974",
+    "uniqueId": "gge44",
+    "x": 5310.1,
+    "y": -4411.81,
+    "_center": [
+      5310.0004,
+      -4411.81
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 8242.183,
+      "maxY": -3535.4208014045034,
+      "minX": 7226.437000000001,
+      "minY": -3860.7799999999997
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7734.310000000001,
+      "y": -3698.1004007022516
+    },
+    "designator": "C11",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "337TTA025M",
+    "name": "={Value}",
+    "primitiveId": "bb42468652dd695c",
+    "rotation": 180,
+    "supplierId": "C5891974",
+    "uniqueId": "gge36",
+    "x": 7734.31,
+    "y": -3698.2,
+    "_center": [
+      7734.31,
+      -3698.1004
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6892.957,
+      "maxY": -3027.3289998359996,
+      "minX": 6827.046,
+      "minY": -3146.7750000410138
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6860.0015,
+      "y": -3087.051999938507
+    },
+    "designator": "C12",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "f7a16d637db0b588",
+    "rotation": -90.00000000000001,
+    "uniqueId": "gge29",
+    "x": 6860,
+    "y": -3087.05,
+    "_center": [
+      6860.0015,
+      -3087.052
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6795.000000000001,
+      "maxY": -2960.27,
+      "minX": 6655.000000000001,
+      "minY": -3146.7700000000004
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6725.000000000001,
+      "y": -3053.5200000000004
+    },
+    "designator": "C13",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "a28cc0496a3ec1a9",
+    "rotation": -90.00000000000001,
+    "uniqueId": "gge31",
+    "x": 6725.35,
+    "y": -3053.3199999999997,
+    "_center": [
+      6725.0,
+      -3053.52
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6398.049999999999,
+      "maxY": -3479.6499999999996,
+      "minX": 6211.549999999999,
+      "minY": -3619.6499999999996
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6304.799999999999,
+      "y": -3549.6499999999996
+    },
+    "designator": "C14",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "62ed0371ed7ba68e",
+    "rotation": 180,
+    "uniqueId": "gge32",
+    "x": 6305,
+    "y": -3550,
+    "_center": [
+      6304.8,
+      -3549.65
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6309.7210001640005,
+      "maxY": -3182.0460000000003,
+      "minX": 6190.274999958987,
+      "minY": -3247.9570000000003
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6249.998000061494,
+      "y": -3215.0015000000003
+    },
+    "designator": "C15",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "5ecf411485f61ec1",
+    "rotation": 180,
+    "uniqueId": "gge30",
+    "x": 6250,
+    "y": -3215,
+    "_center": [
+      6249.998,
+      -3215.0015
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7412.94,
+      "maxY": -3193.1,
+      "minX": 7226.4400000000005,
+      "minY": -3333.1
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7319.6900000000005,
+      "y": -3263.1
+    },
+    "designator": "C16",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "4423c71bce707763",
+    "rotation": 0,
+    "uniqueId": "gge33",
+    "x": 7319.49,
+    "y": -3262.75,
+    "_center": [
+      7319.69,
+      -3263.1
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7159.725000041013,
+      "maxY": -3617.0429999999997,
+      "minX": 7040.2789998359995,
+      "minY": -3682.9539999999997
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7100.001999938506,
+      "y": -3649.9984999999997
+    },
+    "designator": "C17",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "6934fb40825186b1",
+    "rotation": 0,
+    "uniqueId": "gge27",
+    "x": 7100,
+    "y": -3650,
+    "_center": [
+      7100.002,
+      -3649.9985
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7065.000000000001,
+      "maxY": -2960.27,
+      "minX": 6925.000000000001,
+      "minY": -3146.7700000000004
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6995.000000000001,
+      "y": -3053.5200000000004
+    },
+    "designator": "C18",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "278e30b79da08ed8",
+    "rotation": -90.00000000000001,
+    "uniqueId": "gge34",
+    "x": 6995.35,
+    "y": -3053.3199999999997,
+    "_center": [
+      6995.0,
+      -3053.52
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6622.957,
+      "maxY": -3027.3289998359996,
+      "minX": 6557.046,
+      "minY": -3146.7750000410138
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6590.0015,
+      "y": -3087.051999938507
+    },
+    "designator": "C19",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "a96e07cc8c8dfb26",
+    "rotation": -90,
+    "uniqueId": "gge28",
+    "x": 6590,
+    "y": -3087.05,
+    "_center": [
+      6590.0015,
+      -3087.052
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 5827.68,
+      "maxY": -3903.9370000000004,
+      "minX": 5502.320801404504,
+      "minY": -4919.683000000001
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 5665.000400702253,
+      "y": -4411.81
+    },
+    "designator": "C20",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "337TTA025M",
+    "name": "={Value}",
+    "primitiveId": "b8e0949ee2b3ce26",
+    "rotation": -90.00000000000001,
+    "supplierId": "C5891974",
+    "uniqueId": "gge45",
+    "x": 5665.1,
+    "y": -4411.81,
+    "_center": [
+      5665.0004,
+      -4411.81
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 3210.9950000410136,
+      "maxY": -3532.0429999999997,
+      "minX": 3091.5489998359994,
+      "minY": -3597.9539999999997
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 3151.2719999385063,
+      "y": -3564.9984999999997
+    },
+    "designator": "C10",
+    "layer": 1,
+    "locked": false,
+    "name": "={Description}104",
+    "primitiveId": "c961593b555fb011",
+    "rotation": 0,
+    "uniqueId": "gge55",
+    "x": 3151.27,
+    "y": -3565,
+    "_center": [
+      3151.272,
+      -3564.9985
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7306.065,
+      "maxY": -5868.4439999999995,
+      "minX": 6803.939,
+      "minY": -6107.795
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7055.002,
+      "y": -5988.1195
+    },
+    "designator": "CN1",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "Header 4",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "c46ae4d82371cf10",
+    "rotation": 180,
+    "supplierId": "C9900017655",
+    "uniqueId": "gge13",
+    "x": 7055,
+    "y": -5965,
+    "_center": [
+      7055.002,
+      -5988.1195
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 9854.2125,
+      "maxY": -2487.126,
+      "minX": 9745.7875,
+      "minY": -2712.874
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 9800,
+      "y": -2600
+    },
+    "designator": "CN2",
+    "layer": 1,
+    "locked": true,
+    "name": "",
+    "primitiveId": "5c12a77f09423bc6",
+    "rotation": 90,
+    "supplierId": "C49661",
+    "uniqueId": "gge40",
+    "x": 9799.9995,
+    "y": -2600,
+    "_center": [
+      9800.0,
+      -2600.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 9854.2125,
+      "maxY": -2787.126,
+      "minX": 9745.7875,
+      "minY": -3012.874
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 9800,
+      "y": -2900
+    },
+    "designator": "CN3",
+    "layer": 1,
+    "locked": false,
+    "name": "",
+    "primitiveId": "83968cde4e298c94",
+    "rotation": 90,
+    "supplierId": "C49661",
+    "uniqueId": "gge41",
+    "x": 9799.9995,
+    "y": -2900,
+    "_center": [
+      9800.0,
+      -2900.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6263.429999999999,
+      "maxY": -1460.5500000000002,
+      "minX": 6158.939999999999,
+      "minY": -2189.45
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6211.1849999999995,
+      "y": -1825
+    },
+    "designator": "H1",
+    "layer": 1,
+    "locked": false,
+    "name": "",
+    "primitiveId": "06a33360ba3fd7e9",
+    "rotation": -90,
+    "supplierId": "C124418",
+    "uniqueId": "gge42",
+    "x": 6211.189999999999,
+    "y": -1825,
+    "_center": [
+      6211.185,
+      -1825.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6199.842,
+      "maxY": -4125.7880000000005,
+      "minX": 5870.158,
+      "minY": -4234.2119999999995
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6035,
+      "y": -4180
+    },
+    "designator": "H2",
+    "layer": 1,
+    "locked": false,
+    "name": "",
+    "primitiveId": "a93e30de381ed9ff",
+    "rotation": 0,
+    "supplierId": "C541850",
+    "uniqueId": "gge48",
+    "x": 6035,
+    "y": -4180,
+    "_center": [
+      6035.0,
+      -4180.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 2894,
+      "maxY": -2805.5,
+      "minX": 2686,
+      "minY": -3624.5
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 2790,
+      "y": -3215
+    },
+    "designator": "SXT1",
+    "layer": 1,
+    "locked": false,
+    "name": "",
+    "primitiveId": "9b4d73b334fe4aa7",
+    "rotation": 90,
+    "supplierId": "C30734",
+    "uniqueId": "gge54",
+    "x": 2790,
+    "y": -3215,
+    "_center": [
+      2790.0,
+      -3215.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 9855,
+      "maxY": -3386.732,
+      "minX": 9745,
+      "minY": -3813.268
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 9800,
+      "y": -3600
+    },
+    "designator": "H4",
+    "layer": 1,
+    "locked": false,
+    "name": "",
+    "primitiveId": "792e41066ad94a2b",
+    "rotation": 90,
+    "supplierId": "C2718488",
+    "uniqueId": "gge56",
+    "x": 9800,
+    "y": -3600,
+    "_center": [
+      9800.0,
+      -3600.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 5117.457,
+      "maxY": -3903.939,
+      "minX": 4912.543,
+      "minY": -4145.040999999999
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 5015,
+      "y": -4024.49
+    },
+    "designator": "L1",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "INDUCTOR5040",
+    "name": "33UH",
+    "primitiveId": "e6bd8dcd3f37f4e2",
+    "rotation": -90.00000000000001,
+    "supplierId": "C2940111",
+    "uniqueId": "gge47",
+    "x": 5015,
+    "y": -4024.49,
+    "_center": [
+      5015.0,
+      -4024.49
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6989.0689999999995,
+      "maxY": -3636.4100000000003,
+      "minX": 6870.933,
+      "minY": -3693.644
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6930.001,
+      "y": -3665.027
+    },
+    "designator": "L2",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "BLM18PG221SN1D",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "804046f02315dc07",
+    "rotation": 0,
+    "supplierId": "C80165",
+    "uniqueId": "gge49",
+    "x": 6930,
+    "y": -3665,
+    "_center": [
+      6930.001,
+      -3665.027
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7004.0689999999995,
+      "maxY": -3531.4100000000003,
+      "minX": 6885.933,
+      "minY": -3588.644
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6945.001,
+      "y": -3560.027
+    },
+    "designator": "L3",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "BLM18PG221SN1D",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "18a81be436a59c20",
+    "rotation": 0,
+    "supplierId": "C80165",
+    "uniqueId": "gge50",
+    "x": 6945,
+    "y": -3560,
+    "_center": [
+      6945.001,
+      -3560.027
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7392.704,
+      "maxY": -2613.694453277314,
+      "minX": 7226.4400000000005,
+      "minY": -2792.5100342203564
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7309.572,
+      "y": -2703.1022437488355
+    },
+    "designator": "LED1",
+    "layer": 1,
+    "locked": false,
+    "name": "",
+    "primitiveId": "38658b62661f69af",
+    "rotation": 180,
+    "uniqueId": "gge38",
+    "x": 7306.4400000000005,
+    "y": -2702.51,
+    "_center": [
+      7309.572,
+      -2703.1022
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6460.000034220357,
+      "maxY": -4123.736,
+      "minX": 6281.184453277314,
+      "minY": -4290
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6370.592243748835,
+      "y": -4206.868
+    },
+    "designator": "LED2",
+    "layer": 1,
+    "locked": false,
+    "name": "",
+    "primitiveId": "99b182b9748f7295",
+    "rotation": -90,
+    "uniqueId": "gge53",
+    "x": 6370,
+    "y": -4210,
+    "_center": [
+      6370.5922,
+      -4206.868
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6118.937,
+      "maxY": -2456.063,
+      "minX": 4311.063,
+      "minY": -3863.9370000000004
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 5215,
+      "y": -3160
+    },
+    "designator": "LQ-TC264-SYSVC-S",
+    "layer": 1,
+    "locked": true,
+    "name": "",
+    "primitiveId": "7b738d77a2bd3de9",
+    "rotation": 0,
+    "uniqueId": "gge14",
+    "x": 4465,
+    "y": -3810,
+    "_center": [
+      5215.0,
+      -3160.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6274.001,
+      "maxY": -2220.992,
+      "minX": 6158.939,
+      "minY": -2279.008
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6216.47,
+      "y": -2250
+    },
+    "designator": "R1",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "HoLTT0603-1/10W-4.7K-1%",
+    "name": "={Value}",
+    "primitiveId": "e802ada93f90a629",
+    "rotation": 0,
+    "supplierId": "C2904521",
+    "uniqueId": "gge6",
+    "x": 6216.47,
+    "y": -2250,
+    "_center": [
+      6216.47,
+      -2250.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7184.008,
+      "maxY": -3903.939,
+      "minX": 7125.992,
+      "minY": -4019.001
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7155,
+      "y": -3961.4700000000003
+    },
+    "designator": "R2",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "HoLTT0603-1/10W-4.7K-1%",
+    "name": "={Value}",
+    "primitiveId": "0707b7ac5774fbe9",
+    "rotation": 90,
+    "supplierId": "C2904521",
+    "uniqueId": "gge7",
+    "x": 7155,
+    "y": -3961.47,
+    "_center": [
+      7155.0,
+      -3961.47
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6022.531,
+      "maxY": -3905.992,
+      "minX": 5907.469,
+      "minY": -3964.008
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 5965,
+      "y": -3935
+    },
+    "designator": "R3",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "HoLTT0603-1/10W-4.7K-1%",
+    "name": "={Value}",
+    "primitiveId": "3330fae31bb7b6e1",
+    "rotation": 180,
+    "supplierId": "C2904521",
+    "uniqueId": "gge8",
+    "x": 5965,
+    "y": -3935,
+    "_center": [
+      5965.0,
+      -3935.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6037.531,
+      "maxY": -4015.992,
+      "minX": 5922.469,
+      "minY": -4074.008
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 5980,
+      "y": -4045
+    },
+    "designator": "R4",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "HoLTT0603-1/10W-4.7K-1%",
+    "name": "={Value}",
+    "primitiveId": "d54432e1db382ae9",
+    "rotation": 180,
+    "supplierId": "C2904521",
+    "uniqueId": "gge9",
+    "x": 5980,
+    "y": -4045,
+    "_center": [
+      5980.0,
+      -4045.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6022.531,
+      "maxY": -4280.992,
+      "minX": 5907.469,
+      "minY": -4339.008
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 5965,
+      "y": -4310
+    },
+    "designator": "R5",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "HoLTT0603-1/10W-4.7K-1%",
+    "name": "={Value}",
+    "primitiveId": "78503d9db24eb59f",
+    "rotation": 180,
+    "supplierId": "C2904521",
+    "uniqueId": "gge10",
+    "x": 5965,
+    "y": -4310,
+    "_center": [
+      5965.0,
+      -4310.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6417.531,
+      "maxY": -2585.992,
+      "minX": 6302.469,
+      "minY": -2644.008
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6360,
+      "y": -2615
+    },
+    "designator": "R6",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "HoLTT0603-1/10W-4.7K-1%",
+    "name": "={Value}",
+    "primitiveId": "550593f0056c125c",
+    "rotation": 180,
+    "supplierId": "C2904521",
+    "uniqueId": "gge11",
+    "x": 6360,
+    "y": -2615,
+    "_center": [
+      6360.0,
+      -2615.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 4861.2943,
+      "maxY": -5819.4574,
+      "minX": 4803.2783,
+      "minY": -5934.5194
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 4832.2863,
+      "y": -5876.9884
+    },
+    "designator": "R7",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "9aaa09b1d00dcde3",
+    "rotation": -90.00000000000001,
+    "uniqueId": "gge39",
+    "x": 4832.2863,
+    "y": -5876.9884,
+    "_center": [
+      4832.2863,
+      -5876.9884
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6684.106000000001,
+      "maxY": -3727.6639999999998,
+      "minX": 6605.893999999999,
+      "minY": -3872.3360000000002
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6645,
+      "y": -3800
+    },
+    "designator": "R8",
+    "layer": 1,
+    "locked": false,
+    "name": "={Value}",
+    "primitiveId": "cd12df1bb72b4205",
+    "rotation": -90,
+    "uniqueId": "gge52",
+    "x": 6645,
+    "y": -3800,
+    "_center": [
+      6645.0,
+      -3800.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 9860,
+      "maxY": -1340,
+      "minX": 9640,
+      "minY": -1560
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 9750,
+      "y": -1450
+    },
+    "designator": "SCREW1",
+    "layer": 1,
+    "locked": true,
+    "name": "",
+    "primitiveId": "36f81f944e7324fa",
+    "rotation": 0,
+    "uniqueId": "gge57",
+    "x": 9750,
+    "y": -1450,
+    "_center": [
+      9750.0,
+      -1450.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 9860,
+      "maxY": -5840,
+      "minX": 9640,
+      "minY": -6060
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 9750,
+      "y": -5950
+    },
+    "designator": "SCREW2",
+    "layer": 1,
+    "locked": false,
+    "name": "",
+    "primitiveId": "1c7bb7741a0eae14",
+    "rotation": 0,
+    "uniqueId": "gge58",
+    "x": 9750,
+    "y": -5950,
+    "_center": [
+      9750.0,
+      -5950.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 2960,
+      "maxY": -5840,
+      "minX": 2740,
+      "minY": -6060
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 2850,
+      "y": -5950
+    },
+    "designator": "SCREW3",
+    "layer": 1,
+    "locked": false,
+    "name": "",
+    "primitiveId": "9e00519df50021eb",
+    "rotation": 0,
+    "uniqueId": "gge59",
+    "x": 2850,
+    "y": -5950,
+    "_center": [
+      2850.0,
+      -5950.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 2960,
+      "maxY": -1340,
+      "minX": 2740,
+      "minY": -1560
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 2850,
+      "y": -1450
+    },
+    "designator": "SCREW4",
+    "layer": 1,
+    "locked": false,
+    "name": "",
+    "primitiveId": "39ef43e0c7383618",
+    "rotation": 0,
+    "uniqueId": "gge60",
+    "x": 2850,
+    "y": -1450,
+    "_center": [
+      2850.0,
+      -1450.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7603.977,
+      "maxY": -4255.649,
+      "minX": 7216.023,
+      "minY": -4522.889999999999
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7410,
+      "y": -4389.2695
+    },
+    "designator": "SW1",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "DSWB02LHGET",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "3bf7b8c70f14b158",
+    "rotation": -90,
+    "supplierId": "C99421",
+    "uniqueId": "gge1",
+    "x": 7410,
+    "y": -4390,
+    "_center": [
+      7410.0,
+      -4389.2695
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6529.1275,
+      "maxY": -3717.1659999999997,
+      "minX": 6170.8725,
+      "minY": -3872.835
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6350,
+      "y": -3795.0005
+    },
+    "designator": "SW2",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "K2-1107ST-A4DW-06",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "536679f2b0bc684d",
+    "rotation": 0,
+    "supplierId": "C118141",
+    "uniqueId": "gge2",
+    "x": 6350,
+    "y": -3795,
+    "_center": [
+      6350.0,
+      -3795.0005
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6509.1275,
+      "maxY": -3282.1659999999997,
+      "minX": 6150.8725,
+      "minY": -3437.835
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6330,
+      "y": -3360.0005
+    },
+    "designator": "SW3",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "K2-1107ST-A4DW-06",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "098cc8326f736879",
+    "rotation": 0,
+    "supplierId": "C118141",
+    "uniqueId": "gge3",
+    "x": 6330,
+    "y": -3360,
+    "_center": [
+      6330.0,
+      -3360.0005
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6519.1275,
+      "maxY": -2772.1659999999997,
+      "minX": 6160.8725,
+      "minY": -2927.835
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6340,
+      "y": -2850.0005
+    },
+    "designator": "SW4",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "K2-1107ST-A4DW-06",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "f87a618daac50933",
+    "rotation": 0,
+    "supplierId": "C118141",
+    "uniqueId": "gge4",
+    "x": 6340,
+    "y": -2850,
+    "_center": [
+      6340.0,
+      -2850.0005
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6504.1275,
+      "maxY": -3932.1659999999997,
+      "minX": 6145.8725,
+      "minY": -4087.835
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6325,
+      "y": -4010.0005
+    },
+    "designator": "SW5",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "K2-1107ST-A4DW-06",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "0e1129f7dcf0cde8",
+    "rotation": 0,
+    "supplierId": "C118141",
+    "uniqueId": "gge5",
+    "x": 6325,
+    "y": -4010,
+    "_center": [
+      6325.0,
+      -4010.0005
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 4882.549999999999,
+      "maxY": -3903.94,
+      "minX": 4477.45,
+      "minY": -4097.4400000000005
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 4680,
+      "y": -4000.6900000000005
+    },
+    "designator": "SW6",
+    "layer": 1,
+    "locked": false,
+    "name": "",
+    "primitiveId": "1185772280fa4086",
+    "rotation": 0,
+    "uniqueId": "gge37",
+    "x": 4675.45,
+    "y": -3999.9400000000005,
+    "_center": [
+      4680.0,
+      -4000.69
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6942.55,
+      "maxY": -3903.94,
+      "minX": 6537.45,
+      "minY": -4097.4400000000005
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6740,
+      "y": -4000.6900000000005
+    },
+    "designator": "SW7",
+    "layer": 1,
+    "locked": false,
+    "name": "",
+    "primitiveId": "592ba990a8fc8b72",
+    "rotation": 180,
+    "uniqueId": "gge51",
+    "x": 6744.55,
+    "y": -4001.44,
+    "_center": [
+      6740.0,
+      -4000.69
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7186.437,
+      "maxY": -3186.7720000000004,
+      "minX": 6819.074500000001,
+      "minY": -3475.6755
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7002.75575,
+      "y": -3331.22375
+    },
+    "designator": "U1",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "CD74HC14M96",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "f69fe78b65fb4fcc",
+    "rotation": 0,
+    "supplierId": "C74640",
+    "uniqueId": "gge12",
+    "x": 7010,
+    "y": -3330,
+    "_center": [
+      7002.7558,
+      -3331.2238
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7788.706,
+      "maxY": -2904.6040993361516,
+      "minX": 7361.304,
+      "minY": -3146.772
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7575.005,
+      "y": -3025.688049668076
+    },
+    "designator": "U2",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "LM2940T-5.0",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "cf729a9471c59ba8",
+    "rotation": 180,
+    "supplierId": "C434573",
+    "uniqueId": "gge15",
+    "x": 7575,
+    "y": -3019.96,
+    "_center": [
+      7575.005,
+      -3025.688
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 3211.0030000000006,
+      "maxY": -3084.768,
+      "minX": 2943.097,
+      "minY": -3405.232
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 3077.05,
+      "y": -3245
+    },
+    "designator": "U3",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "AMS1117-3.3V",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "bcc3426b2361d54d",
+    "rotation": 90,
+    "supplierId": "C2688239",
+    "uniqueId": "gge16",
+    "x": 3077.05,
+    "y": -3245,
+    "_center": [
+      3077.05,
+      -3245.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 3211.0030000000006,
+      "maxY": -3799.768,
+      "minX": 2943.097,
+      "minY": -4120.232
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 3077.05,
+      "y": -3960
+    },
+    "designator": "U4",
+    "layer": 1,
+    "locked": true,
+    "manufacturerId": "AMS1117-3.3V",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "74598e637012df6d",
+    "rotation": 90,
+    "supplierId": "C2688239",
+    "uniqueId": "gge26",
+    "x": 3077.05,
+    "y": -3960,
+    "_center": [
+      3077.05,
+      -3960.0
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 6785.355900663848,
+      "maxY": -3206.304,
+      "minX": 6543.188,
+      "minY": -3633.706
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 6664.271950331924,
+      "y": -3420.005
+    },
+    "designator": "U5",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "LM2940T-5.0",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "ae81178a50d100c6",
+    "rotation": 90,
+    "supplierId": "C434573",
+    "uniqueId": "gge25",
+    "x": 6670,
+    "y": -3420,
+    "_center": [
+      6664.272,
+      -3420.005
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 4445.79,
+      "maxY": -3903.9380000000006,
+      "minX": 4034.21,
+      "minY": -4267.188
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 4240,
+      "y": -4085.563
+    },
+    "designator": "U6",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "LM2596T-12/NOPB",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "1fd8645e0d096d87",
+    "rotation": 90,
+    "supplierId": "C40196",
+    "uniqueId": "gge43",
+    "x": 4240,
+    "y": -4156.96,
+    "_center": [
+      4240.0,
+      -4085.563
+    ]
+  },
+  {
+    "addIntoBom": true,
+    "availability": {
+      "bbox": "available",
+      "pads": "not-requested"
+    },
+    "bbox": {
+      "maxX": 7095.726,
+      "maxY": -3903.9415,
+      "minX": 6974.274,
+      "minY": -4175.5985
+    },
+    "captureErrors": {},
+    "center": {
+      "x": 7035,
+      "y": -4039.77
+    },
+    "designator": "U7",
+    "layer": 1,
+    "locked": false,
+    "manufacturerId": "SS54",
+    "name": "={Manufacturer Part}",
+    "primitiveId": "e8154dfc283d3ee5",
+    "rotation": -90.00000000000001,
+    "supplierId": "C9900023219",
+    "uniqueId": "gge46",
+    "x": 7035,
+    "y": -4039.7699999999995,
+    "_center": [
+      7035.0,
+      -4039.77
+    ]
+  }
+]

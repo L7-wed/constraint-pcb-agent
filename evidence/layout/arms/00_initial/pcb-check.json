@@ -1,0 +1,2626 @@
+{
+  "passed": false,
+  "summary": {
+    "danglingEnds": 22,
+    "acuteAngles": 6,
+    "nonOrthogonal": 8,
+    "trackOverPad": 0,
+    "clearance": 1,
+    "silkscreenFlipped": 38,
+    "overlappingVias": 0,
+    "singleLayerVias": 7,
+    "widthMismatches": 0,
+    "duplicateSegments": 1,
+    "parallelCoupling": 49,
+    "antennaKeepout": 0,
+    "netlessPours": 0,
+    "viaCrossesPlane": 0,
+    "floatingIslands": 0,
+    "powerNotPoured": 4,
+    "netlessViaInPad": 0,
+    "widthUnderSpec": 4,
+    "silkOverPad": 9,
+    "silkOffBoard": 2,
+    "decapTooFar": 14,
+    "viaInPad": 21,
+    "copperNearEdge": 0,
+    "fiducialMissing": 1,
+    "zoneViolation": 0,
+    "internalOnEdge": 0,
+    "connectorPlugClearance": 1,
+    "connectorMatingBlocked": 0,
+    "connectorOpeningInward": 0,
+    "errors": 1,
+    "warnings": 187,
+    "total": 188
+  },
+  "trackCount": 820,
+  "viaCount": 90,
+  "padCount": 294,
+  "findings": [
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "2426c4f333c45a8c"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 3167.6,
+        "y": -4227.8
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "P11.3",
+      "layer": 1,
+      "primitives": [
+        "40b3e88c19e3c3ce"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 3305,
+        "y": -3265
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "CSI_DAT4",
+      "layer": 1,
+      "primitives": [
+        "f411e702c13e9389"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 3305,
+        "y": -2965
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "TFT_SDI",
+      "layer": 1,
+      "primitives": [
+        "df3005ac202d86e5"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 7220,
+        "y": -2470
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "TFT_SCK",
+      "layer": 1,
+      "primitives": [
+        "8fc48ab6f4cf4bcd"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 7220,
+        "y": -2570
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "TFT_RST",
+      "layer": 1,
+      "primitives": [
+        "0078432f5f810807"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 7210,
+        "y": -2670
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "TFT_DC",
+      "layer": 1,
+      "primitives": [
+        "4345d231233c51a1"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 7210,
+        "y": -2770
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "3.3V",
+      "layer": 1,
+      "primitives": [
+        "2bf6569d4f473c86"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 6246.1,
+        "y": -3065
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "3.3V",
+      "layer": 1,
+      "primitives": [
+        "f8111c182f34ba0c"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 7485,
+        "y": -2950
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "TFT_CS",
+      "layer": 1,
+      "primitives": [
+        "73b35d4d3023add7"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 7210,
+        "y": -2870
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "P21.5",
+      "layer": 2,
+      "primitives": [
+        "233482274c6a22c4"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 6382.7,
+        "y": -3215
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "P21.5",
+      "layer": 1,
+      "primitives": [
+        "307aa6d284e5153a"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 7090,
+        "y": -3110
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "P21.4OUT",
+      "layer": 1,
+      "primitives": [
+        "ec951482e0e40bf1"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 7104.2,
+        "y": -3760
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "P21.5OUT",
+      "layer": 1,
+      "primitives": [
+        "aa1326f30af253e4"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 7235,
+        "y": -3110
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "RX0",
+      "layer": 1,
+      "primitives": [
+        "6a18557cf83bf963"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 5958.5,
+        "y": -3565
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "$1N273",
+      "layer": 1,
+      "primitives": [
+        "31bc02fc6f6cdbe2"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 6645,
+        "y": -4160
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "P22.1",
+      "layer": 1,
+      "primitives": [
+        "c34ece099249fe9b"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 5865,
+        "y": -4045
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "5V",
+      "layer": 2,
+      "primitives": [
+        "ab9064e7bd176adb"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 6329.8,
+        "y": -3133.4
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "GND2",
+      "layer": 2,
+      "primitives": [
+        "39523737c3a5d777"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 3144.9,
+        "y": -3581.2
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "CSI_VSYNC2",
+      "layer": 2,
+      "primitives": [
+        "1aca7361ade2b063"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 5735,
+        "y": -3465
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "P21.3",
+      "layer": 1,
+      "primitives": [
+        "eb0d17bc9fe2e020"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 6960,
+        "y": -3310
+      }
+    },
+    {
+      "type": "dangling-end",
+      "level": "WARN",
+      "net": "P33.12",
+      "layer": 2,
+      "primitives": [
+        "b4e15b34b8a56dc2"
+      ],
+      "message": "track end connects to nothing (no pad/via/track) — unfinished or floating copper",
+      "at": {
+        "x": 7230,
+        "y": -3810
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "3.3V",
+      "layer": 1,
+      "primitives": [
+        "049cb8db691153a7",
+        "1f71eb4e618ba37b"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (\u003c90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 6023.7,
+        "y": -4310
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "CSI_DAT2",
+      "layer": 1,
+      "primitives": [
+        "b637f9794ae51d33",
+        "07617358dad019e2"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (\u003c90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 3305,
+        "y": -2865
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "CSI_DAT4",
+      "layer": 1,
+      "primitives": [
+        "0a2b0f81530a4f62",
+        "f411e702c13e9389"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (\u003c90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 3358.6,
+        "y": -2911.4
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND2",
+      "layer": 2,
+      "primitives": [
+        "39523737c3a5d777",
+        "35b0775d3149f032"
+      ],
+      "angleDeg": 86.02,
+      "message": "trace bends 86° (\u003c90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 3144.9,
+        "y": -3543.8
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "P33.12",
+      "layer": 2,
+      "primitives": [
+        "865e5dbb0818ece0",
+        "b4e15b34b8a56dc2"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (\u003c90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 7035,
+        "y": -3810
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "TX0",
+      "layer": 1,
+      "primitives": [
+        "a7cec3322584ec41",
+        "ff1ab5d2f39cc112"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (\u003c90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 5910,
+        "y": -3455
+      }
+    },
+    {
+      "type": "non-orthogonal",
+      "level": "WARN",
+      "net": "GND2",
+      "layer": 2,
+      "primitives": [
+        "35b0775d3149f032"
+      ],
+      "angleDeg": 3.98,
+      "message": "trace runs at 4.0° — not on the 0/45/90° grid (free-angle routing) [规范 §4.1 推荐45°折线或圆弧 — pcb-design-rules.md]",
+      "at": {
+        "x": 2992.45,
+        "y": -3554.4
+      }
+    },
+    {
+      "type": "non-orthogonal",
+      "level": "WARN",
+      "net": "BAT",
+      "layer": 1,
+      "primitives": [
+        "6b858e4530be7fec"
+      ],
+      "angleDeg": 128.35,
+      "message": "trace runs at 128.4° — not on the 0/45/90° grid (free-angle routing) [规范 §4.1 推荐45°折线或圆弧 — pcb-design-rules.md]",
+      "at": {
+        "x": 6735.05,
+        "y": -3995.65
+      }
+    },
+    {
+      "type": "non-orthogonal",
+      "level": "WARN",
+      "net": "3.3V",
+      "layer": 1,
+      "primitives": [
+        "62f7061ad40a4d65"
+      ],
+      "angleDeg": 100.94,
+      "message": "trace runs at 100.9° — not on the 0/45/90° grid (free-angle routing) [规范 §4.1 推荐45°折线或圆弧 — pcb-design-rules.md]",
+      "at": {
+        "x": 6388.25,
+        "y": -2607.5
+      }
+    },
+    {
+      "type": "non-orthogonal",
+      "level": "WARN",
+      "net": "$1N273",
+      "layer": 1,
+      "primitives": [
+        "7c13a8664027a084"
+      ],
+      "angleDeg": 6.84,
+      "message": "trace runs at 6.8° — not on the 0/45/90° grid (free-angle routing) [规范 §4.1 推荐45°折线或圆弧 — pcb-design-rules.md]",
+      "at": {
+        "x": 6642.5,
+        "y": -3839.7
+      }
+    },
+    {
+      "type": "non-orthogonal",
+      "level": "WARN",
+      "net": "P21.3",
+      "layer": 1,
+      "primitives": [
+        "ba2eecc6e0666c4d"
+      ],
+      "angleDeg": 69.11,
+      "message": "trace runs at 69.1° — not on the 0/45/90° grid (free-angle routing) [规范 §4.1 推荐45°折线或圆弧 — pcb-design-rules.md]",
+      "at": {
+        "x": 6962.5,
+        "y": -3426.55
+      }
+    },
+    {
+      "type": "non-orthogonal",
+      "level": "WARN",
+      "net": "P21.5",
+      "layer": 1,
+      "primitives": [
+        "822cdb96e6781c89"
+      ],
+      "angleDeg": 125.93,
+      "message": "trace runs at 125.9° — not on the 0/45/90° grid (free-angle routing) [规范 §4.1 推荐45°折线或圆弧 — pcb-design-rules.md]",
+      "at": {
+        "x": 7107.5,
+        "y": -3223.45
+      }
+    },
+    {
+      "type": "non-orthogonal",
+      "level": "WARN",
+      "net": "TX0",
+      "layer": 1,
+      "primitives": [
+        "ffae8f568444f413"
+      ],
+      "angleDeg": 116.57,
+      "message": "trace runs at 116.6° — not on the 0/45/90° grid (free-angle routing) [规范 §4.1 推荐45°折线或圆弧 — pcb-design-rules.md]",
+      "at": {
+        "x": 9797.5,
+        "y": -3445
+      }
+    },
+    {
+      "type": "non-orthogonal",
+      "level": "WARN",
+      "net": "P33.12",
+      "layer": 1,
+      "primitives": [
+        "8f22994b140e5ce0"
+      ],
+      "angleDeg": 116.57,
+      "message": "trace runs at 116.6° — not on the 0/45/90° grid (free-angle routing) [规范 §4.1 推荐45°折线或圆弧 — pcb-design-rules.md]",
+      "at": {
+        "x": 7257.5,
+        "y": -4335
+      }
+    },
+    {
+      "type": "single-layer-via",
+      "level": "WARN",
+      "net": "3.3V",
+      "primitives": [
+        "01ae5968e1a4be17"
+      ],
+      "message": "signal via touches tracks on 1 layer(s) — no layer transition (pointless or dangling) [规范 §2 过孔设计 — pcb-design-rules.md]",
+      "at": {
+        "x": 3077.1,
+        "y": -4141.5
+      }
+    },
+    {
+      "type": "single-layer-via",
+      "level": "WARN",
+      "net": "3.3V",
+      "primitives": [
+        "528675547ff03b55"
+      ],
+      "message": "signal via touches tracks on 1 layer(s) — no layer transition (pointless or dangling) [规范 §2 过孔设计 — pcb-design-rules.md]",
+      "at": {
+        "x": 5965.2,
+        "y": -4342.3
+      }
+    },
+    {
+      "type": "single-layer-via",
+      "level": "WARN",
+      "net": "P22.1",
+      "primitives": [
+        "cd389b855e203586"
+      ],
+      "message": "signal via touches tracks on 1 layer(s) — no layer transition (pointless or dangling) [规范 §2 过孔设计 — pcb-design-rules.md]",
+      "at": {
+        "x": 6214.2,
+        "y": -3400.4
+      }
+    },
+    {
+      "type": "single-layer-via",
+      "level": "WARN",
+      "net": "$1N247",
+      "primitives": [
+        "fa03530cde513185"
+      ],
+      "message": "signal via touches tracks on 1 layer(s) — no layer transition (pointless or dangling) [规范 §2 过孔设计 — pcb-design-rules.md]",
+      "at": {
+        "x": 5257.2,
+        "y": -5877.6
+      }
+    },
+    {
+      "type": "single-layer-via",
+      "level": "WARN",
+      "net": "P22.3",
+      "primitives": [
+        "841ae1eaa8a5d576"
+      ],
+      "message": "signal via touches tracks on 1 layer(s) — no layer transition (pointless or dangling) [规范 §2 过孔设计 — pcb-design-rules.md]",
+      "at": {
+        "x": 6359.4,
+        "y": -2582.4
+      }
+    },
+    {
+      "type": "single-layer-via",
+      "level": "WARN",
+      "net": "P22.2",
+      "primitives": [
+        "d28fd7f1ca624fab"
+      ],
+      "message": "signal via touches tracks on 1 layer(s) — no layer transition (pointless or dangling) [规范 §2 过孔设计 — pcb-design-rules.md]",
+      "at": {
+        "x": 5839.6,
+        "y": -2959.9
+      }
+    },
+    {
+      "type": "single-layer-via",
+      "level": "WARN",
+      "net": "P22.2",
+      "primitives": [
+        "36e9e05879bd50ec"
+      ],
+      "message": "signal via touches tracks on 1 layer(s) — no layer transition (pointless or dangling) [规范 §2 过孔设计 — pcb-design-rules.md]",
+      "at": {
+        "x": 5898.6,
+        "y": -4302.3
+      }
+    },
+    {
+      "type": "duplicate-segment",
+      "level": "WARN",
+      "net": "VCC",
+      "layer": 1,
+      "primitives": [
+        "27f6af7476dbed3f",
+        "c57e743b27106af7"
+      ],
+      "message": "collinear overlapping copper (132 mil overlap) — redundant/mergeable"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "CSI_HSYNC",
+        "P11.3"
+      ],
+      "layer": 1,
+      "primitives": [
+        "40b3e88c19e3c3ce",
+        "cbb8bff17a946b3c"
+      ],
+      "message": "parallel traces 27.1 mil apart over 275 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "CSI_DAT2",
+        "CSI_DAT4"
+      ],
+      "layer": 2,
+      "primitives": [
+        "3e11fb390af17f3a",
+        "22676cd8c18a5d3f"
+      ],
+      "message": "parallel traces 20.8 mil apart over 46 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "CSI_DAT2",
+        "CSI_DAT4"
+      ],
+      "layer": 2,
+      "primitives": [
+        "40842bc45ae72ff7",
+        "be97314753274648"
+      ],
+      "message": "parallel traces 18.2 mil apart over 131 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "CSI_DAT3",
+        "CSI_DAT4"
+      ],
+      "layer": 1,
+      "primitives": [
+        "825376920578711f",
+        "0a2b0f81530a4f62"
+      ],
+      "message": "parallel traces 25.8 mil apart over 305 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "CSI_DAT3",
+        "CSI_DAT4"
+      ],
+      "layer": 1,
+      "primitives": [
+        "825376920578711f",
+        "93b07f537adc1849"
+      ],
+      "message": "parallel traces 25.8 mil apart over 26 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "CSI_DAT5",
+        "CSI_DAT7"
+      ],
+      "layer": 1,
+      "primitives": [
+        "e076817884e501fa",
+        "31ffc8a9b2185f02"
+      ],
+      "message": "parallel traces 20.1 mil apart over 117 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "CSI_DAT5",
+        "CSI_DAT7"
+      ],
+      "layer": 2,
+      "primitives": [
+        "a9c3a3d9d52d51bb",
+        "d37e48ce2f0de8ca"
+      ],
+      "message": "parallel traces 29.0 mil apart over 57 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "CSI_DAT6",
+        "CSI_DAT7"
+      ],
+      "layer": 2,
+      "primitives": [
+        "d37e48ce2f0de8ca",
+        "2f95ab6fa00f299a"
+      ],
+      "message": "parallel traces 26.9 mil apart over 21 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "CSI_DAT7",
+        "CSI_DAT9"
+      ],
+      "layer": 1,
+      "primitives": [
+        "99f40df2356df0d0",
+        "3d510266aca6b26f"
+      ],
+      "message": "parallel traces 20.0 mil apart over 175 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "TFT_SCK",
+        "TFT_SDI"
+      ],
+      "layer": 2,
+      "primitives": [
+        "b3ae9bbc30a2b0ef",
+        "a1545df549463da7"
+      ],
+      "message": "parallel traces 24.0 mil apart over 256 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "TFT_DC",
+        "TFT_SDI"
+      ],
+      "layer": 2,
+      "primitives": [
+        "8ba8a6eda4ae25b4",
+        "631ca4499a544cb4"
+      ],
+      "message": "parallel traces 18.3 mil apart over 357 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "TFT_DC",
+        "TFT_SDI"
+      ],
+      "layer": 2,
+      "primitives": [
+        "76b4f08db8901858",
+        "4058b41d17ed336c"
+      ],
+      "message": "parallel traces 25.2 mil apart over 23 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P33.12",
+        "TFT_RST"
+      ],
+      "layer": 2,
+      "primitives": [
+        "a36bceb79a06fc07",
+        "f4fcfe2601b012e6"
+      ],
+      "message": "parallel traces 25.2 mil apart over 176 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P33.12",
+        "TFT_RST"
+      ],
+      "layer": 2,
+      "primitives": [
+        "a039607a1c60b71d",
+        "4f7ec6bdb9549416"
+      ],
+      "message": "parallel traces 20.9 mil apart over 145 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "3.3V",
+        "P33.13"
+      ],
+      "layer": 1,
+      "primitives": [
+        "20ee097e4ccc8844",
+        "bca16aa6483f7ea0"
+      ],
+      "message": "parallel traces 18.2 mil apart over 44 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "3.3V",
+        "P22.2"
+      ],
+      "layer": 2,
+      "primitives": [
+        "dcd11e5627b9eef6",
+        "e117d9711b1404b2"
+      ],
+      "message": "parallel traces 25.2 mil apart over 139 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "3.3V",
+        "P33.12"
+      ],
+      "layer": 2,
+      "primitives": [
+        "981f18a3ce623957",
+        "42a4ab1fb782ace5"
+      ],
+      "message": "parallel traces 23.6 mil apart over 76 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "3.3V",
+        "P22.2"
+      ],
+      "layer": 2,
+      "primitives": [
+        "981f18a3ce623957",
+        "9efa05d47885f7bc"
+      ],
+      "message": "parallel traces 25.2 mil apart over 286 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "3.3V",
+        "P33.12"
+      ],
+      "layer": 2,
+      "primitives": [
+        "8df3ba4201c3c738",
+        "94b8248a348405a2"
+      ],
+      "message": "parallel traces 25.3 mil apart over 24 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "$1N260",
+        "3.3V"
+      ],
+      "layer": 1,
+      "primitives": [
+        "38201d43596cdf4b",
+        "45fad313a7ff9440"
+      ],
+      "message": "parallel traces 20.2 mil apart over 457 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "3.3V",
+        "P22.3"
+      ],
+      "layer": 1,
+      "primitives": [
+        "a6e8aa63e8d3b3df",
+        "935e3788bd61709f"
+      ],
+      "message": "parallel traces 24.5 mil apart over 36 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P22.3",
+        "TFT_CS"
+      ],
+      "layer": 1,
+      "primitives": [
+        "33a19cc0f895e634",
+        "6c4991f47250a440"
+      ],
+      "message": "parallel traces 27.6 mil apart over 52 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.2OUT",
+        "P21.3OUT"
+      ],
+      "layer": 2,
+      "primitives": [
+        "3c78dc2eebbf54a1",
+        "4df615aaf7631c66"
+      ],
+      "message": "parallel traces 29.9 mil apart over 77 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "DJ",
+        "P21.2OUT"
+      ],
+      "layer": 2,
+      "primitives": [
+        "3c78dc2eebbf54a1",
+        "56daba74fca5838d"
+      ],
+      "message": "parallel traces 28.5 mil apart over 23 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.2OUT",
+        "P21.3OUT"
+      ],
+      "layer": 2,
+      "primitives": [
+        "0c3ef672cda27687",
+        "11db35e03eebcf65"
+      ],
+      "message": "parallel traces 18.4 mil apart over 384 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "DJ",
+        "P21.2OUT"
+      ],
+      "layer": 2,
+      "primitives": [
+        "0c3ef672cda27687",
+        "74330907bf3eda24"
+      ],
+      "message": "parallel traces 18.2 mil apart over 271 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.2OUT",
+        "P21.3OUT"
+      ],
+      "layer": 2,
+      "primitives": [
+        "f44a9808631a86f3",
+        "f377db4a664238a0"
+      ],
+      "message": "parallel traces 18.2 mil apart over 82 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.2OUT",
+        "RX0"
+      ],
+      "layer": 1,
+      "primitives": [
+        "e128d138202a5ed7",
+        "8bf03e5455835409"
+      ],
+      "message": "parallel traces 25.2 mil apart over 92 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.4OUT",
+        "P33.12"
+      ],
+      "layer": 2,
+      "primitives": [
+        "4c15c52cbbec1cc5",
+        "b8754ac1ce67f13b"
+      ],
+      "message": "parallel traces 24.2 mil apart over 42 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.4OUT",
+        "P21.5OUT"
+      ],
+      "layer": 2,
+      "primitives": [
+        "a799502e2aacec9c",
+        "5bc7747e99c5327e"
+      ],
+      "message": "parallel traces 25.9 mil apart over 24 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.4OUT",
+        "P21.5OUT"
+      ],
+      "layer": 1,
+      "primitives": [
+        "65e9d788f058b773",
+        "c89874b7f2c045b0"
+      ],
+      "message": "parallel traces 28.7 mil apart over 93 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.4OUT",
+        "P21.5OUT"
+      ],
+      "layer": 1,
+      "primitives": [
+        "b37055de15936ec7",
+        "dc808c5b6852eb9e"
+      ],
+      "message": "parallel traces 27.1 mil apart over 43 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.2",
+        "TX0"
+      ],
+      "layer": 1,
+      "primitives": [
+        "aac90bff2f3e3c45",
+        "a7cec3322584ec41"
+      ],
+      "message": "parallel traces 27.1 mil apart over 350 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.2",
+        "P21.4"
+      ],
+      "layer": 1,
+      "primitives": [
+        "aac90bff2f3e3c45",
+        "c212e68a578e4e66"
+      ],
+      "message": "parallel traces 19.9 mil apart over 180 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "RX0",
+        "TX0"
+      ],
+      "layer": 1,
+      "primitives": [
+        "a7cec3322584ec41",
+        "10f3b3a8d0254dfe"
+      ],
+      "message": "parallel traces 21.8 mil apart over 108 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.2",
+        "TX0"
+      ],
+      "layer": 1,
+      "primitives": [
+        "a7cec3322584ec41",
+        "de15eedaa8fcaf80"
+      ],
+      "message": "parallel traces 23.6 mil apart over 79 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "RX0",
+        "TX0"
+      ],
+      "layer": 1,
+      "primitives": [
+        "10f3b3a8d0254dfe",
+        "57292293c9b3486b"
+      ],
+      "message": "parallel traces 16.8 mil apart over 108 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "$1N259",
+        "BAT"
+      ],
+      "layer": 2,
+      "primitives": [
+        "0f9a32591a30cede",
+        "7562595ff1a17633"
+      ],
+      "message": "parallel traces 20.3 mil apart over 148 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "$1N259",
+        "DJ"
+      ],
+      "layer": 2,
+      "primitives": [
+        "fb414b3e0e40acd1",
+        "74330907bf3eda24"
+      ],
+      "message": "parallel traces 27.7 mil apart over 158 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "$1N259",
+        "P33.10"
+      ],
+      "layer": 2,
+      "primitives": [
+        "af76da012a04e2f8",
+        "36db5786699daacb"
+      ],
+      "message": "parallel traces 25.4 mil apart over 346 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "$1N259",
+        "P33.13"
+      ],
+      "layer": 2,
+      "primitives": [
+        "af76da012a04e2f8",
+        "5bbc5437ef16ca3a"
+      ],
+      "message": "parallel traces 21.8 mil apart over 61 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "$1N260",
+        "3.3V"
+      ],
+      "layer": 1,
+      "primitives": [
+        "d11199553bb0331c",
+        "c8fb02886b1b8602"
+      ],
+      "message": "parallel traces 28.2 mil apart over 98 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P22.1",
+        "P33.13"
+      ],
+      "layer": 2,
+      "primitives": [
+        "fc5915e2b916ea0b",
+        "b37ae7b71bb6894e"
+      ],
+      "message": "parallel traces 20.0 mil apart over 187 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P22.1",
+        "P33.10"
+      ],
+      "layer": 2,
+      "primitives": [
+        "fd8738c04b92f180",
+        "dc99c9b9f7f63a09"
+      ],
+      "message": "parallel traces 25.3 mil apart over 24 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "CSI_DAT6",
+        "CSI_DAT9"
+      ],
+      "layer": 2,
+      "primitives": [
+        "4c02f4ad38411b46",
+        "18d3b724d291c979"
+      ],
+      "message": "parallel traces 26.7 mil apart over 102 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.2",
+        "P21.4"
+      ],
+      "layer": 1,
+      "primitives": [
+        "c212e68a578e4e66",
+        "de15eedaa8fcaf80"
+      ],
+      "message": "parallel traces 23.4 mil apart over 82 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.5OUT",
+        "P33.12"
+      ],
+      "layer": 2,
+      "primitives": [
+        "d880a22ff67eea86",
+        "e4422bdfe2b4023c"
+      ],
+      "message": "parallel traces 27.6 mil apart over 236 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "P21.2",
+        "TX0"
+      ],
+      "layer": 1,
+      "primitives": [
+        "de15eedaa8fcaf80",
+        "57292293c9b3486b"
+      ],
+      "message": "parallel traces 28.6 mil apart over 69 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "$1N273",
+        "BAT"
+      ],
+      "layer": 1,
+      "primitives": [
+        "a77bb4afb2d7542f",
+        "c8d1f64c98f33c05"
+      ],
+      "message": "parallel traces 28.6 mil apart over 99 mil (\u003c 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C3",
+      "primitives": [
+        "0646349b513f8ec5ee23"
+      ],
+      "message": "designator 'C3' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 7240,
+        "y": -2960.27
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C4",
+      "primitives": [
+        "4a7d603b39c5562de18"
+      ],
+      "message": "designator 'C4' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6532.96,
+        "y": -3027.33
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C5",
+      "primitives": [
+        "d6c96d0906b61111e18"
+      ],
+      "message": "designator 'C5' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 7337.96,
+        "y": -3027.33
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C6",
+      "primitives": [
+        "af2fea7cfbe0f7fbee23"
+      ],
+      "message": "designator 'C6' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6435,
+        "y": -2960.27
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C9",
+      "primitives": [
+        "897af030424f1195e27"
+      ],
+      "message": "designator 'C9' is rotated 180° (upside-down (上下颠倒)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 8242.18,
+        "y": -4220.78
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C21",
+      "primitives": [
+        "15cf2bac85d0d6e1e27"
+      ],
+      "message": "designator 'C21' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 5477.68,
+        "y": -3903.94
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C11",
+      "primitives": [
+        "bb42468652dd695ce27"
+      ],
+      "message": "designator 'C11' is rotated 180° (upside-down (上下颠倒)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 8242.18,
+        "y": -3865.78
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C12",
+      "primitives": [
+        "f7a16d637db0b588e18"
+      ],
+      "message": "designator 'C12' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6897.96,
+        "y": -3027.33
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C13",
+      "primitives": [
+        "a28cc0496a3ec1a9ee23"
+      ],
+      "message": "designator 'C13' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6800,
+        "y": -2960.27
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C14",
+      "primitives": [
+        "62ed0371ed7ba68eee23"
+      ],
+      "message": "designator 'C14' is rotated 180° (upside-down (上下颠倒)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6398.05,
+        "y": -3624.65
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C15",
+      "primitives": [
+        "5ecf411485f61ec1e18"
+      ],
+      "message": "designator 'C15' is rotated 180° (upside-down (上下颠倒)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6309.72,
+        "y": -3252.96
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C18",
+      "primitives": [
+        "278e30b79da08ed8ee23"
+      ],
+      "message": "designator 'C18' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 7070,
+        "y": -2960.27
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C19",
+      "primitives": [
+        "a96e07cc8c8dfb26e18"
+      ],
+      "message": "designator 'C19' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6627.96,
+        "y": -3027.33
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C20",
+      "primitives": [
+        "b8e0949ee2b3ce26e27"
+      ],
+      "message": "designator 'C20' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 5832.68,
+        "y": -3903.94
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "CN1",
+      "primitives": [
+        "c46ae4d82371cf10e20"
+      ],
+      "message": "designator 'CN1' is rotated 180° (upside-down (上下颠倒)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 7306.07,
+        "y": -6112.8
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "CN2",
+      "primitives": [
+        "5c12a77f09423bc6e12"
+      ],
+      "message": "designator 'CN2' is rotated 90° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 9740.79,
+        "y": -2712.87
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "CN3",
+      "primitives": [
+        "83968cde4e298c94e12"
+      ],
+      "message": "designator 'CN3' is rotated 90° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 9740.79,
+        "y": -3012.87
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "H1",
+      "primitives": [
+        "06a33360ba3fd7e9e20"
+      ],
+      "message": "designator 'H1' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6268.43,
+        "y": -1460.55
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "SXT1",
+      "primitives": [
+        "9b4d73b334fe4aa7e43"
+      ],
+      "message": "designator 'SXT1' is rotated 90° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 2681,
+        "y": -3624.5
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "H4",
+      "primitives": [
+        "792e41066ad94a2be17"
+      ],
+      "message": "designator 'H4' is rotated 90° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 9740,
+        "y": -3813.27
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "L1",
+      "primitives": [
+        "e6bd8dcd3f37f4e2e14"
+      ],
+      "message": "designator 'L1' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 5122.46,
+        "y": -3903.94
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "LED1",
+      "primitives": [
+        "38658b62661f69afee17"
+      ],
+      "message": "designator 'LED1' is rotated 180° (upside-down (上下颠倒)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 7392.7,
+        "y": -2797.51
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "LED2",
+      "primitives": [
+        "99b182b9748f7295ee17"
+      ],
+      "message": "designator 'LED2' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6465,
+        "y": -4123.74
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "R2",
+      "primitives": [
+        "0707b7ac5774fbe9e16"
+      ],
+      "message": "designator 'R2' is rotated 90° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 7120.99,
+        "y": -4019
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "R3",
+      "primitives": [
+        "3330fae31bb7b6e1e16"
+      ],
+      "message": "designator 'R3' is rotated 180° (upside-down (上下颠倒)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6022.53,
+        "y": -3969.01
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "R4",
+      "primitives": [
+        "d54432e1db382ae9e16"
+      ],
+      "message": "designator 'R4' is rotated 180° (upside-down (上下颠倒)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6037.53,
+        "y": -4079.01
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "R5",
+      "primitives": [
+        "78503d9db24eb59fe16"
+      ],
+      "message": "designator 'R5' is rotated 180° (upside-down (上下颠倒)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6022.53,
+        "y": -4344.01
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "R6",
+      "primitives": [
+        "550593f0056c125ce16"
+      ],
+      "message": "designator 'R6' is rotated 180° (upside-down (上下颠倒)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6417.53,
+        "y": -2649.01
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "R7",
+      "primitives": [
+        "9aaa09b1d00dcde3e16"
+      ],
+      "message": "designator 'R7' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 4866.29,
+        "y": -5819.46
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "R8",
+      "primitives": [
+        "cd12df1bb72b4205e2"
+      ],
+      "message": "designator 'R8' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6689.11,
+        "y": -3727.66
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "SW1",
+      "primitives": [
+        "3bf7b8c70f14b158e43"
+      ],
+      "message": "designator 'SW1' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 7608.98,
+        "y": -4255.65
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "SW7",
+      "primitives": [
+        "592ba990a8fc8b72ee27"
+      ],
+      "message": "designator 'SW7' is rotated 180° (upside-down (上下颠倒)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6942.55,
+        "y": -4102.44
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "U2",
+      "primitives": [
+        "cf729a9471c59ba8e19"
+      ],
+      "message": "designator 'U2' is rotated 180° (upside-down (上下颠倒)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 7788.71,
+        "y": -3151.77
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "U3",
+      "primitives": [
+        "bcc3426b2361d54de21"
+      ],
+      "message": "designator 'U3' is rotated 90° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 2938.1,
+        "y": -3405.23
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "U4",
+      "primitives": [
+        "74598e637012df6de21"
+      ],
+      "message": "designator 'U4' is rotated 90° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 2938.1,
+        "y": -4120.23
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "U5",
+      "primitives": [
+        "ae81178a50d100c6e19"
+      ],
+      "message": "designator 'U5' is rotated 90° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 6538.19,
+        "y": -3633.71
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "U6",
+      "primitives": [
+        "1fd8645e0d096d87e30"
+      ],
+      "message": "designator 'U6' is rotated 90° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 4029.21,
+        "y": -4267.19
+      }
+    },
+    {
+      "type": "silkscreen-flipped",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "U7",
+      "primitives": [
+        "e8154dfc283d3ee5e18"
+      ],
+      "message": "designator 'U7' is rotated 270° (sideways (侧向)) — not upright (放反/朝向不正) [规范 §11.2 位号清晰可辨 — pcb-design-rules.md]",
+      "at": {
+        "x": 7100.73,
+        "y": -3903.94
+      }
+    },
+    {
+      "type": "silk-over-pad",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "U1",
+      "primitives": [
+        "a3517d6a4db6f19de18"
+      ],
+      "message": "silk text Designator \"C2\" overlaps pad U1.6 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+      "at": {
+        "x": 7110,
+        "y": -3433.1
+      }
+    },
+    {
+      "type": "silk-over-pad",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C19",
+      "primitives": [
+        "4a7d603b39c5562de18"
+      ],
+      "message": "silk text Designator \"C4\" overlaps pad C19.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+      "at": {
+        "x": 6590,
+        "y": -3059.5
+      }
+    },
+    {
+      "type": "silk-over-pad",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "U3",
+      "primitives": [
+        "62f4759965711811e18"
+      ],
+      "message": "silk text Designator \"C8\" overlaps pad U3.4 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+      "at": {
+        "x": 3077.1,
+        "y": -3356.6
+      }
+    },
+    {
+      "type": "silk-over-pad",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C8",
+      "primitives": [
+        "c961593b555fb011e18"
+      ],
+      "message": "silk text Designator \"C10\" overlaps pad C8.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+      "at": {
+        "x": 3178.8,
+        "y": -3470
+      }
+    },
+    {
+      "type": "silk-over-pad",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "U1",
+      "primitives": [
+        "804046f02315dc07e20"
+      ],
+      "message": "silk text Designator \"L2\" overlaps pad U1.5 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+      "at": {
+        "x": 7060,
+        "y": -3433.1
+      }
+    },
+    {
+      "type": "silk-over-pad",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "U7",
+      "primitives": [
+        "0707b7ac5774fbe9e16"
+      ],
+      "message": "silk text Designator \"R2\" overlaps pad U7.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+      "at": {
+        "x": 7035,
+        "y": -3945.3
+      }
+    },
+    {
+      "type": "silk-over-pad",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "C15",
+      "primitives": [
+        "098cc8326f736879e24"
+      ],
+      "message": "silk text Designator \"SW3\" overlaps pad C15.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+      "at": {
+        "x": 6222.4,
+        "y": -3215
+      }
+    },
+    {
+      "type": "silk-over-pad",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "U1",
+      "primitives": [
+        "f69fe78b65fb4fcce68"
+      ],
+      "message": "silk text Designator \"U1\" overlaps pad U1.14 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+      "at": {
+        "x": 6860,
+        "y": -3226.9
+      }
+    },
+    {
+      "type": "silk-over-pad",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "R2",
+      "primitives": [
+        "e8154dfc283d3ee5e18"
+      ],
+      "message": "silk text Designator \"U7\" overlaps pad R2.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+      "at": {
+        "x": 7155,
+        "y": -3931.8
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "VCC",
+      "designator": "C1",
+      "message": "decoupling cap C1 sits 511mil (13.0mm) from the nearest VCC pin U2.1 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 7373.6,
+        "y": -3433.3
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "VCC",
+      "designator": "C11",
+      "message": "decoupling cap C11 sits 862mil (21.9mm) from the nearest VCC pin U2.1 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 8206.8,
+        "y": -3698.2
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "5V",
+      "designator": "C12",
+      "message": "decoupling cap C12 sits 112mil (2.9mm) from the nearest 5V pin U1.14 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 6860,
+        "y": -3114.6
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "5V",
+      "designator": "C13",
+      "message": "decoupling cap C13 sits 180mil (4.6mm) from the nearest 5V pin U1.14 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 6724.8,
+        "y": -3107.4
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "VCC",
+      "designator": "C16",
+      "message": "decoupling cap C16 sits 387mil (9.8mm) from the nearest VCC pin U2.1 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 7373.6,
+        "y": -3263.3
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "VCC",
+      "designator": "C17",
+      "message": "decoupling cap C17 sits 476mil (12.1mm) from the nearest VCC pin U5.1 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 7127.6,
+        "y": -3650
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "5V",
+      "designator": "C18",
+      "message": "decoupling cap C18 sits 180mil (4.6mm) from the nearest 5V pin U1.14 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 6994.8,
+        "y": -3107.4
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "5V",
+      "designator": "C19",
+      "message": "decoupling cap C19 sits 221mil (5.6mm) from the nearest 5V pin U5.3 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 6590,
+        "y": -3114.6
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "VCC",
+      "designator": "C2",
+      "message": "decoupling cap C2 sits 458mil (11.6mm) from the nearest VCC pin U5.1 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 7127.6,
+        "y": -3540
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "5V",
+      "designator": "C3",
+      "message": "decoupling cap C3 sits 322mil (8.2mm) from the nearest 5V pin U2.3 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 7164.8,
+        "y": -3107.4
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "5V",
+      "designator": "C4",
+      "message": "decoupling cap C4 sits 270mil (6.9mm) from the nearest 5V pin U5.3 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 6495,
+        "y": -3114.6
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "5V",
+      "designator": "C5",
+      "message": "decoupling cap C5 sits 199mil (5.1mm) from the nearest 5V pin U2.3 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 7300,
+        "y": -3114.6
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "5V",
+      "designator": "C6",
+      "message": "decoupling cap C6 sits 376mil (9.6mm) from the nearest 5V pin U5.3 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 6359.8,
+        "y": -3107.4
+      }
+    },
+    {
+      "type": "decap-too-far",
+      "level": "WARN",
+      "net": "VCC",
+      "designator": "C9",
+      "message": "decoupling cap C9 sits 1162mil (29.5mm) from the nearest VCC pin U2.1 — a decap must hug its IC (≤100mil / 2.54mm) [规范 §3.1 去耦电容紧贴IC — pcb-design-rules.md]",
+      "at": {
+        "x": 8206.8,
+        "y": -4053.2
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "U3",
+      "primitives": [
+        "b4d562713258f098"
+      ],
+      "message": "via sits ON pad U3.1 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 3167.6,
+        "y": -3163.4
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "C14",
+      "primitives": [
+        "6f9c9641ae092694"
+      ],
+      "message": "via sits ON pad C14.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 6379.9,
+        "y": -3528.2
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "SW3",
+      "primitives": [
+        "a03be3bac21ca7a2"
+      ],
+      "message": "via sits ON pad SW3.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 6458.4,
+        "y": -3381.2
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "SW3",
+      "primitives": [
+        "d6d794e906e8290f"
+      ],
+      "message": "via sits ON pad SW3.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 6479.6,
+        "y": -3330
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "C4",
+      "primitives": [
+        "2049e4050ab63add"
+      ],
+      "message": "via sits ON pad C4.1 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 6473.8,
+        "y": -3080.7
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "C6",
+      "primitives": [
+        "7bbf2b05c579f165"
+      ],
+      "message": "via sits ON pad C6.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 6359.8,
+        "y": -3029.6
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "L2",
+      "primitives": [
+        "ee32a8b770ca4d27"
+      ],
+      "message": "via sits ON pad L2.1 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 6943.6,
+        "y": -3666.2
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "C2",
+      "primitives": [
+        "898553ab5fbb8134"
+      ],
+      "message": "via sits ON pad C2.1 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 7093.6,
+        "y": -3518.8
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "U1",
+      "primitives": [
+        "cfb45eceabf15cc7"
+      ],
+      "message": "via sits ON pad U1.7 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 7160,
+        "y": -3463.1
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "$1N259",
+      "designator": "U7",
+      "primitives": [
+        "a562ff7b6bd02e32"
+      ],
+      "message": "via sits ON pad U7.1 (net $1N259) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 7005,
+        "y": -3945.3
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "$1N259",
+      "designator": "L1",
+      "primitives": [
+        "e41662c9c0b7f1bd"
+      ],
+      "message": "via sits ON pad L1.1 (net $1N259) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 5045,
+        "y": -4103.2
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "3.3",
+      "designator": "U4",
+      "primitives": [
+        "3e1c903743afb72b"
+      ],
+      "message": "via sits ON pad U4.2 (net 3.3) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 3098.3,
+        "y": -3827.2
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "3.3",
+      "designator": "C7",
+      "primitives": [
+        "22e6918e54ae422c"
+      ],
+      "message": "via sits ON pad C7.1 (net 3.3) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 3150.5,
+        "y": -3721.4
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "3.3",
+      "designator": "U3",
+      "primitives": [
+        "b337afb0a6c85fd6"
+      ],
+      "message": "via sits ON pad U3.2 (net 3.3) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 3077.1,
+        "y": -3163.4
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "3.3",
+      "designator": "U3",
+      "primitives": [
+        "254263f551a60dcc"
+      ],
+      "message": "via sits ON pad U3.4 (net 3.3) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 3077.1,
+        "y": -3326.6
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "5V",
+      "designator": "U3",
+      "primitives": [
+        "014aa04295504a6c"
+      ],
+      "message": "via sits ON pad U3.3 (net 5V) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 3016.5,
+        "y": -3133.4
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "5V",
+      "designator": "C5",
+      "primitives": [
+        "40dcbe9496a856de"
+      ],
+      "message": "via sits ON pad C5.2 (net 5V) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 7278.8,
+        "y": -3093.4
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND2",
+      "designator": "L3",
+      "primitives": [
+        "ef344656c0113f81"
+      ],
+      "message": "via sits ON pad L3.2 (net GND2) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 6951.4,
+        "y": -3581.2
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND2",
+      "designator": "C10",
+      "primitives": [
+        "1a900c59e22a4a21"
+      ],
+      "message": "via sits ON pad C10.1 (net GND2) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 3144.9,
+        "y": -3543.8
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "VCC",
+      "designator": "C2",
+      "primitives": [
+        "d223b2cece046a56"
+      ],
+      "message": "via sits ON pad C2.2 (net VCC) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 7148.8,
+        "y": -3518.8
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "VCC",
+      "designator": "C1",
+      "primitives": [
+        "1344e661f3f177d1"
+      ],
+      "message": "via sits ON pad C1.1 (net VCC) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 7352.4,
+        "y": -3454.5
+      }
+    },
+    {
+      "type": "fiducial-missing",
+      "level": "INFO",
+      "message": "board has 88 top-layer pads (SMT-scale) but only 0 fiducial(s) (FID*/MARK*) — SMT wants ≥3 non-collinear 1mm marks (JLC panel rails add their own; local marks needed for fine-pitch) [规范 §9 Mark点设计 — pcb-design-rules.md]"
+    },
+    {
+      "type": "clearance",
+      "level": "ERROR",
+      "net": "P21.5",
+      "layer": 1,
+      "designator": "C6",
+      "primitives": [
+        "58795795ff733707"
+      ],
+      "message": "track (net P21.5) runs 0.0mil from pad C6.1 (net 5V) — under the 6mil spacing rule [规范 §1.1 最小间距 — pcb-design-rules.md]",
+      "at": {
+        "x": 6359.8,
+        "y": -3107.4
+      }
+    },
+    {
+      "type": "connector-plug-clearance",
+      "level": "WARN",
+      "designator": "CN2",
+      "primitives": [
+        "5c12a77f09423bc6",
+        "83968cde4e298c94"
+      ],
+      "message": "CN2 ↔ CN3 center distance 7.62mm (300mil) \u003c 7.73mm required by their plug envelopes (CN2 7.73mm[fallback], CN3 7.73mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+      "at": {
+        "x": 9800,
+        "y": -2750
+      }
+    },
+    {
+      "type": "silk-off-board",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "CN1",
+      "primitives": [
+        "c46ae4d82371cf10e20"
+      ],
+      "message": "silkscreen text 'CN1' extends outside the board outline (text 7235..7306 × -6158..-6113 mil, board 2650..9950 × -6150..-1250) — it will not be printed; move it with `pcb silk-set --ids c46ae4d82371cf10e20 --x … --y …`",
+      "at": {
+        "x": 7306.07,
+        "y": -6112.8
+      }
+    },
+    {
+      "type": "silk-off-board",
+      "level": "WARN",
+      "layer": 3,
+      "designator": "SXT1",
+      "primitives": [
+        "9b4d73b334fe4aa7e43"
+      ],
+      "message": "silkscreen text 'SXT1' extends outside the board outline (text 2636..2681 × -3624..-3526 mil, board 2650..9950 × -6150..-1250) — it will not be printed; move it with `pcb silk-set --ids 9b4d73b334fe4aa7e43 --x … --y …`",
+      "at": {
+        "x": 2681,
+        "y": -3624.5
+      }
+    },
+    {
+      "type": "power-not-poured",
+      "level": "WARN",
+      "net": "5V",
+      "message": "power net 5V (13 pads) has no copper pour/plane — power should be poured, not carried by thin tracks: `pcb pour-fit --net 5V` (2-layer) or `pcb power-planes` (4-layer) [规范 §5.2 铺铜策略 — pcb-design-rules.md]"
+    },
+    {
+      "type": "power-not-poured",
+      "level": "WARN",
+      "net": "GND1",
+      "message": "power net GND1 (3 pads) has no copper pour/plane — power should be poured, not carried by thin tracks: `pcb pour-fit --net GND1` (2-layer) or `pcb power-planes` (4-layer) [规范 §5.2 铺铜策略 — pcb-design-rules.md]"
+    },
+    {
+      "type": "power-not-poured",
+      "level": "WARN",
+      "net": "GND2",
+      "message": "power net GND2 (3 pads) has no copper pour/plane — power should be poured, not carried by thin tracks: `pcb pour-fit --net GND2` (2-layer) or `pcb power-planes` (4-layer) [规范 §5.2 铺铜策略 — pcb-design-rules.md]"
+    },
+    {
+      "type": "power-not-poured",
+      "level": "WARN",
+      "net": "VCC",
+      "message": "power net VCC (10 pads) has no copper pour/plane — power should be poured, not carried by thin tracks: `pcb pour-fit --net VCC` (2-layer) or `pcb power-planes` (4-layer) [规范 §5.2 铺铜策略 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-under-spec",
+      "level": "WARN",
+      "net": "5V",
+      "primitives": [
+        "36bde0b5595c5041"
+      ],
+      "widths": [
+        10,
+        15.75
+      ],
+      "message": "power net 5V: 35 track(s) below the power-trunk spec width 15.7 mil (thinnest 10 mil) — widen for current capacity (route-short sizes by role; pour it instead, or --width-power to override) [规范 §1.2 推荐线宽 — pcb-design-rules.md]",
+      "at": {
+        "x": 6359.8,
+        "y": -3152.25
+      }
+    },
+    {
+      "type": "width-under-spec",
+      "level": "WARN",
+      "net": "GND",
+      "primitives": [
+        "1bc7d2ce5e538d8d"
+      ],
+      "widths": [
+        10,
+        19.69
+      ],
+      "message": "power net GND: 103 track(s) below the gnd spec width 19.7 mil (thinnest 10 mil) — widen for current capacity (route-short sizes by role; pour it instead, or --width-power to override) [规范 §1.2 推荐线宽 — pcb-design-rules.md]",
+      "at": {
+        "x": 6245.9,
+        "y": -3153.3
+      }
+    },
+    {
+      "type": "width-under-spec",
+      "level": "WARN",
+      "net": "GND1",
+      "primitives": [
+        "d8550ac7d0552234"
+      ],
+      "widths": [
+        10,
+        19.69
+      ],
+      "message": "power net GND1: 20 track(s) below the gnd spec width 19.7 mil (thinnest 10 mil) — widen for current capacity (route-short sizes by role; pour it instead, or --width-power to override) [规范 §1.2 推荐线宽 — pcb-design-rules.md]",
+      "at": {
+        "x": 6977.6,
+        "y": -3660.1
+      }
+    },
+    {
+      "type": "width-under-spec",
+      "level": "WARN",
+      "net": "GND2",
+      "primitives": [
+        "0bf1e78c4041ffbc"
+      ],
+      "widths": [
+        10,
+        19.69
+      ],
+      "message": "power net GND2: 10 track(s) below the gnd spec width 19.7 mil (thinnest 10 mil) — widen for current capacity (route-short sizes by role; pour it instead, or --width-power to override) [规范 §1.2 推荐线宽 — pcb-design-rules.md]",
+      "at": {
+        "x": 6201.4,
+        "y": -3666.15
+      }
+    }
+  ],
+  "incomplete": false,
+  "coverage": {
+    "complete": true,
+    "componentsInventoryKnown": true,
+    "padsInventoryKnown": true,
+    "componentCount": 60,
+    "totalPads": 294,
+    "knownGeometryPads": 294,
+    "unsupportedGeometryPads": 0,
+    "unknownGeometryPads": 0,
+    "legacyGeometryPads": 0
+  }
+}

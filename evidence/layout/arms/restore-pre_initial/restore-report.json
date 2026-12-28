@@ -1,0 +1,163 @@
+{
+  "ok": true,
+  "movedCount": 24,
+  "writeErrors": 0,
+  "maxCenterErrorMil": 0.0001,
+  "maxRotationErrorDeg": 0.0,
+  "steps": [
+    {
+      "step": "restore_center",
+      "ref": "C14",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "step": "restore_center",
+      "ref": "C15",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "C17",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "C19",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "C2",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "C4",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "C6",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "H2",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "H4",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "L2",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "L3",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "LED2",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "R1",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "R3",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "R4",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "R5",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_rotation",
+      "ref": "R6",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "step": "restore_center",
+      "ref": "R6",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "R8",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "SW1",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "SW2",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "SW3",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "SW4",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "SW5",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "restore_center",
+      "ref": "U5",
+      "exit_code": 0,
+      "stderr": "last reload — pcb.components.list (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable\n"
+    },
+    {
+      "step": "relock_original",
+      "exit_code": 0
+    }
+  ]
+}

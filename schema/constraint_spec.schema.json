@@ -1,21 +1,74 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "ConstraintSpec",
-  "description": "约束驱动型 PCB 设计 Agent 的分级约束规范表数据契约",
+  "description": "约束驱动型 PCB 设计 Agent 的分级约束规范表数据契约（支持布线约束与 layout 布局约束）",
   "type": "object",
-  "required": ["schemaVersion", "project", "constraints"],
+  "required": [
+    "schemaVersion",
+    "project",
+    "constraints"
+  ],
   "properties": {
-    "schemaVersion": { "type": "integer", "const": 1 },
-    "project": { "type": "string", "description": "工程或案例名称" },
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "project": {
+      "type": "string",
+      "description": "工程或案例名称"
+    },
     "sourceDocuments": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name", "version"],
+        "required": [
+          "name",
+          "version"
+        ],
         "properties": {
-          "name": { "type": "string" },
-          "version": { "type": "string" },
-          "pages": { "type": "string" }
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "pages": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "layoutOptions": {
+      "type": "object",
+      "description": "可选的布局优化运行参数；movableRefs 为允许移动的子集，其余器件固定",
+      "properties": {
+        "movableRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "lockedRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "minGapMil": {
+          "type": "number",
+          "minimum": 0
+        },
+        "boardMarginMil": {
+          "type": "number",
+          "minimum": 0
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "iterations": {
+          "type": "integer",
+          "minimum": 1
         }
       }
     },
@@ -23,19 +76,285 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "source", "scope", "quantified_rule", "priority", "enforce_layer", "verify_command", "confidence", "human_confirmed"],
+        "required": [
+          "id",
+          "source",
+          "scope",
+          "quantified_rule",
+          "priority",
+          "enforce_layer",
+          "verify_command",
+          "confidence",
+          "human_confirmed"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^C-[A-Z0-9]+-\\d{3}$" },
-          "source": { "type": "string", "description": "来源文件、章节/页码与版本" },
-          "scope": { "type": "string", "description": "适用网络、器件或区域，如 net:+5V 或 ref:U1,C3" },
-          "quantified_rule": { "type": "string", "description": "量化表达式，禁止尽量/远离等模糊词" },
-          "priority": { "type": "string", "enum": ["P0", "P1", "P2"] },
-          "enforce_layer": { "type": "string", "enum": ["A", "B", "C"], "description": "A=EDA规则可注入 B=脚本可测量 C=人工复核" },
-          "verify_command": { "type": "string", "description": "对应机器验证命令" },
-          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
-          "human_confirmed": { "type": "boolean" }
-        }
+          "id": {
+            "type": "string",
+            "pattern": "^C-[A-Z0-9]+-\\d{3}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "routing",
+              "layout"
+            ],
+            "default": "routing"
+          },
+          "source": {
+            "type": "string",
+            "description": "来源文件、章节/页码与版本"
+          },
+          "scope": {
+            "type": "string",
+            "description": "适用网络、器件或区域，如 net:+5V、ref:U1,C3 或 layout:U4,C6"
+          },
+          "quantified_rule": {
+            "type": "string",
+            "description": "量化表达式，禁止尽量/远离等模糊词"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "P0",
+              "P1",
+              "P2"
+            ]
+          },
+          "enforce_layer": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ],
+            "description": "A=EDA规则可注入 B=脚本可测量 C=人工复核"
+          },
+          "verify_command": {
+            "type": "string",
+            "description": "对应机器验证命令"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "human_confirmed": {
+            "type": "boolean"
+          },
+          "layout": {
+            "$ref": "#/$defs/layoutConstraint"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "layout"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "layout"
+              ],
+              "properties": {
+                "enforce_layer": {
+                  "enum": [
+                    "B",
+                    "C"
+                  ]
+                }
+              },
+              "not": {
+                "required": [
+                  "eda_action"
+                ]
+              }
+            }
+          }
+        ]
       }
+    }
+  },
+  "$defs": {
+    "layoutConstraint": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "decoupling_distance",
+            "loop_perimeter",
+            "board_edge",
+            "min_spacing"
+          ]
+        },
+        "hard": {
+          "type": "boolean"
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "decoupling_distance"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cap_refs",
+              "ic_ref",
+              "power_net",
+              "max_distance_mil"
+            ],
+            "properties": {
+              "cap_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "ic_ref": {
+                "type": "string"
+              },
+              "power_net": {
+                "type": "string"
+              },
+              "max_distance_mil": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "measure": {
+                "type": "string",
+                "enum": [
+                  "pad",
+                  "center"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "loop_perimeter"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cap_refs",
+              "ic_ref",
+              "power_net",
+              "max_perimeter_mil"
+            ],
+            "properties": {
+              "cap_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "ic_ref": {
+                "type": "string"
+              },
+              "power_net": {
+                "type": "string"
+              },
+              "ground_net": {
+                "type": "string"
+              },
+              "max_perimeter_mil": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "board_edge"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "refs",
+              "edge",
+              "max_distance_mil"
+            ],
+            "properties": {
+              "refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "edge": {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "right",
+                  "top",
+                  "bottom"
+                ]
+              },
+              "min_distance_mil": {
+                "type": "number",
+                "minimum": 0
+              },
+              "max_distance_mil": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "min_spacing"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "refs",
+              "min_gap_mil"
+            ],
+            "properties": {
+              "refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "min_gap_mil": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

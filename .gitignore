@@ -17,3 +17,7 @@ HANDOFF.md
 *HANDOFF*
 *交接日志*
 handover/
+
+# 工程备份归档包含完整原理图与PCB，体积大且含工程隐私，严禁提交公开仓库
+*.epro2
+*.epro

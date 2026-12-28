@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "passed": 429,
+  "passed": 438,
   "failed": 0,
-  "total": 429,
+  "total": 438,
   "results": [
     {
       "name": "rules_domain_files==7",
@@ -2146,6 +2146,51 @@
     },
     {
       "name": "case3_smartcar_camera:offline_solve_checks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "layout_spec_gate_ok",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "schema_declares_layout_kind_and_layout",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "layout_forbid_A_layer",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "layout_forbid_eda_action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "layout_forbid_missing_layout",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "layout_forbid_nonpositive_limit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "layout_forbid_edge_min_gt_max",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "layout_forbid_vague_wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "layout_forbid_low_confidence",
       "pass": true,
       "detail": ""
     }

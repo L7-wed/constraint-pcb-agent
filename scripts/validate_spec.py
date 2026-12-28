@@ -26,6 +26,71 @@ ALLOWED_CMD = {
     "pcb config clearance", "pcb config track", "pcb config via",
     "pcb config bind", "pcb net-class create",
 }
+LAYOUT_TYPES = {"decoupling_distance", "loop_perimeter", "board_edge", "min_spacing"}
+EDGES = {"left", "right", "top", "bottom"}
+
+
+def _is_num(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and abs(v) != float("inf")
+
+
+def _is_str_list(v) -> bool:
+    return isinstance(v, list) and bool(v) and all(isinstance(x, str) and x for x in v)
+
+
+def validate_layout(lc, tag: str) -> list:
+    """layout 布局约束字段校验（纯函数，返回错误列表）。"""
+    errs = []
+    if not isinstance(lc, dict):
+        return [f"{tag} layout 必须是对象"]
+    ltype = lc.get("type")
+    if ltype not in LAYOUT_TYPES:
+        return [f"{tag} layout.type 非法: {ltype}（允许 {sorted(LAYOUT_TYPES)}）"]
+    if "hard" in lc and not isinstance(lc["hard"], bool):
+        errs.append(f"{tag} layout.hard 必须是布尔值")
+    if "weight" in lc and (not _is_num(lc["weight"]) or lc["weight"] <= 0):
+        errs.append(f"{tag} layout.weight 必须是 >0 的有限数值")
+
+    if ltype == "decoupling_distance":
+        if not _is_str_list(lc.get("cap_refs")):
+            errs.append(f"{tag} decoupling_distance 需要非空字符串数组 cap_refs")
+        if not isinstance(lc.get("ic_ref"), str) or not lc["ic_ref"]:
+            errs.append(f"{tag} decoupling_distance 缺少 ic_ref")
+        if not isinstance(lc.get("power_net"), str) or not lc["power_net"]:
+            errs.append(f"{tag} decoupling_distance 缺少 power_net")
+        if not _is_num(lc.get("max_distance_mil")) or lc["max_distance_mil"] <= 0:
+            errs.append(f"{tag} decoupling_distance max_distance_mil 必须 >0")
+        if lc.get("measure", "pad") not in ("pad", "center"):
+            errs.append(f"{tag} decoupling_distance measure 仅允许 pad|center")
+    elif ltype == "loop_perimeter":
+        if not _is_str_list(lc.get("cap_refs")):
+            errs.append(f"{tag} loop_perimeter 需要非空字符串数组 cap_refs")
+        if not isinstance(lc.get("ic_ref"), str) or not lc["ic_ref"]:
+            errs.append(f"{tag} loop_perimeter 缺少 ic_ref")
+        if not isinstance(lc.get("power_net"), str) or not lc["power_net"]:
+            errs.append(f"{tag} loop_perimeter 缺少 power_net")
+        if "ground_net" in lc and (not isinstance(lc["ground_net"], str) or not lc["ground_net"]):
+            errs.append(f"{tag} loop_perimeter ground_net 必须为非空字符串")
+        if not _is_num(lc.get("max_perimeter_mil")) or lc["max_perimeter_mil"] <= 0:
+            errs.append(f"{tag} loop_perimeter max_perimeter_mil 必须 >0")
+    elif ltype == "board_edge":
+        if not _is_str_list(lc.get("refs")):
+            errs.append(f"{tag} board_edge 需要非空字符串数组 refs")
+        if lc.get("edge") not in EDGES:
+            errs.append(f"{tag} board_edge edge 必须为 left|right|top|bottom")
+        if not _is_num(lc.get("max_distance_mil")) or lc["max_distance_mil"] <= 0:
+            errs.append(f"{tag} board_edge max_distance_mil 必须 >0")
+        if "min_distance_mil" in lc:
+            if not _is_num(lc["min_distance_mil"]) or lc["min_distance_mil"] < 0:
+                errs.append(f"{tag} board_edge min_distance_mil 必须 >=0")
+            elif _is_num(lc.get("max_distance_mil")) and lc["min_distance_mil"] > lc["max_distance_mil"]:
+                errs.append(f"{tag} board_edge min_distance_mil 不得大于 max_distance_mil")
+    elif ltype == "min_spacing":
+        if not _is_str_list(lc.get("refs")):
+            errs.append(f"{tag} min_spacing 需要非空字符串数组 refs（['*'] 表示全部）")
+        if not _is_num(lc.get("min_gap_mil")) or lc["min_gap_mil"] < 0:
+            errs.append(f"{tag} min_spacing min_gap_mil 必须 >=0")
+    return errs
 
 
 def validate(spec: dict) -> dict:
@@ -98,12 +163,43 @@ def validate(spec: dict) -> dict:
         if not isinstance(c.get("human_confirmed"), bool):
             errors.append(f"{tag} [{cid}] human_confirmed 必须是布尔值")
 
+        kind = c.get("kind", "routing")
+        if kind not in ("routing", "layout"):
+            errors.append(f"{tag} [{cid}] kind 非法: {kind}（仅允许 routing|layout）")
+        if kind == "layout" or "layout" in c:
+            if kind != "layout":
+                errors.append(f"{tag} [{cid}] 含 layout 字段时 kind 必须显式为 layout")
+            if c.get("enforce_layer") not in ("B", "C"):
+                errors.append(f"{tag} [{cid}] layout 约束为脚本测量/人工复核类，enforce_layer 仅允许 B 或 C")
+            if "eda_action" in c:
+                errors.append(f"{tag} [{cid}] layout 约束禁止声明 eda_action（不得冒充 EDA 电气规则注入）")
+            if "layout" in c:
+                errors.extend(validate_layout(c["layout"], f"{tag} [{cid}]"))
+            else:
+                errors.append(f"{tag} [{cid}] kind=layout 时缺少必填 layout 对象")
+
         action = c.get("eda_action")
         if c.get("enforce_layer") == "A":
             if not action:
                 warnings.append(f"{cid} 为 A 类但未声明 eda_action，编译器将跳过且不猜测参数")
             elif not isinstance(action, dict) or action.get("cmd") not in ALLOWED_CMD:
                 errors.append(f"{tag} [{cid}] eda_action.cmd 不在允许清单: {action}")
+
+    lo = spec.get("layoutOptions")
+    if lo is not None:
+        if not isinstance(lo, dict):
+            errors.append("layoutOptions 必须是对象")
+        else:
+            if "movableRefs" in lo and not _is_str_list(lo["movableRefs"]):
+                errors.append("layoutOptions.movableRefs 必须为非空字符串数组")
+            if "lockedRefs" in lo and not isinstance(lo["lockedRefs"], list):
+                errors.append("layoutOptions.lockedRefs 必须为数组")
+            for nk, allow_zero in (("minGapMil", True), ("boardMarginMil", True)):
+                if nk in lo and (not _is_num(lo[nk]) or (lo[nk] < 0) or (not allow_zero and lo[nk] == 0)):
+                    errors.append(f"layoutOptions.{nk} 数值非法")
+            for ik in ("seed", "iterations"):
+                if ik in lo and (not isinstance(lo[ik], int) or isinstance(lo[ik], bool) or (ik == "iterations" and lo[ik] < 1)):
+                    errors.append(f"layoutOptions.{ik} 必须为合法整数")
 
     return {"ok": not errors, "errors": errors, "warnings": warnings, "stats": stats}
 

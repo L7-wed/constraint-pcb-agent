@@ -1,0 +1,584 @@
+{
+  "applied": 0,
+  "diags": [
+    {
+      "designator": "CN1",
+      "reason": "board-edge connector — skipped, use `place-constrained` to seat it on the edge"
+    },
+    {
+      "designator": "CN3",
+      "reason": "board-edge connector — skipped, use `place-constrained` to seat it on the edge"
+    },
+    {
+      "designator": "R7",
+      "reason": "no shared net path to a main chip"
+    },
+    {
+      "designator": "SCREW2",
+      "reason": "no shared net path to a main chip"
+    },
+    {
+      "designator": "SCREW3",
+      "reason": "no shared net path to a main chip"
+    },
+    {
+      "designator": "SCREW4",
+      "reason": "no shared net path to a main chip"
+    },
+    {
+      "designator": "C10",
+      "reason": "no free slot on SXT1's left edge within 2000mil of its pin (keep-outs/board edge/other satellites)"
+    },
+    {
+      "designator": "C7",
+      "reason": "no free slot on SXT1's left edge within 2000mil of its pin (keep-outs/board edge/other satellites)"
+    },
+    {
+      "designator": "C8",
+      "reason": "no free slot on SXT1's left edge within 2000mil of its pin (keep-outs/board edge/other satellites)"
+    },
+    {
+      "designator": "U3",
+      "reason": "no free slot on SXT1's left edge within 2000mil of its pin (keep-outs/board edge/other satellites)"
+    }
+  ],
+  "dryRun": true,
+  "failures": null,
+  "mains": [
+    "SXT1",
+    "LQ-TC264-SYSVC-S",
+    "U1"
+  ],
+  "moves": [
+    {
+      "id": "3330fae31bb7b6e1",
+      "designator": "R3",
+      "newX": 6216.47,
+      "newY": -3710,
+      "newRot": 180,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "right",
+      "targetNet": "P22.0",
+      "via": "local"
+    },
+    {
+      "id": "536679f2b0bc684d",
+      "designator": "SW2",
+      "newX": 6338.06,
+      "newY": -3845,
+      "newRot": 0,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "right",
+      "targetNet": "P22.0",
+      "via": "local"
+    },
+    {
+      "id": "d54432e1db382ae9",
+      "designator": "R4",
+      "newX": 6216.47,
+      "newY": -3610,
+      "newRot": 180,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "right",
+      "targetNet": "P22.1",
+      "via": "local"
+    },
+    {
+      "id": "78503d9db24eb59f",
+      "designator": "R5",
+      "newX": 6216.47,
+      "newY": -3520,
+      "newRot": 180,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "right",
+      "targetNet": "P22.2",
+      "via": "local"
+    },
+    {
+      "id": "098cc8326f736879",
+      "designator": "SW3",
+      "newX": 6338.06,
+      "newY": -3385,
+      "newRot": 0,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "right",
+      "targetNet": "P22.1",
+      "via": "local"
+    },
+    {
+      "id": "f87a618daac50933",
+      "designator": "SW4",
+      "newX": 6338.06,
+      "newY": -3200,
+      "newRot": 0,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "right",
+      "targetNet": "P22.2",
+      "via": "local"
+    },
+    {
+      "id": "792e41066ad94a2b",
+      "designator": "H4",
+      "newX": 6213.94,
+      "newY": -2880,
+      "newRot": 90,
+      "setRot": false,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "right",
+      "targetNet": "RX0",
+      "via": "local"
+    },
+    {
+      "id": "0e1129f7dcf0cde8",
+      "designator": "SW5",
+      "newX": 6338.06,
+      "newY": -4030,
+      "newRot": 0,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "right",
+      "targetNet": "P22.3",
+      "via": "local"
+    },
+    {
+      "id": "62ed0371ed7ba68e",
+      "designator": "C14",
+      "newX": 6252.39,
+      "newY": -2565.35,
+      "newRot": 180,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "right",
+      "targetNet": "3.3V",
+      "via": "local"
+    },
+    {
+      "id": "5ecf411485f61ec1",
+      "designator": "C15",
+      "newX": 6218.66,
+      "newY": -2430,
+      "newRot": 180,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "right",
+      "targetNet": "3.3V",
+      "via": "local"
+    },
+    {
+      "id": "e802ada93f90a629",
+      "designator": "R1",
+      "newX": 6216.47,
+      "newY": -2340,
+      "newRot": 0,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "right",
+      "targetNet": "3.3V",
+      "via": "local"
+    },
+    {
+      "id": "550593f0056c125c",
+      "designator": "R6",
+      "newX": 6216.47,
+      "newY": -2250,
+      "newRot": 0,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "right",
+      "targetNet": "3.3V",
+      "via": "local"
+    },
+    {
+      "id": "06a33360ba3fd7e9",
+      "designator": "H1",
+      "newX": 6211.19,
+      "newY": -1825,
+      "newRot": -90,
+      "setRot": false,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "right",
+      "targetNet": "TFT_CS",
+      "via": "local"
+    },
+    {
+      "id": "b8e0949ee2b3ce26",
+      "designator": "C20",
+      "newX": 5665.1,
+      "newY": -4411.81,
+      "newRot": 270,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "bottom",
+      "targetNet": "$1N260",
+      "via": "chain:H2"
+    },
+    {
+      "id": "15cf2bac85d0d6e1",
+      "designator": "C21",
+      "newX": 5310.1,
+      "newY": -4411.81,
+      "newRot": 270,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "bottom",
+      "targetNet": "DJ",
+      "via": "chain:U6"
+    },
+    {
+      "id": "a93e30de381ed9ff",
+      "designator": "H2",
+      "newX": 6025,
+      "newY": -3958.15,
+      "newRot": 0,
+      "setRot": false,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "bottom",
+      "targetNet": "P33.10",
+      "via": "local"
+    },
+    {
+      "id": "e6bd8dcd3f37f4e2",
+      "designator": "L1",
+      "newX": 5015,
+      "newY": -4024.49,
+      "newRot": 270,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "bottom",
+      "targetNet": "$1N260",
+      "via": "chain:C20"
+    },
+    {
+      "id": "99b182b9748f7295",
+      "designator": "LED2",
+      "newX": 6309.41,
+      "newY": -3990.2,
+      "newRot": 270,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "bottom",
+      "targetNet": "$1N273",
+      "via": "chain:R8"
+    },
+    {
+      "id": "cd12df1bb72b4205",
+      "designator": "R8",
+      "newX": 6470,
+      "newY": -3976.27,
+      "newRot": 270,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "bottom",
+      "targetNet": "DJ",
+      "via": "chain:C21"
+    },
+    {
+      "id": "1185772280fa4086",
+      "designator": "SW6",
+      "newX": 4675.45,
+      "newY": -3999.94,
+      "newRot": 0,
+      "setRot": false,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "bottom",
+      "targetNet": "BAT",
+      "via": "chain:SW7"
+    },
+    {
+      "id": "592ba990a8fc8b72",
+      "designator": "SW7",
+      "newX": 6744.55,
+      "newY": -4001.44,
+      "newRot": 180,
+      "setRot": false,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "bottom",
+      "targetNet": "DJ",
+      "via": "chain:C21"
+    },
+    {
+      "id": "1fd8645e0d096d87",
+      "designator": "U6",
+      "newX": 4240,
+      "newY": -4156.96,
+      "newRot": 90,
+      "setRot": false,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "bottom",
+      "targetNet": "$1N259",
+      "via": "chain:L1"
+    },
+    {
+      "id": "e8154dfc283d3ee5",
+      "designator": "U7",
+      "newX": 7035,
+      "newY": -4039.77,
+      "newRot": 270,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "bottom",
+      "targetNet": "$1N259",
+      "via": "chain:L1"
+    },
+    {
+      "id": "0707b7ac5774fbe9",
+      "designator": "R2",
+      "newX": 7155,
+      "newY": -3961.47,
+      "newRot": 90,
+      "setRot": true,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "bottom",
+      "targetNet": "P33.13",
+      "via": "local"
+    },
+    {
+      "id": "3bf7b8c70f14b158",
+      "designator": "SW1",
+      "newX": 7410,
+      "newY": -4038.29,
+      "newRot": -90,
+      "setRot": false,
+      "main": "LQ-TC264-SYSVC-S",
+      "edge": "bottom",
+      "targetNet": "P33.12",
+      "via": "local"
+    },
+    {
+      "id": "f59e6f558dd7e964",
+      "designator": "C1",
+      "newX": 7319.49,
+      "newY": -3432.75,
+      "newRot": 0,
+      "setRot": true,
+      "main": "U1",
+      "edge": "right",
+      "targetNet": "GND",
+      "via": "power"
+    },
+    {
+      "id": "bb42468652dd695c",
+      "designator": "C11",
+      "newX": 7734.31,
+      "newY": -3698.2,
+      "newRot": 180,
+      "setRot": true,
+      "main": "U1",
+      "edge": "right",
+      "targetNet": "GND",
+      "via": "power"
+    },
+    {
+      "id": "4423c71bce707763",
+      "designator": "C16",
+      "newX": 7319.49,
+      "newY": -3262.75,
+      "newRot": 0,
+      "setRot": true,
+      "main": "U1",
+      "edge": "right",
+      "targetNet": "GND",
+      "via": "power"
+    },
+    {
+      "id": "6934fb40825186b1",
+      "designator": "C17",
+      "newX": 7286.16,
+      "newY": -3128.1,
+      "newRot": 0,
+      "setRot": true,
+      "main": "U1",
+      "edge": "right",
+      "targetNet": "GND",
+      "via": "power"
+    },
+    {
+      "id": "a3517d6a4db6f19d",
+      "designator": "C2",
+      "newX": 7286.16,
+      "newY": -3033.1,
+      "newRot": 0,
+      "setRot": true,
+      "main": "U1",
+      "edge": "right",
+      "targetNet": "GND",
+      "via": "power"
+    },
+    {
+      "id": "897af030424f1195",
+      "designator": "C9",
+      "newX": 7734.31,
+      "newY": -4053.2,
+      "newRot": 180,
+      "setRot": true,
+      "main": "U1",
+      "edge": "right",
+      "targetNet": "GND",
+      "via": "power"
+    },
+    {
+      "id": "804046f02315dc07",
+      "designator": "L2",
+      "newX": 7285.5,
+      "newY": -2943.07,
+      "newRot": 0,
+      "setRot": true,
+      "main": "U1",
+      "edge": "right",
+      "targetNet": "GND",
+      "via": "power"
+    },
+    {
+      "id": "18a81be436a59c20",
+      "designator": "L3",
+      "newX": 7285.5,
+      "newY": -2853.07,
+      "newRot": 0,
+      "setRot": true,
+      "main": "U1",
+      "edge": "right",
+      "targetNet": "GND",
+      "via": "power"
+    },
+    {
+      "id": "38658b62661f69af",
+      "designator": "LED1",
+      "newX": 7306.44,
+      "newY": -2702.51,
+      "newRot": 180,
+      "setRot": true,
+      "main": "U1",
+      "edge": "right",
+      "targetNet": "GND",
+      "via": "power"
+    },
+    {
+      "id": "f7a16d637db0b588",
+      "designator": "C12",
+      "newX": 6860,
+      "newY": -3087.05,
+      "newRot": 270,
+      "setRot": true,
+      "main": "U1",
+      "edge": "top",
+      "targetNet": "5V",
+      "via": "power"
+    },
+    {
+      "id": "a28cc0496a3ec1a9",
+      "designator": "C13",
+      "newX": 6725.35,
+      "newY": -3053.32,
+      "newRot": 270,
+      "setRot": true,
+      "main": "U1",
+      "edge": "top",
+      "targetNet": "5V",
+      "via": "power"
+    },
+    {
+      "id": "278e30b79da08ed8",
+      "designator": "C18",
+      "newX": 6995.35,
+      "newY": -3053.32,
+      "newRot": 270,
+      "setRot": true,
+      "main": "U1",
+      "edge": "top",
+      "targetNet": "5V",
+      "via": "power"
+    },
+    {
+      "id": "a96e07cc8c8dfb26",
+      "designator": "C19",
+      "newX": 6590,
+      "newY": -3087.05,
+      "newRot": 270,
+      "setRot": true,
+      "main": "U1",
+      "edge": "top",
+      "targetNet": "5V",
+      "via": "power"
+    },
+    {
+      "id": "0646349b513f8ec5",
+      "designator": "C3",
+      "newX": 7165.35,
+      "newY": -3053.32,
+      "newRot": 270,
+      "setRot": true,
+      "main": "U1",
+      "edge": "top",
+      "targetNet": "5V",
+      "via": "power"
+    },
+    {
+      "id": "4a7d603b39c5562d",
+      "designator": "C4",
+      "newX": 6495,
+      "newY": -3087.05,
+      "newRot": 270,
+      "setRot": true,
+      "main": "U1",
+      "edge": "top",
+      "targetNet": "5V",
+      "via": "power"
+    },
+    {
+      "id": "d6c96d0906b61111",
+      "designator": "C5",
+      "newX": 7300,
+      "newY": -3087.05,
+      "newRot": 270,
+      "setRot": true,
+      "main": "U1",
+      "edge": "top",
+      "targetNet": "5V",
+      "via": "power"
+    },
+    {
+      "id": "af2fea7cfbe0f7fb",
+      "designator": "C6",
+      "newX": 6360.35,
+      "newY": -3053.32,
+      "newRot": 270,
+      "setRot": true,
+      "main": "U1",
+      "edge": "top",
+      "targetNet": "5V",
+      "via": "power"
+    },
+    {
+      "id": "cf729a9471c59ba8",
+      "designator": "U2",
+      "newX": 7575,
+      "newY": -3019.96,
+      "newRot": 180,
+      "setRot": false,
+      "main": "U1",
+      "edge": "top",
+      "targetNet": "5V",
+      "via": "power"
+    },
+    {
+      "id": "ae81178a50d100c6",
+      "designator": "U5",
+      "newX": 6145.73,
+      "newY": -2933.07,
+      "newRot": 90,
+      "setRot": false,
+      "main": "U1",
+      "edge": "top",
+      "targetNet": "5V",
+      "via": "power"
+    }
+  ],
+  "ok": true,
+  "planned": 44
+}

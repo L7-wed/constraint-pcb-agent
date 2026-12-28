@@ -1,0 +1,462 @@
+{
+  "board": "evidence\\layout\\arms\\02_auto_place\\board.json",
+  "metrics": {
+    "B_layer_constraints": 8,
+    "B_layer_satisfied": 1,
+    "B_layer_violated": 7,
+    "B_layer_pass_rate_pct": 12.5,
+    "C_layer_count": 0,
+    "hard_feasible": false,
+    "hard_violations": [
+      "hard_constraint:C-LAY-008",
+      "spacing:C4-SW4",
+      "spacing:C6-SW4"
+    ],
+    "hard_violation_count": 3,
+    "decoupling_mean_distance_mil": 3525.164,
+    "decoupling_max_distance_mil": 3677.455,
+    "loop_mean_perimeter_mil": 7108.031,
+    "loop_max_perimeter_mil": 7205.373,
+    "edge_mean_distance_mil": 100.788,
+    "min_bbox_gap_mil": -267.241,
+    "overlap_pairs": 17,
+    "off_board_count": 0
+  },
+  "details": {
+    "constraints": [
+      {
+        "id": "C-LAY-001",
+        "type": "decoupling_distance",
+        "priority": "P0",
+        "enforce_layer": "B",
+        "hard": false,
+        "quantified_rule": "电容 C6、C19 的 5V 焊盘到 U4 的 5V 引脚（pad 3）欧氏距离 ≤800 mil",
+        "metric": "max_decoupling_distance_mil",
+        "measured": 3677.455,
+        "mean_measured": 3565.591,
+        "threshold": 800.0,
+        "details": [
+          {
+            "cap": "C6",
+            "ic_ref": "U4",
+            "power_net": "5V",
+            "distance_mil": 3453.728,
+            "max_distance_mil": 800.0,
+            "ok": false
+          },
+          {
+            "cap": "C19",
+            "ic_ref": "U4",
+            "power_net": "5V",
+            "distance_mil": 3677.455,
+            "max_distance_mil": 800.0,
+            "ok": false
+          }
+        ],
+        "satisfied": false,
+        "status": "violated"
+      },
+      {
+        "id": "C-LAY-002",
+        "type": "decoupling_distance",
+        "priority": "P0",
+        "enforce_layer": "B",
+        "hard": false,
+        "quantified_rule": "电容 C14、C15 的 3.3V 焊盘到 U4 的 3.3V 引脚（pad 4）欧氏距离 ≤800 mil",
+        "metric": "max_decoupling_distance_mil",
+        "measured": 3520.205,
+        "mean_measured": 3493.043,
+        "threshold": 800.0,
+        "details": [
+          {
+            "cap": "C14",
+            "ic_ref": "U4",
+            "power_net": "3.3V",
+            "distance_mil": 3465.882,
+            "max_distance_mil": 800.0,
+            "ok": false
+          },
+          {
+            "cap": "C15",
+            "ic_ref": "U4",
+            "power_net": "3.3V",
+            "distance_mil": 3520.205,
+            "max_distance_mil": 800.0,
+            "ok": false
+          }
+        ],
+        "satisfied": false,
+        "status": "violated"
+      },
+      {
+        "id": "C-LAY-003",
+        "type": "decoupling_distance",
+        "priority": "P0",
+        "enforce_layer": "B",
+        "hard": false,
+        "quantified_rule": "电容 C4 的 5V 焊盘到 U3 的 5V 输入引脚（pad 3）欧氏距离 ≤800 mil",
+        "metric": "max_decoupling_distance_mil",
+        "measured": 3508.55,
+        "mean_measured": 3508.55,
+        "threshold": 800.0,
+        "details": [
+          {
+            "cap": "C4",
+            "ic_ref": "U3",
+            "power_net": "5V",
+            "distance_mil": 3508.55,
+            "max_distance_mil": 800.0,
+            "ok": false
+          }
+        ],
+        "satisfied": false,
+        "status": "violated"
+      },
+      {
+        "id": "C-LAY-004",
+        "type": "loop_perimeter",
+        "priority": "P1",
+        "enforce_layer": "B",
+        "hard": false,
+        "quantified_rule": "U4.5V → C6.5V → C6.GND → U4.GND 四段欧氏回路周长 ≤2600 mil",
+        "metric": "max_loop_perimeter_mil",
+        "measured": 7045.748,
+        "mean_measured": 7045.748,
+        "threshold": 2600.0,
+        "details": [
+          {
+            "cap": "C6",
+            "ic_ref": "U4",
+            "power_net": "5V",
+            "ground_net": "GND",
+            "perimeter_mil": 7045.748,
+            "max_perimeter_mil": 2600.0,
+            "ok": false
+          }
+        ],
+        "satisfied": false,
+        "status": "violated"
+      },
+      {
+        "id": "C-LAY-005",
+        "type": "loop_perimeter",
+        "priority": "P1",
+        "enforce_layer": "B",
+        "hard": false,
+        "quantified_rule": "U4.3.3V → C14.3.3V → C14.GND → U4.GND 四段欧氏回路周长 ≤2800 mil",
+        "metric": "max_loop_perimeter_mil",
+        "measured": 7205.373,
+        "mean_measured": 7205.373,
+        "threshold": 2800.0,
+        "details": [
+          {
+            "cap": "C14",
+            "ic_ref": "U4",
+            "power_net": "3.3V",
+            "ground_net": "GND",
+            "perimeter_mil": 7205.373,
+            "max_perimeter_mil": 2800.0,
+            "ok": false
+          }
+        ],
+        "satisfied": false,
+        "status": "violated"
+      },
+      {
+        "id": "C-LAY-006",
+        "type": "loop_perimeter",
+        "priority": "P1",
+        "enforce_layer": "B",
+        "hard": false,
+        "quantified_rule": "U3.5V → C4.5V → C4.GND → U3.GND 四段欧氏回路周长 ≤2600 mil",
+        "metric": "max_loop_perimeter_mil",
+        "measured": 7072.971,
+        "mean_measured": 7072.971,
+        "threshold": 2600.0,
+        "details": [
+          {
+            "cap": "C4",
+            "ic_ref": "U3",
+            "power_net": "5V",
+            "ground_net": "GND",
+            "perimeter_mil": 7072.971,
+            "max_perimeter_mil": 2600.0,
+            "ok": false
+          }
+        ],
+        "satisfied": false,
+        "status": "violated"
+      },
+      {
+        "id": "C-LAY-007",
+        "type": "board_edge",
+        "priority": "P0",
+        "enforce_layer": "B",
+        "hard": true,
+        "quantified_rule": "CN3 的 bbox 右侧边距板框右边向内距离保持在 60–130 mil 区间内",
+        "metric": "mean_edge_right_distance_mil",
+        "measured": 100.788,
+        "max_measured": 100.788,
+        "min_measured": 100.788,
+        "threshold": "[60.0, 130.0]",
+        "details": [
+          {
+            "ref": "CN3",
+            "edge": "right",
+            "distance_mil": 100.788,
+            "min_distance_mil": 60.0,
+            "max_distance_mil": 130.0,
+            "ok": true
+          }
+        ],
+        "satisfied": true,
+        "status": "satisfied"
+      },
+      {
+        "id": "C-LAY-008",
+        "type": "min_spacing",
+        "priority": "P0",
+        "enforce_layer": "B",
+        "hard": true,
+        "quantified_rule": "全部同层器件的 bbox 净间距 ≥12 mil（不允许重叠）",
+        "metric": "min_pair_bbox_gap_mil",
+        "measured": -267.241,
+        "threshold": 12.0,
+        "violating_pairs": 17,
+        "details": [
+          {
+            "pair": "C17-C3",
+            "gap_mil": -8.561,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "C17-C5",
+            "gap_mil": -51.632,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "C2-C3",
+            "gap_mil": -8.561,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "C2-C5",
+            "gap_mil": -38.725,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "C3-L2",
+            "gap_mil": -8.567,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "C4-SW4",
+            "gap_mil": -24.609,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "C6-SW4",
+            "gap_mil": -24.604,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "C9-SW1",
+            "gap_mil": -267.241,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "H2-SW2",
+            "gap_mil": -18.897,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "H2-SW5",
+            "gap_mil": -30.909,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "H4-U5",
+            "gap_mil": -102.146,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "LED2-SW2",
+            "gap_mil": -18.899,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "LED2-SW5",
+            "gap_mil": -118.034,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "LQ-TC264-SYSVC-S-U5",
+            "gap_mil": -100.019,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "R8-SW2",
+            "gap_mil": -18.901,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "R8-SW5",
+            "gap_mil": -78.212,
+            "min_gap_mil": 12.0,
+            "ok": false
+          },
+          {
+            "pair": "SW4-U5",
+            "gap_mil": -24.61,
+            "min_gap_mil": 12.0,
+            "ok": false
+          }
+        ],
+        "satisfied": false,
+        "status": "violated"
+      }
+    ],
+    "summary": {
+      "B_layer_constraints": 8,
+      "B_layer_satisfied": 1,
+      "B_layer_violated": 7,
+      "B_layer_pass_rate_pct": 12.5,
+      "C_layer_count": 0,
+      "hard_feasible": false,
+      "hard_violations": [
+        "hard_constraint:C-LAY-008",
+        "spacing:C4-SW4",
+        "spacing:C6-SW4"
+      ],
+      "hard_violation_count": 3,
+      "decoupling_mean_distance_mil": 3525.164,
+      "decoupling_max_distance_mil": 3677.455,
+      "loop_mean_perimeter_mil": 7108.031,
+      "loop_max_perimeter_mil": 7205.373,
+      "edge_mean_distance_mil": 100.788,
+      "min_bbox_gap_mil": -267.241,
+      "overlap_pairs": 17,
+      "off_board_count": 0
+    }
+  },
+  "evidence": {
+    "layout-lint": {
+      "exit_code": 1,
+      "rawFile": "layout-lint.json",
+      "score": 0,
+      "verdict": "short",
+      "overlaps": 7,
+      "outsideOutline": 0,
+      "tightSpacing": 0,
+      "ratsnestLenMil": 78016.17,
+      "crossingCount": 128,
+      "summary": "score 0/100 (short): 60 comps, 7 short, 7 overlap, 0 off-board, 0 tight; 43 signal nets, ratsnest 78016mil, 128 crossings"
+    },
+    "layout-score": {
+      "exit_code": 1,
+      "rawFile": "layout-score.json",
+      "overall": 55.5,
+      "verdict": "blocked",
+      "incomplete": false,
+      "dimensions": {
+        "partition": 37.8,
+        "flow-order": 0,
+        "edge-io": 70,
+        "protection": 5.9,
+        "tidy": 42.8,
+        "compact": 85.3,
+        "rf": 0,
+        "routable": 35,
+        "clearance": 100
+      }
+    },
+    "pcb-check": {
+      "exit_code": 0,
+      "rawFile": "pcb-check.json",
+      "passed": false,
+      "summary": {
+        "danglingEnds": 50,
+        "acuteAngles": 7,
+        "nonOrthogonal": 8,
+        "trackOverPad": 3,
+        "clearance": 30,
+        "silkscreenFlipped": 37,
+        "overlappingVias": 0,
+        "singleLayerVias": 7,
+        "widthMismatches": 0,
+        "duplicateSegments": 1,
+        "parallelCoupling": 49,
+        "antennaKeepout": 0,
+        "netlessPours": 0,
+        "viaCrossesPlane": 0,
+        "floatingIslands": 1,
+        "powerNotPoured": 4,
+        "netlessViaInPad": 0,
+        "widthUnderSpec": 4,
+        "silkOverPad": 21,
+        "silkOffBoard": 2,
+        "decapTooFar": 14,
+        "viaInPad": 16,
+        "copperNearEdge": 0,
+        "fiducialMissing": 1,
+        "zoneViolation": 0,
+        "internalOnEdge": 0,
+        "connectorPlugClearance": 1,
+        "connectorMatingBlocked": 0,
+        "connectorOpeningInward": 0,
+        "errors": 30,
+        "warnings": 255,
+        "total": 256
+      },
+      "trackCount": 820
+    },
+    "drc": {
+      "exit_code": 1,
+      "total": 246,
+      "counts": {
+        "Clearance Error": 188,
+        "Connection Error": 58
+      },
+      "passed": false
+    }
+  },
+  "subsetMovableMovedCount": 2,
+  "nonSubsetFixedMovedCount": 19,
+  "rotatedCount": 1,
+  "nonSubsetRotatedCount": 1,
+  "lockedDisplacementsMil": {
+    "CN2": 0.0,
+    "LQ-TC264-SYSVC-S": 0.0,
+    "SCREW1": 0.0,
+    "U4": 0.0
+  },
+  "maxLockedDisplacementMil": 0.0,
+  "lockedMovedCount": 0,
+  "baselineCommands": [
+    {
+      "cmd": "auto-place --dry-run",
+      "exit": 0
+    },
+    {
+      "cmd": "auto-place",
+      "exit": 0,
+      "stdoutTail": ": \"0646349b513f8ec5\",\n      \"designator\": \"C3\",\n      \"newX\": 7165.35,\n      \"newY\": -3053.32,\n      \"newRot\": 270,\n      \"setRot\": true,\n      \"main\": \"U1\",\n      \"edge\": \"top\",\n      \"targetNet\": \"5V\",\n      \"via\": \"power\"\n    },\n    {\n      \"id\": \"4a7d603b39c5562d\",\n      \"designator\": \"C4\",\n      \"newX\": 6495,\n      \"newY\": -3087.05,\n      \"newRot\": 270,\n      \"setRot\": true,\n      \"main\": \"U1\",\n      \"edge\": \"top\",\n      \"targetNet\": \"5V\",\n      \"via\": \"power\"\n    },\n    {\n      \"id\": \"d6c96d0906b61111\",\n      \"designator\": \"C5\",\n      \"newX\": 7300,\n      \"newY\": -3087.05,\n      \"newRot\": 270,\n      \"setRot\": true,\n      \"main\": \"U1\",\n      \"edge\": \"top\",\n      \"targetNet\": \"5V\",\n      \"via\": \"power\"\n    },\n    {\n      \"id\": \"af2fea7cfbe0f7fb\",\n      \"designator\": \"C6\",\n      \"newX\": 6360.35,\n      \"newY\": -3053.32,\n      \"newRot\": 270,\n      \"setRot\": true,\n      \"main\": \"U1\",\n      \"edge\": \"top\",\n      \"targetNet\": \"5V\",\n      \"via\": \"power\"\n    },\n    {\n      \"id\": \"cf729a9471c59ba8\",\n      \"designator\": \"U2\",\n      \"newX\": 7575,\n      \"newY\": -3019.96,\n      \"newRot\": 180,\n      \"setRot\": false,\n      \"main\": \"U1\",\n      \"edge\": \"top\",\n      \"targetNet\": \"5V\",\n      \"via\": \"power\"\n    },\n    {\n      \"id\": \"ae81178a50d100c6\",\n      \"designator\": \"U5\",\n      \"newX\": 6145.73,\n      \"newY\": -2933.07,\n      \"newRot\": 90,\n      \"setRot\": false,\n      \"main\": \"U1\",\n      \"edge\": \"top\",\n      \"targetNet\": \"5V\",\n      \"via\": \"power\"\n    }\n  ],\n  \"ok\": true,\n  \"planned\": 44\n}\n",
+      "stderrTail": ""
+    }
+  ]
+}

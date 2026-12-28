@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "project": "B4_电源与去耦子集布局最小验证",
+  "scenario": "在真实双层板 B4（校赛镜头B4 主板）上选定电源去耦与右侧接口子集：仅 movableRefs 中 6 个器件允许移动，lockedRefs 器件在 EDA 中锁定且绝不覆盖，其余 50 个器件作为固定障碍保持原坐标。",
+  "sourceDocuments": [
+    {
+      "name": "ADI MT-101 Decoupling Techniques",
+      "version": "公开应用笔记（2026-12-27 收录规则库 DEV-001）",
+      "pages": "图2"
+    },
+    {
+      "name": "Bogatin, Signal and Power Integrity - Simplified (3rd Ed.)",
+      "version": "3rd Edition",
+      "pages": "Appendix A.2 Tactics 48-49"
+    },
+    {
+      "name": "嘉立创 PCB 板工艺要求 / 嘉立创制造工艺要求",
+      "version": "2022-03-03 / 2026-12-26 获取",
+      "pages": "§2 线路操作、锣边成型"
+    }
+  ],
+  "layoutOptions": {
+    "movableRefs": [
+      "C4",
+      "C6",
+      "C14",
+      "C15",
+      "C19",
+      "CN3"
+    ],
+    "lockedRefs": [
+      "CN2",
+      "LQ-TC264-SYSVC-S",
+      "SCREW1",
+      "U4"
+    ],
+    "minGapMil": 12,
+    "boardMarginMil": 20,
+    "seed": 42,
+    "iterations": 12000
+  },
+  "constraints": [
+    {
+      "id": "C-LAY-001",
+      "kind": "layout",
+      "source": "ADI MT-101 图2（DEV-001 高频去耦紧靠电源引脚，2026-12-27 收录）；800 mil 为本案例工程化量化阈值",
+      "scope": "layout:C6,C19->U4.5V",
+      "quantified_rule": "电容 C6、C19 的 5V 焊盘到 U4 的 5V 引脚（pad 3）欧氏距离 ≤800 mil",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python3 scripts/layout_metrics.py --spec cases/case_b4_layout/constraints.json --board <dump> --placement <placement>",
+      "confidence": 0.96,
+      "human_confirmed": true,
+      "layout": {
+        "type": "decoupling_distance",
+        "cap_refs": [
+          "C6",
+          "C19"
+        ],
+        "ic_ref": "U4",
+        "power_net": "5V",
+        "max_distance_mil": 800,
+        "measure": "pad",
+        "hard": false,
+        "weight": 3.0
+      }
+    },
+    {
+      "id": "C-LAY-002",
+      "kind": "layout",
+      "source": "ADI MT-101 图2（DEV-001 高频去耦紧靠电源引脚，2026-12-27 收录）；800 mil 为本案例工程化量化阈值",
+      "scope": "layout:C14,C15->U4.3.3V",
+      "quantified_rule": "电容 C14、C15 的 3.3V 焊盘到 U4 的 3.3V 引脚（pad 4）欧氏距离 ≤800 mil",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python3 scripts/layout_metrics.py --spec cases/case_b4_layout/constraints.json --board <dump> --placement <placement>",
+      "confidence": 0.96,
+      "human_confirmed": true,
+      "layout": {
+        "type": "decoupling_distance",
+        "cap_refs": [
+          "C14",
+          "C15"
+        ],
+        "ic_ref": "U4",
+        "power_net": "3.3V",
+        "max_distance_mil": 800,
+        "measure": "pad",
+        "hard": false,
+        "weight": 3.0
+      }
+    },
+    {
+      "id": "C-LAY-003",
+      "kind": "layout",
+      "source": "TI SNVA054C / AN1229 §2（DEV-011 输入旁路电容紧靠 IC VIN/GND，2002/2013 版）；800 mil 为本案例工程化量化阈值",
+      "scope": "layout:C4->U3.5V",
+      "quantified_rule": "电容 C4 的 5V 焊盘到 U3 的 5V 输入引脚（pad 3）欧氏距离 ≤800 mil",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python3 scripts/layout_metrics.py --spec cases/case_b4_layout/constraints.json --board <dump> --placement <placement>",
+      "confidence": 0.95,
+      "human_confirmed": true,
+      "layout": {
+        "type": "decoupling_distance",
+        "cap_refs": [
+          "C4"
+        ],
+        "ic_ref": "U3",
+        "power_net": "5V",
+        "max_distance_mil": 800,
+        "measure": "pad",
+        "hard": false,
+        "weight": 2.5
+      }
+    },
+    {
+      "id": "C-LAY-004",
+      "kind": "layout",
+      "source": "Bogatin SIPI 3rd Ed. Appendix A.2 Tactics 48-49（去耦环路电感最小化，第3版）；2600 mil 周长为本案例量化阈值（2026-12-28）",
+      "scope": "layout:loop(U4,C6,5V/GND)",
+      "quantified_rule": "U4.5V → C6.5V → C6.GND → U4.GND 四段欧氏回路周长 ≤2600 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python3 scripts/layout_metrics.py --spec cases/case_b4_layout/constraints.json --board <dump> --placement <placement>",
+      "confidence": 0.94,
+      "human_confirmed": true,
+      "layout": {
+        "type": "loop_perimeter",
+        "cap_refs": [
+          "C6"
+        ],
+        "ic_ref": "U4",
+        "power_net": "5V",
+        "ground_net": "GND",
+        "max_perimeter_mil": 2600,
+        "hard": false,
+        "weight": 2.0
+      }
+    },
+    {
+      "id": "C-LAY-005",
+      "kind": "layout",
+      "source": "Bogatin SIPI 3rd Ed. Appendix A.2 Tactics 48-49（去耦环路电感最小化，第3版）；2800 mil 周长为本案例量化阈值（2026-12-28）",
+      "scope": "layout:loop(U4,C14,3.3V/GND)",
+      "quantified_rule": "U4.3.3V → C14.3.3V → C14.GND → U4.GND 四段欧氏回路周长 ≤2800 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python3 scripts/layout_metrics.py --spec cases/case_b4_layout/constraints.json --board <dump> --placement <placement>",
+      "confidence": 0.94,
+      "human_confirmed": true,
+      "layout": {
+        "type": "loop_perimeter",
+        "cap_refs": [
+          "C14"
+        ],
+        "ic_ref": "U4",
+        "power_net": "3.3V",
+        "ground_net": "GND",
+        "max_perimeter_mil": 2800,
+        "hard": false,
+        "weight": 2.0
+      }
+    },
+    {
+      "id": "C-LAY-006",
+      "kind": "layout",
+      "source": "TI SNVA054C / AN1229 §2（输入旁路回路最小化，2002/2013 版）；2600 mil 周长为本案例量化阈值（2026-12-28）",
+      "scope": "layout:loop(U3,C4,5V/GND)",
+      "quantified_rule": "U3.5V → C4.5V → C4.GND → U3.GND 四段欧氏回路周长 ≤2600 mil",
+      "priority": "P1",
+      "enforce_layer": "B",
+      "verify_command": "python3 scripts/layout_metrics.py --spec cases/case_b4_layout/constraints.json --board <dump> --placement <placement>",
+      "confidence": 0.94,
+      "human_confirmed": true,
+      "layout": {
+        "type": "loop_perimeter",
+        "cap_refs": [
+          "C4"
+        ],
+        "ic_ref": "U3",
+        "power_net": "5V",
+        "ground_net": "GND",
+        "max_perimeter_mil": 2600,
+        "hard": false,
+        "weight": 1.5
+      }
+    },
+    {
+      "id": "C-LAY-007",
+      "kind": "layout",
+      "source": "嘉立创 PCB 板工艺要求（2026-12-26 获取）连接器板边装配工艺；60–130 mil 为本案例指定的右侧板边窗口",
+      "scope": "layout:CN3@right",
+      "quantified_rule": "CN3 的 bbox 右侧边距板框右边向内距离保持在 60–130 mil 区间内",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python3 scripts/layout_metrics.py --spec cases/case_b4_layout/constraints.json --board <dump> --placement <placement>",
+      "confidence": 0.97,
+      "human_confirmed": true,
+      "layout": {
+        "type": "board_edge",
+        "refs": [
+          "CN3"
+        ],
+        "edge": "right",
+        "min_distance_mil": 60,
+        "max_distance_mil": 130,
+        "hard": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "C-LAY-008",
+      "kind": "layout",
+      "source": "嘉立创制造工艺要求 §2 线路操作（2022-03-03）间距工艺底线；12 mil bbox 净距为本案例装配间距阈值",
+      "scope": "layout:*",
+      "quantified_rule": "全部同层器件的 bbox 净间距 ≥12 mil（不允许重叠）",
+      "priority": "P0",
+      "enforce_layer": "B",
+      "verify_command": "python3 scripts/layout_metrics.py --spec cases/case_b4_layout/constraints.json --board <dump> --placement <placement>",
+      "confidence": 0.98,
+      "human_confirmed": true,
+      "layout": {
+        "type": "min_spacing",
+        "refs": [
+          "*"
+        ],
+        "min_gap_mil": 12,
+        "hard": true,
+        "weight": 1.0
+      }
+    }
+  ]
+}

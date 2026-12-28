@@ -1,0 +1,12 @@
+[restore pre_initial] {'exit': 0, 'ok': True, 'maxCenterErrorMil': 0.0001, 'maxRotationErrorDeg': 0.0, 'stderrTail': ''}
+[arm 00] initial + locked anchors
+[arm 01] official place-constrained
+[restore after01] {'exit': 0, 'ok': True, 'maxCenterErrorMil': 0.0001, 'maxRotationErrorDeg': 0.0, 'stderrTail': ''}
+[arm 02] official auto-place
+[restore after02] {'exit': 0, 'ok': True, 'maxCenterErrorMil': 0.0001, 'maxRotationErrorDeg': 0.0, 'stderrTail': ''}
+[arm 03] self layout offline optimize + apply_layout.py
+EXPERIMENT DONE. wrote evidence\layout\comparison.json
+00_initial pass=2/8 dec_mean=3423.213 loop_mean=6962.973 edge=100.788 lockedMoved=None nonSubsetMoved=None lint=0 score=55.5 drc=12
+01_place_constrained pass=2/8 dec_mean=3423.213 loop_mean=6962.973 edge=100.788 lockedMoved=0 nonSubsetMoved=1 lint=0 score=55.5 drc=17
+02_auto_place pass=1/8 dec_mean=3525.164 loop_mean=7108.031 edge=100.788 lockedMoved=0 nonSubsetMoved=19 lint=0 score=55.5 drc=246
+03_self pass=8/8 dec_mean=125.016 loop_mean=705.424 edge=100.788 lockedMoved=0 nonSubsetMoved=0 lint=0 score=58.5 drc=27

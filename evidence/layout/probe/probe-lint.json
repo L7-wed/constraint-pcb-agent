@@ -1,0 +1,1239 @@
+{
+  "report": {
+    "ok": true,
+    "incomplete": false,
+    "coverage": {
+      "complete": true,
+      "componentsInventoryKnown": true,
+      "padsInventoryKnown": true,
+      "componentCount": 60,
+      "totalPads": 294,
+      "knownGeometryPads": 294,
+      "unsupportedGeometryPads": 0,
+      "unknownGeometryPads": 0,
+      "legacyGeometryPads": 0
+    },
+    "score": 0,
+    "verdict": "very-hard",
+    "componentCount": 60,
+    "minGapMil": 5.98,
+    "overlaps": null,
+    "outsideOutline": null,
+    "tightSpacing": null,
+    "silk": [
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1",
+        "primitives": [
+          "a3517d6a4db6f19de18"
+        ],
+        "message": "silk text Designator \"C2\" overlaps pad U1.6 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 7110,
+          "y": -3433.1
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "C19",
+        "primitives": [
+          "4a7d603b39c5562de18"
+        ],
+        "message": "silk text Designator \"C4\" overlaps pad C19.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 6590,
+          "y": -3059.5
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U3",
+        "primitives": [
+          "62f4759965711811e18"
+        ],
+        "message": "silk text Designator \"C8\" overlaps pad U3.4 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 3077.1,
+          "y": -3356.6
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "C8",
+        "primitives": [
+          "c961593b555fb011e18"
+        ],
+        "message": "silk text Designator \"C10\" overlaps pad C8.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 3178.8,
+          "y": -3470
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1",
+        "primitives": [
+          "804046f02315dc07e20"
+        ],
+        "message": "silk text Designator \"L2\" overlaps pad U1.5 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 7060,
+          "y": -3433.1
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U7",
+        "primitives": [
+          "0707b7ac5774fbe9e16"
+        ],
+        "message": "silk text Designator \"R2\" overlaps pad U7.1 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 7035,
+          "y": -3945.3
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "C15",
+        "primitives": [
+          "098cc8326f736879e24"
+        ],
+        "message": "silk text Designator \"SW3\" overlaps pad C15.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 6222.4,
+          "y": -3215
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "U1",
+        "primitives": [
+          "f69fe78b65fb4fcce68"
+        ],
+        "message": "silk text Designator \"U1\" overlaps pad U1.14 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 6860,
+          "y": -3226.9
+        }
+      },
+      {
+        "type": "silk-over-pad",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "R2",
+        "primitives": [
+          "e8154dfc283d3ee5e18"
+        ],
+        "message": "silk text Designator \"U7\" overlaps pad R2.2 — fab clips silk on exposed copper; move it (`pcb silk-align` / `pcb silk-set`) [规范 §11.2 丝印不压焊盘 — pcb-design-rules.md]",
+        "at": {
+          "x": 7155,
+          "y": -3931.8
+        }
+      },
+      {
+        "type": "silk-off-board",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "CN1",
+        "primitives": [
+          "c46ae4d82371cf10e20"
+        ],
+        "message": "silkscreen text 'CN1' extends outside the board outline (text 7235..7306 × -6158..-6113 mil, board 2645..9955 × -6155..-1245) — it will not be printed; move it with `pcb silk-set --ids c46ae4d82371cf10e20 --x … --y …`",
+        "at": {
+          "x": 7306.07,
+          "y": -6112.8
+        }
+      },
+      {
+        "type": "silk-off-board",
+        "level": "WARN",
+        "layer": 3,
+        "designator": "SXT1",
+        "primitives": [
+          "9b4d73b334fe4aa7e43"
+        ],
+        "message": "silkscreen text 'SXT1' extends outside the board outline (text 2636..2681 × -3624..-3526 mil, board 2645..9955 × -6155..-1245) — it will not be printed; move it with `pcb silk-set --ids 9b4d73b334fe4aa7e43 --x … --y …`",
+        "at": {
+          "x": 2681,
+          "y": -3624.5
+        }
+      }
+    ],
+    "sides": {
+      "top": 60
+    },
+    "signalNets": 43,
+    "ratsnestLenMil": 89881.69,
+    "crossingCount": 175,
+    "crossings": [
+      {
+        "netA": "$1N247",
+        "netB": "$1N259",
+        "x": 6334.2,
+        "y": -4000.08
+      },
+      {
+        "netA": "$1N247",
+        "netB": "3.3V",
+        "x": 6567.42,
+        "y": -3704.04
+      },
+      {
+        "netA": "$1N247",
+        "netB": "BAT",
+        "x": 6333.4,
+        "y": -4001.1
+      },
+      {
+        "netA": "$1N247",
+        "netB": "DJ",
+        "x": 6508.45,
+        "y": -3778.89
+      },
+      {
+        "netA": "$1N247",
+        "netB": "P21.2",
+        "x": 6782.62,
+        "y": -3430.85
+      },
+      {
+        "netA": "$1N247",
+        "netB": "P21.3",
+        "x": 6798.37,
+        "y": -3410.87
+      },
+      {
+        "netA": "$1N247",
+        "netB": "P21.4",
+        "x": 6822.76,
+        "y": -3379.91
+      },
+      {
+        "netA": "$1N247",
+        "netB": "P21.5",
+        "x": 6956.79,
+        "y": -3209.76
+      },
+      {
+        "netA": "$1N247",
+        "netB": "P33.12",
+        "x": 6357.42,
+        "y": -3970.61
+      },
+      {
+        "netA": "$1N247",
+        "netB": "P33.13",
+        "x": 6437.52,
+        "y": -3868.93
+      },
+      {
+        "netA": "$1N247",
+        "netB": "RX0",
+        "x": 6713.48,
+        "y": -3518.62
+      },
+      {
+        "netA": "$1N247",
+        "netB": "TX0",
+        "x": 6791.63,
+        "y": -3419.42
+      },
+      {
+        "netA": "$1N259",
+        "netB": "$1N260",
+        "x": 5820.17,
+        "y": -4040.26
+      },
+      {
+        "netA": "$1N259",
+        "netB": "$1N273",
+        "x": 6519.61,
+        "y": -3985.59
+      },
+      {
+        "netA": "$1N259",
+        "netB": "3.3V",
+        "x": 6007.06,
+        "y": -4025.65
+      },
+      {
+        "netA": "$1N259",
+        "netB": "BAT",
+        "x": 6850.35,
+        "y": -3959.73
+      },
+      {
+        "netA": "$1N259",
+        "netB": "BAT",
+        "x": 6321.22,
+        "y": -4001.1
+      },
+      {
+        "netA": "$1N259",
+        "netB": "DJ",
+        "x": 4656.97,
+        "y": -4095.93
+      },
+      {
+        "netA": "$1N259",
+        "netB": "DJ",
+        "x": 6791.38,
+        "y": -3964.34
+      },
+      {
+        "netA": "$1N259",
+        "netB": "P21.2OUT",
+        "x": 6909.46,
+        "y": -3955.11
+      },
+      {
+        "netA": "$1N259",
+        "netB": "P21.3OUT",
+        "x": 7009.15,
+        "y": -3947.32
+      },
+      {
+        "netA": "$1N259",
+        "netB": "P22.1",
+        "x": 5947.42,
+        "y": -4030.31
+      },
+      {
+        "netA": "$1N259",
+        "netB": "P22.2",
+        "x": 5947.17,
+        "y": -4030.33
+      },
+      {
+        "netA": "$1N259",
+        "netB": "P33.10",
+        "x": 5945.09,
+        "y": -4030.5
+      },
+      {
+        "netA": "$1N259",
+        "netB": "P33.12",
+        "x": 6414.17,
+        "y": -3993.83
+      },
+      {
+        "netA": "$1N260",
+        "netB": "3.3V",
+        "x": 6003.23,
+        "y": -4159.33
+      },
+      {
+        "netA": "$1N260",
+        "netB": "3.3V",
+        "x": 5680.92,
+        "y": -3949.69
+      },
+      {
+        "netA": "$1N260",
+        "netB": "3.3V",
+        "x": 4782.71,
+        "y": -3991.74
+      },
+      {
+        "netA": "$1N260",
+        "netB": "BAT",
+        "x": 5759.32,
+        "y": -4000.69
+      },
+      {
+        "netA": "$1N260",
+        "netB": "BAT",
+        "x": 4741.34,
+        "y": -3999.94
+      },
+      {
+        "netA": "$1N260",
+        "netB": "DJ",
+        "x": 5295.14,
+        "y": -3942.99
+      },
+      {
+        "netA": "$1N260",
+        "netB": "P22.2",
+        "x": 5943.35,
+        "y": -4120.38
+      },
+      {
+        "netA": "$1N273",
+        "netB": "BAT",
+        "x": 6506.19,
+        "y": -4001.23
+      },
+      {
+        "netA": "$1N273",
+        "netB": "P33.12",
+        "x": 6486.98,
+        "y": -4023.63
+      },
+      {
+        "netA": "$1N273",
+        "netB": "P33.13",
+        "x": 6606.94,
+        "y": -3883.78
+      },
+      {
+        "netA": "3.3",
+        "netB": "CSI_HSYNC",
+        "x": 3077.1,
+        "y": -3342.38
+      },
+      {
+        "netA": "3.3",
+        "netB": "CSI_VSYNC2",
+        "x": 3098.6,
+        "y": -3380.57
+      },
+      {
+        "netA": "3.3",
+        "netB": "CSI_VSYNC2",
+        "x": 2970.87,
+        "y": -3422.27
+      },
+      {
+        "netA": "3.3",
+        "netB": "P11.10",
+        "x": 3077.1,
+        "y": -3306.02
+      },
+      {
+        "netA": "3.3",
+        "netB": "P11.2",
+        "x": 3077.1,
+        "y": -3195.2
+      },
+      {
+        "netA": "3.3",
+        "netB": "P11.3",
+        "x": 3077.1,
+        "y": -3150.61
+      },
+      {
+        "netA": "3.3V",
+        "netB": "BAT",
+        "x": 6003.68,
+        "y": -4000.86
+      },
+      {
+        "netA": "3.3V",
+        "netB": "BAT",
+        "x": 6986.19,
+        "y": -3908.63
+      },
+      {
+        "netA": "3.3V",
+        "netB": "DJ",
+        "x": 6058.37,
+        "y": -3839.18
+      },
+      {
+        "netA": "3.3V",
+        "netB": "DJ",
+        "x": 5166.7,
+        "y": -3973.77
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P21.2",
+        "x": 6239.45,
+        "y": -3415.07
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P21.2OUT",
+        "x": 6909.55,
+        "y": -3871.18
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P21.3",
+        "x": 6232.46,
+        "y": -3333.03
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P21.3OUT",
+        "x": 7009.19,
+        "y": -3919.87
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P21.4",
+        "x": 6225.03,
+        "y": -3245.88
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P21.4OUT",
+        "x": 7108.77,
+        "y": -3968.52
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P21.5",
+        "x": 6246.03,
+        "y": -3130.25
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P21.5OUT",
+        "x": 7171.87,
+        "y": -3989.56
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P22.0",
+        "x": 6109.52,
+        "y": -3762.18
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P22.1",
+        "x": 5929.33,
+        "y": -3938.06
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P22.2",
+        "x": 6093.39,
+        "y": -3177.1
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P22.2",
+        "x": 5951.12,
+        "y": -3937.04
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P22.3",
+        "x": 6117.9,
+        "y": -3749.58
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P22.3",
+        "x": 6158.05,
+        "y": -3196.09
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P33.10",
+        "x": 5833.38,
+        "y": -3942.55
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P33.10",
+        "x": 6007.73,
+        "y": -4079.81
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P33.12",
+        "x": 6231.58,
+        "y": -2330.56
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P33.12",
+        "x": 6053.65,
+        "y": -3846.28
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P33.12",
+        "x": 6079.77,
+        "y": -3173.1
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P33.13",
+        "x": 6060.55,
+        "y": -3835.9
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P33.13",
+        "x": 7007.09,
+        "y": -3918.84
+      },
+      {
+        "netA": "3.3V",
+        "netB": "P33.13",
+        "x": 7167.03,
+        "y": -3990
+      },
+      {
+        "netA": "3.3V",
+        "netB": "RX0",
+        "x": 6247.87,
+        "y": -3513.89
+      },
+      {
+        "netA": "3.3V",
+        "netB": "TFT_CS",
+        "x": 6188.78,
+        "y": -2199.39
+      },
+      {
+        "netA": "3.3V",
+        "netB": "TFT_DC",
+        "x": 6194.28,
+        "y": -2058.48
+      },
+      {
+        "netA": "3.3V",
+        "netB": "TFT_RST",
+        "x": 6196.38,
+        "y": -2004.56
+      },
+      {
+        "netA": "3.3V",
+        "netB": "TFT_SCK",
+        "x": 6202.12,
+        "y": -1857.65
+      },
+      {
+        "netA": "3.3V",
+        "netB": "TFT_SDI",
+        "x": 6206.66,
+        "y": -1741.32
+      },
+      {
+        "netA": "3.3V",
+        "netB": "TX0",
+        "x": 6239.34,
+        "y": -3413.81
+      },
+      {
+        "netA": "BAT",
+        "netB": "DJ",
+        "x": 6801.32,
+        "y": -3978.18
+      },
+      {
+        "netA": "BAT",
+        "netB": "DJ",
+        "x": 5056.51,
+        "y": -4000.17
+      },
+      {
+        "netA": "BAT",
+        "netB": "P21.2OUT",
+        "x": 6909.48,
+        "y": -3937.49
+      },
+      {
+        "netA": "BAT",
+        "netB": "P21.3OUT",
+        "x": 7009.23,
+        "y": -3899.96
+      },
+      {
+        "netA": "BAT",
+        "netB": "P21.4OUT",
+        "x": 7109.02,
+        "y": -3862.42
+      },
+      {
+        "netA": "BAT",
+        "netB": "P21.5OUT",
+        "x": 7169.53,
+        "y": -3839.65
+      },
+      {
+        "netA": "BAT",
+        "netB": "P22.1",
+        "x": 5941.64,
+        "y": -4000.82
+      },
+      {
+        "netA": "BAT",
+        "netB": "P22.2",
+        "x": 5948.42,
+        "y": -4000.82
+      },
+      {
+        "netA": "BAT",
+        "netB": "P22.3",
+        "x": 6173.41,
+        "y": -4000.99
+      },
+      {
+        "netA": "BAT",
+        "netB": "P33.10",
+        "x": 5907.36,
+        "y": -4000.79
+      },
+      {
+        "netA": "BAT",
+        "netB": "P33.12",
+        "x": 6432.12,
+        "y": -4001.18
+      },
+      {
+        "netA": "BAT",
+        "netB": "P33.13",
+        "x": 6968.12,
+        "y": -3915.42
+      },
+      {
+        "netA": "BAT",
+        "netB": "RX0",
+        "x": 7988.36,
+        "y": -3531.58
+      },
+      {
+        "netA": "BAT",
+        "netB": "TX0",
+        "x": 8247.17,
+        "y": -3434.22
+      },
+      {
+        "netA": "CSI_DAT2",
+        "netB": "CSI_DAT3",
+        "x": 4372.28,
+        "y": -2624.55
+      },
+      {
+        "netA": "CSI_DAT2",
+        "netB": "CSI_DAT5",
+        "x": 4418.64,
+        "y": -2717.28
+      },
+      {
+        "netA": "CSI_DAT2",
+        "netB": "CSI_DAT6",
+        "x": 4428.3,
+        "y": -2736.59
+      },
+      {
+        "netA": "CSI_DAT2",
+        "netB": "CSI_DAT9",
+        "x": 4474.33,
+        "y": -2828.66
+      },
+      {
+        "netA": "CSI_DAT2",
+        "netB": "CSI_VSYNC2",
+        "x": 4518.49,
+        "y": -2916.98
+      },
+      {
+        "netA": "CSI_DAT2",
+        "netB": "P11.10",
+        "x": 4400.86,
+        "y": -2681.73
+      },
+      {
+        "netA": "CSI_DAT2",
+        "netB": "P11.2",
+        "x": 4454.81,
+        "y": -2789.63
+      },
+      {
+        "netA": "CSI_DAT2",
+        "netB": "P11.3",
+        "x": 4409.28,
+        "y": -2698.57
+      },
+      {
+        "netA": "CSI_DAT4",
+        "netB": "P11.10",
+        "x": 4328.91,
+        "y": -2715.66
+      },
+      {
+        "netA": "CSI_DAT5",
+        "netB": "P11.10",
+        "x": 4279.04,
+        "y": -2739.18
+      },
+      {
+        "netA": "CSI_DAT5",
+        "netB": "P11.3",
+        "x": 4298.68,
+        "y": -2736.1
+      },
+      {
+        "netA": "CSI_DAT6",
+        "netB": "P11.10",
+        "x": 4183.6,
+        "y": -2784.19
+      },
+      {
+        "netA": "CSI_DAT6",
+        "netB": "P11.3",
+        "x": 4121.16,
+        "y": -2796.34
+      },
+      {
+        "netA": "CSI_DAT7",
+        "netB": "P11.10",
+        "x": 3999.16,
+        "y": -2871.17
+      },
+      {
+        "netA": "CSI_DAT7",
+        "netB": "P11.3",
+        "x": 3804.88,
+        "y": -2903.66
+      },
+      {
+        "netA": "CSI_DAT8",
+        "netB": "P11.10",
+        "x": 3868.63,
+        "y": -2932.73
+      },
+      {
+        "netA": "CSI_DAT8",
+        "netB": "P11.2",
+        "x": 4201.18,
+        "y": -2864.29
+      },
+      {
+        "netA": "CSI_DAT8",
+        "netB": "P11.3",
+        "x": 3488.9,
+        "y": -3010.88
+      },
+      {
+        "netA": "CSI_DAT9",
+        "netB": "P11.10",
+        "x": 3791.21,
+        "y": -2969.24
+      },
+      {
+        "netA": "CSI_DAT9",
+        "netB": "P11.2",
+        "x": 3968.86,
+        "y": -2932.68
+      },
+      {
+        "netA": "CSI_DAT9",
+        "netB": "P11.3",
+        "x": 3334.78,
+        "y": -3063.18
+      },
+      {
+        "netA": "CSI_HSYNC",
+        "netB": "CSI_VSYNC2",
+        "x": 3272.69,
+        "y": -3323.73
+      },
+      {
+        "netA": "CSI_HSYNC",
+        "netB": "P11.10",
+        "x": 2980.45,
+        "y": -3351.6
+      },
+      {
+        "netA": "DJ",
+        "netB": "P22.0",
+        "x": 5945.96,
+        "y": -3854.23
+      },
+      {
+        "netA": "DJ",
+        "netB": "P22.1",
+        "x": 5913.74,
+        "y": -3858.55
+      },
+      {
+        "netA": "DJ",
+        "netB": "P22.2",
+        "x": 5954.69,
+        "y": -3853.06
+      },
+      {
+        "netA": "DJ",
+        "netB": "P22.3",
+        "x": 6135.4,
+        "y": -3828.86
+      },
+      {
+        "netA": "DJ",
+        "netB": "P33.10",
+        "x": 5753.87,
+        "y": -3879.96
+      },
+      {
+        "netA": "DJ",
+        "netB": "P33.12",
+        "x": 6041.73,
+        "y": -3841.4
+      },
+      {
+        "netA": "DJ",
+        "netB": "P33.13",
+        "x": 6074.02,
+        "y": -3837.08
+      },
+      {
+        "netA": "DJ",
+        "netB": "P33.13",
+        "x": 6742,
+        "y": -3895.61
+      },
+      {
+        "netA": "P11.10",
+        "netB": "P11.2",
+        "x": 3702.41,
+        "y": -3011.12
+      },
+      {
+        "netA": "P11.10",
+        "netB": "P11.3",
+        "x": 4251.95,
+        "y": -2751.95
+      },
+      {
+        "netA": "P21.2",
+        "netB": "P22.1",
+        "x": 6115.47,
+        "y": -3411.47
+      },
+      {
+        "netA": "P21.2",
+        "netB": "P22.3",
+        "x": 6094.39,
+        "y": -3410.85
+      },
+      {
+        "netA": "P21.2",
+        "netB": "TX0",
+        "x": 6172.62,
+        "y": -3413.13
+      },
+      {
+        "netA": "P21.2OUT",
+        "netB": "P33.12",
+        "x": 6909.22,
+        "y": -4196.44
+      },
+      {
+        "netA": "P21.2OUT",
+        "netB": "P33.13",
+        "x": 6909.51,
+        "y": -3910.29
+      },
+      {
+        "netA": "P21.2OUT",
+        "netB": "RX0",
+        "x": 6909.91,
+        "y": -3520.62
+      },
+      {
+        "netA": "P21.3",
+        "netB": "P22.3",
+        "x": 6121.96,
+        "y": -3317.83
+      },
+      {
+        "netA": "P21.3",
+        "netB": "TX0",
+        "x": 6866.03,
+        "y": -3420.18
+      },
+      {
+        "netA": "P21.3OUT",
+        "netB": "P33.12",
+        "x": 7008.67,
+        "y": -4237.14
+      },
+      {
+        "netA": "P21.3OUT",
+        "netB": "P33.13",
+        "x": 7009.19,
+        "y": -3919.02
+      },
+      {
+        "netA": "P21.3OUT",
+        "netB": "RX0",
+        "x": 7009.85,
+        "y": -3521.64
+      },
+      {
+        "netA": "P21.4",
+        "netB": "P22.2",
+        "x": 6082.47,
+        "y": -3213.92
+      },
+      {
+        "netA": "P21.4",
+        "netB": "P22.3",
+        "x": 6148.39,
+        "y": -3228.7
+      },
+      {
+        "netA": "P21.4",
+        "netB": "P33.12",
+        "x": 6072.8,
+        "y": -3211.75
+      },
+      {
+        "netA": "P21.4",
+        "netB": "TX0",
+        "x": 7008.83,
+        "y": -3421.63
+      },
+      {
+        "netA": "P21.4OUT",
+        "netB": "P33.12",
+        "x": 7108.06,
+        "y": -4277.82
+      },
+      {
+        "netA": "P21.4OUT",
+        "netB": "P33.13",
+        "x": 7108.87,
+        "y": -3927.76
+      },
+      {
+        "netA": "P21.4OUT",
+        "netB": "RX0",
+        "x": 7109.79,
+        "y": -3522.65
+      },
+      {
+        "netA": "P21.5",
+        "netB": "P22.2",
+        "x": 6111.74,
+        "y": -3115.23
+      },
+      {
+        "netA": "P21.5",
+        "netB": "P22.3",
+        "x": 6179.76,
+        "y": -3122.84
+      },
+      {
+        "netA": "P21.5",
+        "netB": "P33.12",
+        "x": 6090.62,
+        "y": -3112.87
+      },
+      {
+        "netA": "P21.5OUT",
+        "netB": "P33.12",
+        "x": 7176.79,
+        "y": -4305.94
+      },
+      {
+        "netA": "P21.5OUT",
+        "netB": "P33.13",
+        "x": 7172.27,
+        "y": -4015.37
+      },
+      {
+        "netA": "P21.5OUT",
+        "netB": "RX0",
+        "x": 7164.61,
+        "y": -3523.21
+      },
+      {
+        "netA": "P21.5OUT",
+        "netB": "TX0",
+        "x": 7163.05,
+        "y": -3423.19
+      },
+      {
+        "netA": "P22.0",
+        "netB": "P22.2",
+        "x": 5958.75,
+        "y": -3757.37
+      },
+      {
+        "netA": "P22.0",
+        "netB": "P22.3",
+        "x": 6121.65,
+        "y": -3766.56
+      },
+      {
+        "netA": "P22.0",
+        "netB": "P33.12",
+        "x": 5981.92,
+        "y": -3716.11
+      },
+      {
+        "netA": "P22.0",
+        "netB": "P33.13",
+        "x": 5949.66,
+        "y": -3826.18
+      },
+      {
+        "netA": "P22.1",
+        "netB": "P22.2",
+        "x": 5995.73,
+        "y": -3506.38
+      },
+      {
+        "netA": "P22.1",
+        "netB": "P22.2",
+        "x": 5947.21,
+        "y": -4029.25
+      },
+      {
+        "netA": "P22.1",
+        "netB": "P22.3",
+        "x": 6087.68,
+        "y": -3433.5
+      },
+      {
+        "netA": "P22.1",
+        "netB": "P33.10",
+        "x": 5947.89,
+        "y": -4032.7
+      },
+      {
+        "netA": "P22.1",
+        "netB": "P33.12",
+        "x": 6023.71,
+        "y": -3484.2
+      },
+      {
+        "netA": "P22.1",
+        "netB": "P33.13",
+        "x": 5906.65,
+        "y": -3822.41
+      },
+      {
+        "netA": "P22.1",
+        "netB": "RX0",
+        "x": 5989.56,
+        "y": -3511.27
+      },
+      {
+        "netA": "P22.1",
+        "netB": "TX0",
+        "x": 6114.13,
+        "y": -3412.53
+      },
+      {
+        "netA": "P22.2",
+        "netB": "P33.10",
+        "x": 5947.09,
+        "y": -4032.07
+      },
+      {
+        "netA": "P22.2",
+        "netB": "P33.12",
+        "x": 6056.83,
+        "y": -3300.36
+      },
+      {
+        "netA": "P22.2",
+        "netB": "P33.13",
+        "x": 5955.8,
+        "y": -3826.72
+      },
+      {
+        "netA": "P22.2",
+        "netB": "RX0",
+        "x": 5994.27,
+        "y": -3511.31
+      },
+      {
+        "netA": "P22.2",
+        "netB": "TX0",
+        "x": 6023.84,
+        "y": -3411.61
+      },
+      {
+        "netA": "P22.3",
+        "netB": "P33.12",
+        "x": 6147.75,
+        "y": -3884.8
+      },
+      {
+        "netA": "P22.3",
+        "netB": "P33.13",
+        "x": 6138.47,
+        "y": -3842.73
+      },
+      {
+        "netA": "P22.3",
+        "netB": "RX0",
+        "x": 6065.45,
+        "y": -3512.04
+      },
+      {
+        "netA": "P22.3",
+        "netB": "TX0",
+        "x": 6093.95,
+        "y": -3412.33
+      },
+      {
+        "netA": "P33.12",
+        "netB": "P33.13",
+        "x": 6019.49,
+        "y": -3832.3
+      },
+      {
+        "netA": "P33.12",
+        "netB": "P33.13",
+        "x": 7237.43,
+        "y": -4330.76
+      },
+      {
+        "netA": "P33.12",
+        "netB": "RX0",
+        "x": 6018.78,
+        "y": -3511.56
+      },
+      {
+        "netA": "P33.12",
+        "netB": "TX0",
+        "x": 6036.76,
+        "y": -3411.75
+      },
+      {
+        "netA": "TFT_CS",
+        "netB": "TFT_RST",
+        "x": 6113.73,
+        "y": -2448.33
+      },
+      {
+        "netA": "TFT_DC",
+        "netB": "TFT_RST",
+        "x": 6181.71,
+        "y": -2083.35
+      },
+      {
+        "netA": "TFT_DC",
+        "netB": "TFT_SCK",
+        "x": 6087.44,
+        "y": -2269.88
+      },
+      {
+        "netA": "TFT_DC",
+        "netB": "TFT_SDI",
+        "x": 6025.56,
+        "y": -2392.32
+      }
+    ],
+    "summary": "score 0/100 (very-hard): 60 comps, 0 short, 0 overlap, 0 off-board, 0 tight; 43 signal nets, ratsnest 89882mil, 175 crossings"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "passed": 29,
+  "total": 29,
+  "all_pass": true,
+  "results": [
+    {
+      "name": "layout_spec_pass",
+      "pass": true,
+      "detail": "{'total': 8, 'A': 0, 'B': 8, 'C': 0, 'P0': 5, 'P1': 3, 'P2': 0, 'blocked': 0}"
+    },
+    {
+      "name": "layout_missing_obj_blocks",
+      "pass": true,
+      "detail": "constraints[0] [C-LAY-001] kind=layout 时缺少必填 layout 对象"
+    },
+    {
+      "name": "layout_layer_A_blocks",
+      "pass": true,
+      "detail": "constraints[0] [C-LAY-001] layout 约束为脚本测量/人工复核类，enforce_layer 仅允许 B 或 C"
+    },
+    {
+      "name": "layout_eda_action_blocks",
+      "pass": true,
+      "detail": "constraints[0] [C-LAY-001] layout 约束禁止声明 eda_action（不得冒充 EDA 电气规则注入）"
+    },
+    {
+      "name": "layout_bool_threshold_blocks",
+      "pass": true,
+      "detail": "constraints[0] [C-LAY-001] decoupling_distance max_distance_mil 必须 >0"
+    },
+    {
+      "name": "layout_negative_distance_blocks",
+      "pass": true,
+      "detail": "constraints[0] [C-LAY-001] decoupling_distance max_distance_mil 必须 >0"
+    },
+    {
+      "name": "layout_bad_edge_blocks",
+      "pass": true,
+      "detail": "constraints[6] [C-LAY-007] board_edge edge 必须为 left|right|top|bottom"
+    },
+    {
+      "name": "layout_min_gt_max_edge_blocks",
+      "pass": true,
+      "detail": "constraints[6] [C-LAY-007] board_edge min_distance_mil 不得大于 max_distance_mil"
+    },
+    {
+      "name": "layout_missing_kind_blocks",
+      "pass": true,
+      "detail": "constraints[0] [C-LAY-001] 含 layout 字段时 kind 必须显式为 layout"
+    },
+    {
+      "name": "layout_min_spacing_negative_blocks",
+      "pass": true,
+      "detail": "constraints[7] [C-LAY-008] min_spacing min_gap_mil 必须 >=0"
+    },
+    {
+      "name": "layout_negative_min_spacing_ok",
+      "pass": true,
+      "detail": "layoutOptions.minGapMil 数值非法"
+    },
+    {
+      "name": "bbox_gap_axis",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bbox_gap_diagonal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bbox_gap_overlap_negative",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "edge_distance_right_negY",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "edge_distance_top_negY",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "loop_perimeter_exact_200",
+      "pass": true,
+      "detail": "200.0"
+    },
+    {
+      "name": "pad_distance_exact_60",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "synthetic_spec_pass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "locked_excluded_from_movable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legalize_resolves_initial_overlap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "optimizer_congested_all_pass",
+      "pass": true,
+      "detail": "{'B_layer_constraints': 1, 'B_layer_satisfied': 1, 'B_layer_violated': 0, 'B_layer_pass_rate_pct': 100.0, 'C_layer_count': 0, 'hard_feasible': True, 'hard_violations': [], 'hard_violation_count': 0, 'decoupling_mean_distance_mil': 82.69, 'decoupling_max_distance_mil': 83.151, 'loop_mean_perimeter_mil': None, 'loop_max_perimeter_mil': None, 'edge_mean_distance_mil': None, 'min_bbox_gap_mil': 12.053, 'overlap_pairs': 0, 'off_board_count': 0}"
+    },
+    {
+      "name": "optimizer_locked_never_moved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "optimizer_deterministic_same_seed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "contradictory_hard_edge_detected_infeasible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "apply_refuses_moving_live_locked_exit2",
+      "pass": true,
+      "detail": "exit=2"
+    },
+    {
+      "name": "apply_locked_guard_zero_modify_calls",
+      "pass": true,
+      "detail": "modify calls=0"
+    },
+    {
+      "name": "restore_mock_ok_and_str_args",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "restore_rotates_before_center",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

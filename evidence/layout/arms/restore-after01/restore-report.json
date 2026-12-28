@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "movedCount": 1,
+  "writeErrors": 0,
+  "maxCenterErrorMil": 0.0001,
+  "maxRotationErrorDeg": 0.0,
+  "steps": [
+    {
+      "step": "restore_center",
+      "ref": "L2",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "step": "relock_original",
+      "exit_code": 0
+    }
+  ]
+}

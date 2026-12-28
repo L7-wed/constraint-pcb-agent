@@ -1,0 +1,61 @@
+{
+  "applied": 0,
+  "board": {
+    "x0": 2645,
+    "x1": 9955,
+    "y0": -6155,
+    "y1": -1245
+  },
+  "boardEdges": "board-outline",
+  "diags": [
+    {
+      "designator": "CN1",
+      "reason": "edge:bottom"
+    },
+    {
+      "designator": "SXT1",
+      "reason": "main:fixed"
+    },
+    {
+      "designator": "LQ-TC264-SYSVC-S",
+      "reason": "main:fixed"
+    },
+    {
+      "designator": "U1",
+      "reason": "main:fixed"
+    }
+  ],
+  "dryRun": true,
+  "failures": null,
+  "holes": 0,
+  "legalize": {
+    "checked": 2
+  },
+  "moves": [
+    {
+      "id": "c46ae4d82371cf10",
+      "designator": "CN1",
+      "newX": 7055,
+      "newY": -5965,
+      "newRot": 180,
+      "setRot": false,
+      "main": "",
+      "edge": "bottom",
+      "targetNet": ""
+    },
+    {
+      "id": "804046f02315dc07",
+      "designator": "L2",
+      "newX": 6930,
+      "newY": -3665,
+      "newRot": 0,
+      "setRot": false,
+      "main": "",
+      "edge": "satellite",
+      "targetNet": ""
+    }
+  ],
+  "ok": true,
+  "planned": 2,
+  "zones": "none"
+}

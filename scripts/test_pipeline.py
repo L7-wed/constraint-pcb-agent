@@ -166,6 +166,28 @@ def main():
                                  and all(s["solve_exit"] == 0 and s["check_exit"] == 0
                                          for s in d["solve_checks"])))
 
+    # --- layout 布局约束硬门禁（2026-12-28 新增） ---
+    lspec = load_json(ROOT / "cases" / "case_b4_layout" / "constraints.json")
+    lv = validate(lspec)
+    results.append(check("layout_spec_gate_ok", lv["ok"] and lv["stats"]["B"] == 8))
+    _schema = load_json(ROOT / "schema" / "constraint_spec.schema.json")
+    results.append(check("schema_declares_layout_kind_and_layout",
+                         "layoutConstraint" in _schema["$defs"]
+                         and "layout" in _schema["properties"]["constraints"]["items"]["properties"]
+                         and "kind" in _schema["properties"]["constraints"]["items"]["properties"]))
+    for name, mut in (
+        ("layout_forbid_A_layer", lambda s: s["constraints"][0].update(enforce_layer="A")),
+        ("layout_forbid_eda_action", lambda s: s["constraints"][0].update(eda_action={"cmd": "pcb config track", "args": {}})),
+        ("layout_forbid_missing_layout", lambda s: s["constraints"][0].pop("layout")),
+        ("layout_forbid_nonpositive_limit", lambda s: s["constraints"][0]["layout"].update(max_distance_mil=0)),
+        ("layout_forbid_edge_min_gt_max", lambda s: s["constraints"][6]["layout"].update(min_distance_mil=200)),
+        ("layout_forbid_vague_wording", lambda s: s["constraints"][0].update(quantified_rule="去耦电容尽量靠近电源引脚")),
+        ("layout_forbid_low_confidence", lambda s: s["constraints"][2].update(confidence=0.5)),
+    ):
+        bs = copy.deepcopy(lspec)
+        mut(bs)
+        results.append(check(name, not validate(bs)["ok"]))
+
     out = {"ok": all(x["pass"] for x in results),
            "passed": sum(1 for x in results if x["pass"]),
            "failed": sum(1 for x in results if not x["pass"]),

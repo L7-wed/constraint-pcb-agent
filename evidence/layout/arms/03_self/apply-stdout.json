@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "plannedTargets": 5,
+  "writeErrors": 0,
+  "lockResult": [
+    {
+      "exit_code": 0,
+      "result": {
+        "alreadyInState": [],
+        "applied": [
+          "62ed0371ed7ba68e",
+          "5ecf411485f61ec1",
+          "a96e07cc8c8dfb26",
+          "4a7d603b39c5562d",
+          "af2fea7cfbe0f7fb"
+        ],
+        "locked": true,
+        "missing": [],
+        "notApplied": [],
+        "requested": 5,
+        "verified": true
+      },
+      "stderr": ""
+    }
+  ],
+  "saveExit": 0,
+  "reloadExit": 0,
+  "postSaveReloadOk": true,
+  "maxTargetCenterErrorMil": 0.0,
+  "targetCenterErrors": {
+    "C14": 0.0,
+    "C15": 0.0,
+    "C19": 0.0,
+    "C4": 0.0,
+    "C6": 0.0
+  },
+  "lockedDrift": {},
+  "nonTargetDrift": [],
+  "lockedPreserved": true,
+  "evidence": {
+    "layout-lint": {
+      "exit_code": 0,
+      "rawFile": "layout-lint.json",
+      "score": 0,
+      "verdict": "very-hard",
+      "overlaps": 0,
+      "outsideOutline": 0,
+      "tightSpacing": 0,
+      "ratsnestLenMil": 89915.29,
+      "crossingCount": 173,
+      "summary": "score 0/100 (very-hard): 60 comps, 0 short, 0 overlap, 0 off-board, 0 tight; 43 signal nets, ratsnest 89915mil, 173 crossings"
+    },
+    "layout-score": {
+      "exit_code": 0,
+      "rawFile": "layout-score.json",
+      "overall": 58.5,
+      "verdict": "fair",
+      "incomplete": false,
+      "dimensions": {
+        "partition": 37.8,
+        "flow-order": 0,
+        "edge-io": 70,
+        "protection": 23.2,
+        "tidy": 62.3,
+        "compact": 85.3,
+        "rf": 0,
+        "routable": 32.2,
+        "clearance": 100
+      }
+    },
+    "pcb-check": {
+      "exit_code": 0,
+      "rawFile": "pcb-check.json",
+      "passed": false,
+      "summary": {
+        "danglingEnds": 26,
+        "acuteAngles": 6,
+        "nonOrthogonal": 8,
+        "trackOverPad": 0,
+        "clearance": 4,
+        "silkscreenFlipped": 38,
+        "overlappingVias": 0,
+        "singleLayerVias": 7,
+        "widthMismatches": 0,
+        "duplicateSegments": 1,
+        "parallelCoupling": 49,
+        "antennaKeepout": 0,
+        "netlessPours": 0,
+        "viaCrossesPlane": 0,
+        "floatingIslands": 0,
+        "powerNotPoured": 4,
+        "netlessViaInPad": 0,
+        "widthUnderSpec": 4,
+        "silkOverPad": 9,
+        "silkOffBoard": 2,
+        "decapTooFar": 12,
+        "viaInPad": 18,
+        "copperNearEdge": 0,
+        "fiducialMissing": 1,
+        "zoneViolation": 0,
+        "internalOnEdge": 0,
+        "connectorPlugClearance": 1,
+        "connectorMatingBlocked": 0,
+        "connectorOpeningInward": 0,
+        "errors": 4,
+        "warnings": 189,
+        "total": 190
+      },
+      "trackCount": 820
+    },
+    "drc": {
+      "exit_code": 1,
+      "total": 27,
+      "counts": {
+        "Clearance Error": 17,
+        "Connection Error": 10
+      },
+      "passed": false
+    }
+  }
+}

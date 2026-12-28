@@ -1,0 +1,700 @@
+{
+  "copyProjectUuid": "f7a3bd8e159778fcd49bac3e618edef59f4c0b8ffafd0ccfbc92a0aa891bdc92",
+  "doc": "PCB1",
+  "spec": "C:\\Users\\lqw42\\WorkBuddy\\2026-12-26-21-16-28\\constraint-pcb-agent\\cases\\case_b4_layout\\constraints.json",
+  "specSha256": "12dedf22c00de3e7326a875859af1d0d7aeeae65ec88475908f4d730e6ad066c",
+  "backupsBeforeExperiment": [
+    {
+      "path": "C:\\Users\\lqw42\\Desktop\\jlcskill大赛资料\\layout-backup\\B4-original-before-layout-20261228.epro2",
+      "size": 609726,
+      "sha256": "15bce9c25eee7e598230590a80f8ac0d79b8fa54abacdf749d954be937fceacd"
+    },
+    {
+      "path": "C:\\Users\\lqw42\\Desktop\\jlcskill大赛资料\\layout-backup\\B4-layout-copy-before-experiment.epro2",
+      "size": 609659,
+      "sha256": "cfc39f886715b6c56ecbfeee040422374c4f5352a9c95185ecd74b2ebc647dca"
+    }
+  ],
+  "lockedRefsRequested": [
+    "CN2",
+    "LQ-TC264-SYSVC-S",
+    "SCREW1",
+    "U4"
+  ],
+  "movableRefs": [
+    "C4",
+    "C6",
+    "C14",
+    "C15",
+    "C19",
+    "CN3"
+  ],
+  "restoreResults": {
+    "pre_initial": {
+      "exit": 0,
+      "ok": true,
+      "maxCenterErrorMil": 0.0001,
+      "maxRotationErrorDeg": 0.0,
+      "stderrTail": ""
+    },
+    "after01": {
+      "exit": 0,
+      "ok": true,
+      "maxCenterErrorMil": 0.0001,
+      "maxRotationErrorDeg": 0.0,
+      "stderrTail": ""
+    },
+    "after02": {
+      "exit": 0,
+      "ok": true,
+      "maxCenterErrorMil": 0.0001,
+      "maxRotationErrorDeg": 0.0,
+      "stderrTail": ""
+    }
+  },
+  "arms": {
+    "00_initial": {
+      "board": "evidence\\layout\\arms\\00_initial\\board.json",
+      "metrics": {
+        "B_layer_constraints": 8,
+        "B_layer_satisfied": 2,
+        "B_layer_violated": 6,
+        "B_layer_pass_rate_pct": 25.0,
+        "C_layer_count": 0,
+        "hard_feasible": true,
+        "hard_violations": [],
+        "hard_violation_count": 0,
+        "decoupling_mean_distance_mil": 3423.213,
+        "decoupling_max_distance_mil": 3677.455,
+        "loop_mean_perimeter_mil": 6962.973,
+        "loop_max_perimeter_mil": 7072.971,
+        "edge_mean_distance_mil": 100.788,
+        "min_bbox_gap_mil": 27.766,
+        "overlap_pairs": 0,
+        "off_board_count": 0
+      },
+      "evidence": {
+        "layout-lint": {
+          "exit_code": 0,
+          "rawFile": "layout-lint.json",
+          "score": 0,
+          "verdict": "very-hard",
+          "overlaps": 0,
+          "outsideOutline": 0,
+          "tightSpacing": 0,
+          "ratsnestLenMil": 89881.69,
+          "crossingCount": 175,
+          "summary": "score 0/100 (very-hard): 60 comps, 0 short, 0 overlap, 0 off-board, 0 tight; 43 signal nets, ratsnest 89882mil, 175 crossings"
+        },
+        "layout-score": {
+          "exit_code": 0,
+          "rawFile": "layout-score.json",
+          "overall": 55.5,
+          "verdict": "fair",
+          "incomplete": false,
+          "dimensions": {
+            "partition": 37.8,
+            "flow-order": 0,
+            "edge-io": 70,
+            "protection": 5.9,
+            "tidy": 51.1,
+            "compact": 85.3,
+            "rf": 0,
+            "routable": 32.2,
+            "clearance": 100
+          }
+        },
+        "pcb-check": {
+          "exit_code": 0,
+          "rawFile": "pcb-check.json",
+          "passed": false,
+          "summary": {
+            "danglingEnds": 22,
+            "acuteAngles": 6,
+            "nonOrthogonal": 8,
+            "trackOverPad": 0,
+            "clearance": 1,
+            "silkscreenFlipped": 38,
+            "overlappingVias": 0,
+            "singleLayerVias": 7,
+            "widthMismatches": 0,
+            "duplicateSegments": 1,
+            "parallelCoupling": 49,
+            "antennaKeepout": 0,
+            "netlessPours": 0,
+            "viaCrossesPlane": 0,
+            "floatingIslands": 0,
+            "powerNotPoured": 4,
+            "netlessViaInPad": 0,
+            "widthUnderSpec": 4,
+            "silkOverPad": 9,
+            "silkOffBoard": 2,
+            "decapTooFar": 14,
+            "viaInPad": 21,
+            "copperNearEdge": 0,
+            "fiducialMissing": 1,
+            "zoneViolation": 0,
+            "internalOnEdge": 0,
+            "connectorPlugClearance": 1,
+            "connectorMatingBlocked": 0,
+            "connectorOpeningInward": 0,
+            "errors": 1,
+            "warnings": 187,
+            "total": 188
+          },
+          "trackCount": 820
+        },
+        "drc": {
+          "exit_code": 1,
+          "total": 12,
+          "counts": {
+            "Clearance Error": 10,
+            "Connection Error": 2
+          },
+          "passed": false
+        }
+      },
+      "lockedOk": true,
+      "cleanRestore": {
+        "exit": 0,
+        "ok": true,
+        "maxCenterErrorMil": 0.0001,
+        "maxRotationErrorDeg": 0.0,
+        "stderrTail": ""
+      },
+      "setupCommands": {
+        "lockExit": 0,
+        "saveExit": 0,
+        "reloadExit": 0,
+        "originalLockedIds": [
+          "5c12a77f09423bc6",
+          "7b738d77a2bd3de9",
+          "36f81f944e7324fa",
+          "74598e637012df6d"
+        ]
+      }
+    },
+    "01_place_constrained": {
+      "board": "evidence\\layout\\arms\\01_place_constrained\\board.json",
+      "metrics": {
+        "B_layer_constraints": 8,
+        "B_layer_satisfied": 2,
+        "B_layer_violated": 6,
+        "B_layer_pass_rate_pct": 25.0,
+        "C_layer_count": 0,
+        "hard_feasible": true,
+        "hard_violations": [],
+        "hard_violation_count": 0,
+        "decoupling_mean_distance_mil": 3423.213,
+        "decoupling_max_distance_mil": 3677.455,
+        "loop_mean_perimeter_mil": 6962.973,
+        "loop_max_perimeter_mil": 7072.971,
+        "edge_mean_distance_mil": 100.788,
+        "min_bbox_gap_mil": 28.347,
+        "overlap_pairs": 0,
+        "off_board_count": 0
+      },
+      "evidence": {
+        "layout-lint": {
+          "exit_code": 0,
+          "rawFile": "layout-lint.json",
+          "score": 0,
+          "verdict": "very-hard",
+          "overlaps": 0,
+          "outsideOutline": 0,
+          "tightSpacing": 0,
+          "ratsnestLenMil": 89881.69,
+          "crossingCount": 175,
+          "summary": "score 0/100 (very-hard): 60 comps, 0 short, 0 overlap, 0 off-board, 0 tight; 43 signal nets, ratsnest 89882mil, 175 crossings"
+        },
+        "layout-score": {
+          "exit_code": 0,
+          "rawFile": "layout-score.json",
+          "overall": 55.5,
+          "verdict": "fair",
+          "incomplete": false,
+          "dimensions": {
+            "partition": 37.8,
+            "flow-order": 0,
+            "edge-io": 70,
+            "protection": 5.9,
+            "tidy": 51.1,
+            "compact": 85.3,
+            "rf": 0,
+            "routable": 32.2,
+            "clearance": 100
+          }
+        },
+        "pcb-check": {
+          "exit_code": 0,
+          "rawFile": "pcb-check.json",
+          "passed": false,
+          "summary": {
+            "danglingEnds": 22,
+            "acuteAngles": 6,
+            "nonOrthogonal": 8,
+            "trackOverPad": 0,
+            "clearance": 4,
+            "silkscreenFlipped": 38,
+            "overlappingVias": 0,
+            "singleLayerVias": 7,
+            "widthMismatches": 0,
+            "duplicateSegments": 1,
+            "parallelCoupling": 49,
+            "antennaKeepout": 0,
+            "netlessPours": 0,
+            "viaCrossesPlane": 0,
+            "floatingIslands": 0,
+            "powerNotPoured": 4,
+            "netlessViaInPad": 0,
+            "widthUnderSpec": 4,
+            "silkOverPad": 9,
+            "silkOffBoard": 2,
+            "decapTooFar": 14,
+            "viaInPad": 20,
+            "copperNearEdge": 0,
+            "fiducialMissing": 1,
+            "zoneViolation": 0,
+            "internalOnEdge": 0,
+            "connectorPlugClearance": 1,
+            "connectorMatingBlocked": 0,
+            "connectorOpeningInward": 0,
+            "errors": 4,
+            "warnings": 189,
+            "total": 190
+          },
+          "trackCount": 820
+        },
+        "drc": {
+          "exit_code": 1,
+          "total": 17,
+          "counts": {
+            "Clearance Error": 15,
+            "Connection Error": 2
+          },
+          "passed": false
+        }
+      },
+      "subsetMovableMovedCount": 0,
+      "nonSubsetFixedMovedCount": 1,
+      "rotatedCount": 0,
+      "nonSubsetRotatedCount": 0,
+      "lockedDisplacementsMil": {
+        "CN2": 0.0,
+        "LQ-TC264-SYSVC-S": 0.0,
+        "SCREW1": 0.0,
+        "U4": 0.0
+      },
+      "maxLockedDisplacementMil": 0.0,
+      "lockedMovedCount": 0,
+      "baselineCommands": [
+        {
+          "cmd": "place-constrained --dry-run",
+          "exit": 0
+        },
+        {
+          "cmd": "place-constrained",
+          "exit": 0,
+          "stdoutTail": "{\n  \"applied\": 2,\n  \"board\": {\n    \"x0\": 2645,\n    \"x1\": 9955,\n    \"y0\": -6155,\n    \"y1\": -1245\n  },\n  \"boardEdges\": \"board-outline\",\n  \"diags\": [\n    {\n      \"designator\": \"CN1\",\n      \"reason\": \"edge:bottom\"\n    },\n    {\n      \"designator\": \"SXT1\",\n      \"reason\": \"main:fixed\"\n    },\n    {\n      \"designator\": \"LQ-TC264-SYSVC-S\",\n      \"reason\": \"main:fixed\"\n    },\n    {\n      \"designator\": \"U1\",\n      \"reason\": \"main:fixed\"\n    }\n  ],\n  \"dryRun\": false,\n  \"failures\": null,\n  \"holes\": 0,\n  \"legalize\": {\n    \"checked\": 2\n  },\n  \"moves\": [\n    {\n      \"id\": \"c46ae4d82371cf10\",\n      \"designator\": \"CN1\",\n      \"newX\": 7055,\n      \"newY\": -5965,\n      \"newRot\": 180,\n      \"setRot\": false,\n      \"main\": \"\",\n      \"edge\": \"bottom\",\n      \"targetNet\": \"\"\n    },\n    {\n      \"id\": \"804046f02315dc07\",\n      \"designator\": \"L2\",\n      \"newX\": 6930,\n      \"newY\": -3665,\n      \"newRot\": 0,\n      \"setRot\": false,\n      \"main\": \"\",\n      \"edge\": \"satellite\",\n      \"targetNet\": \"\"\n    }\n  ],\n  \"ok\": true,\n  \"planned\": 2,\n  \"zones\": \"none\"\n}\n",
+          "stderrTail": ""
+        }
+      ]
+    },
+    "02_auto_place": {
+      "board": "evidence\\layout\\arms\\02_auto_place\\board.json",
+      "metrics": {
+        "B_layer_constraints": 8,
+        "B_layer_satisfied": 1,
+        "B_layer_violated": 7,
+        "B_layer_pass_rate_pct": 12.5,
+        "C_layer_count": 0,
+        "hard_feasible": false,
+        "hard_violations": [
+          "hard_constraint:C-LAY-008",
+          "spacing:C4-SW4",
+          "spacing:C6-SW4"
+        ],
+        "hard_violation_count": 3,
+        "decoupling_mean_distance_mil": 3525.164,
+        "decoupling_max_distance_mil": 3677.455,
+        "loop_mean_perimeter_mil": 7108.031,
+        "loop_max_perimeter_mil": 7205.373,
+        "edge_mean_distance_mil": 100.788,
+        "min_bbox_gap_mil": -267.241,
+        "overlap_pairs": 17,
+        "off_board_count": 0
+      },
+      "evidence": {
+        "layout-lint": {
+          "exit_code": 1,
+          "rawFile": "layout-lint.json",
+          "score": 0,
+          "verdict": "short",
+          "overlaps": 7,
+          "outsideOutline": 0,
+          "tightSpacing": 0,
+          "ratsnestLenMil": 78016.17,
+          "crossingCount": 128,
+          "summary": "score 0/100 (short): 60 comps, 7 short, 7 overlap, 0 off-board, 0 tight; 43 signal nets, ratsnest 78016mil, 128 crossings"
+        },
+        "layout-score": {
+          "exit_code": 1,
+          "rawFile": "layout-score.json",
+          "overall": 55.5,
+          "verdict": "blocked",
+          "incomplete": false,
+          "dimensions": {
+            "partition": 37.8,
+            "flow-order": 0,
+            "edge-io": 70,
+            "protection": 5.9,
+            "tidy": 42.8,
+            "compact": 85.3,
+            "rf": 0,
+            "routable": 35,
+            "clearance": 100
+          }
+        },
+        "pcb-check": {
+          "exit_code": 0,
+          "rawFile": "pcb-check.json",
+          "passed": false,
+          "summary": {
+            "danglingEnds": 50,
+            "acuteAngles": 7,
+            "nonOrthogonal": 8,
+            "trackOverPad": 3,
+            "clearance": 30,
+            "silkscreenFlipped": 37,
+            "overlappingVias": 0,
+            "singleLayerVias": 7,
+            "widthMismatches": 0,
+            "duplicateSegments": 1,
+            "parallelCoupling": 49,
+            "antennaKeepout": 0,
+            "netlessPours": 0,
+            "viaCrossesPlane": 0,
+            "floatingIslands": 1,
+            "powerNotPoured": 4,
+            "netlessViaInPad": 0,
+            "widthUnderSpec": 4,
+            "silkOverPad": 21,
+            "silkOffBoard": 2,
+            "decapTooFar": 14,
+            "viaInPad": 16,
+            "copperNearEdge": 0,
+            "fiducialMissing": 1,
+            "zoneViolation": 0,
+            "internalOnEdge": 0,
+            "connectorPlugClearance": 1,
+            "connectorMatingBlocked": 0,
+            "connectorOpeningInward": 0,
+            "errors": 30,
+            "warnings": 255,
+            "total": 256
+          },
+          "trackCount": 820
+        },
+        "drc": {
+          "exit_code": 1,
+          "total": 246,
+          "counts": {
+            "Clearance Error": 188,
+            "Connection Error": 58
+          },
+          "passed": false
+        }
+      },
+      "subsetMovableMovedCount": 2,
+      "nonSubsetFixedMovedCount": 19,
+      "rotatedCount": 1,
+      "nonSubsetRotatedCount": 1,
+      "lockedDisplacementsMil": {
+        "CN2": 0.0,
+        "LQ-TC264-SYSVC-S": 0.0,
+        "SCREW1": 0.0,
+        "U4": 0.0
+      },
+      "maxLockedDisplacementMil": 0.0,
+      "lockedMovedCount": 0,
+      "baselineCommands": [
+        {
+          "cmd": "auto-place --dry-run",
+          "exit": 0
+        },
+        {
+          "cmd": "auto-place",
+          "exit": 0,
+          "stdoutTail": ": \"0646349b513f8ec5\",\n      \"designator\": \"C3\",\n      \"newX\": 7165.35,\n      \"newY\": -3053.32,\n      \"newRot\": 270,\n      \"setRot\": true,\n      \"main\": \"U1\",\n      \"edge\": \"top\",\n      \"targetNet\": \"5V\",\n      \"via\": \"power\"\n    },\n    {\n      \"id\": \"4a7d603b39c5562d\",\n      \"designator\": \"C4\",\n      \"newX\": 6495,\n      \"newY\": -3087.05,\n      \"newRot\": 270,\n      \"setRot\": true,\n      \"main\": \"U1\",\n      \"edge\": \"top\",\n      \"targetNet\": \"5V\",\n      \"via\": \"power\"\n    },\n    {\n      \"id\": \"d6c96d0906b61111\",\n      \"designator\": \"C5\",\n      \"newX\": 7300,\n      \"newY\": -3087.05,\n      \"newRot\": 270,\n      \"setRot\": true,\n      \"main\": \"U1\",\n      \"edge\": \"top\",\n      \"targetNet\": \"5V\",\n      \"via\": \"power\"\n    },\n    {\n      \"id\": \"af2fea7cfbe0f7fb\",\n      \"designator\": \"C6\",\n      \"newX\": 6360.35,\n      \"newY\": -3053.32,\n      \"newRot\": 270,\n      \"setRot\": true,\n      \"main\": \"U1\",\n      \"edge\": \"top\",\n      \"targetNet\": \"5V\",\n      \"via\": \"power\"\n    },\n    {\n      \"id\": \"cf729a9471c59ba8\",\n      \"designator\": \"U2\",\n      \"newX\": 7575,\n      \"newY\": -3019.96,\n      \"newRot\": 180,\n      \"setRot\": false,\n      \"main\": \"U1\",\n      \"edge\": \"top\",\n      \"targetNet\": \"5V\",\n      \"via\": \"power\"\n    },\n    {\n      \"id\": \"ae81178a50d100c6\",\n      \"designator\": \"U5\",\n      \"newX\": 6145.73,\n      \"newY\": -2933.07,\n      \"newRot\": 90,\n      \"setRot\": false,\n      \"main\": \"U1\",\n      \"edge\": \"top\",\n      \"targetNet\": \"5V\",\n      \"via\": \"power\"\n    }\n  ],\n  \"ok\": true,\n  \"planned\": 44\n}\n",
+          "stderrTail": ""
+        }
+      ]
+    },
+    "03_self": {
+      "board": "evidence\\layout\\arms\\03_self\\board.json",
+      "metrics": {
+        "B_layer_constraints": 8,
+        "B_layer_satisfied": 8,
+        "B_layer_violated": 0,
+        "B_layer_pass_rate_pct": 100.0,
+        "C_layer_count": 0,
+        "hard_feasible": true,
+        "hard_violations": [],
+        "hard_violation_count": 0,
+        "decoupling_mean_distance_mil": 125.016,
+        "decoupling_max_distance_mil": 178.2,
+        "loop_mean_perimeter_mil": 705.424,
+        "loop_max_perimeter_mil": 833.188,
+        "edge_mean_distance_mil": 100.788,
+        "min_bbox_gap_mil": 12.002,
+        "overlap_pairs": 0,
+        "off_board_count": 0
+      },
+      "evidence": {
+        "layout-lint": {
+          "exit_code": 0,
+          "rawFile": "layout-lint.json",
+          "score": 0,
+          "verdict": "very-hard",
+          "overlaps": 0,
+          "outsideOutline": 0,
+          "tightSpacing": 0,
+          "ratsnestLenMil": 89915.29,
+          "crossingCount": 173,
+          "summary": "score 0/100 (very-hard): 60 comps, 0 short, 0 overlap, 0 off-board, 0 tight; 43 signal nets, ratsnest 89915mil, 173 crossings"
+        },
+        "layout-score": {
+          "exit_code": 0,
+          "rawFile": "layout-score.json",
+          "overall": 58.5,
+          "verdict": "fair",
+          "incomplete": false,
+          "dimensions": {
+            "partition": 37.8,
+            "flow-order": 0,
+            "edge-io": 70,
+            "protection": 23.2,
+            "tidy": 62.3,
+            "compact": 85.3,
+            "rf": 0,
+            "routable": 32.2,
+            "clearance": 100
+          }
+        },
+        "pcb-check": {
+          "exit_code": 0,
+          "rawFile": "pcb-check.json",
+          "passed": false,
+          "summary": {
+            "danglingEnds": 26,
+            "acuteAngles": 6,
+            "nonOrthogonal": 8,
+            "trackOverPad": 0,
+            "clearance": 4,
+            "silkscreenFlipped": 38,
+            "overlappingVias": 0,
+            "singleLayerVias": 7,
+            "widthMismatches": 0,
+            "duplicateSegments": 1,
+            "parallelCoupling": 49,
+            "antennaKeepout": 0,
+            "netlessPours": 0,
+            "viaCrossesPlane": 0,
+            "floatingIslands": 0,
+            "powerNotPoured": 4,
+            "netlessViaInPad": 0,
+            "widthUnderSpec": 4,
+            "silkOverPad": 9,
+            "silkOffBoard": 2,
+            "decapTooFar": 12,
+            "viaInPad": 18,
+            "copperNearEdge": 0,
+            "fiducialMissing": 1,
+            "zoneViolation": 0,
+            "internalOnEdge": 0,
+            "connectorPlugClearance": 1,
+            "connectorMatingBlocked": 0,
+            "connectorOpeningInward": 0,
+            "errors": 4,
+            "warnings": 189,
+            "total": 190
+          },
+          "trackCount": 820
+        },
+        "drc": {
+          "exit_code": 1,
+          "total": 27,
+          "counts": {
+            "Clearance Error": 17,
+            "Connection Error": 10
+          },
+          "passed": false
+        }
+      },
+      "applyReport": {
+        "ok": true,
+        "plannedTargets": 5,
+        "writeErrors": 0,
+        "lockResult": [
+          {
+            "exit_code": 0,
+            "result": {
+              "alreadyInState": [],
+              "applied": [
+                "62ed0371ed7ba68e",
+                "5ecf411485f61ec1",
+                "a96e07cc8c8dfb26",
+                "4a7d603b39c5562d",
+                "af2fea7cfbe0f7fb"
+              ],
+              "locked": true,
+              "missing": [],
+              "notApplied": [],
+              "requested": 5,
+              "verified": true
+            },
+            "stderr": ""
+          }
+        ],
+        "saveExit": 0,
+        "reloadExit": 0,
+        "postSaveReloadOk": true,
+        "maxTargetCenterErrorMil": 0.0,
+        "targetCenterErrors": {
+          "C14": 0.0,
+          "C15": 0.0,
+          "C19": 0.0,
+          "C4": 0.0,
+          "C6": 0.0
+        },
+        "lockedDrift": {},
+        "nonTargetDrift": [],
+        "lockedPreserved": true,
+        "evidence": {
+          "layout-lint": {
+            "exit_code": 0,
+            "rawFile": "layout-lint.json",
+            "score": 0,
+            "verdict": "very-hard",
+            "overlaps": 0,
+            "outsideOutline": 0,
+            "tightSpacing": 0,
+            "ratsnestLenMil": 89915.29,
+            "crossingCount": 173,
+            "summary": "score 0/100 (very-hard): 60 comps, 0 short, 0 overlap, 0 off-board, 0 tight; 43 signal nets, ratsnest 89915mil, 173 crossings"
+          },
+          "layout-score": {
+            "exit_code": 0,
+            "rawFile": "layout-score.json",
+            "overall": 58.5,
+            "verdict": "fair",
+            "incomplete": false,
+            "dimensions": {
+              "partition": 37.8,
+              "flow-order": 0,
+              "edge-io": 70,
+              "protection": 23.2,
+              "tidy": 62.3,
+              "compact": 85.3,
+              "rf": 0,
+              "routable": 32.2,
+              "clearance": 100
+            }
+          },
+          "pcb-check": {
+            "exit_code": 0,
+            "rawFile": "pcb-check.json",
+            "passed": false,
+            "summary": {
+              "danglingEnds": 26,
+              "acuteAngles": 6,
+              "nonOrthogonal": 8,
+              "trackOverPad": 0,
+              "clearance": 4,
+              "silkscreenFlipped": 38,
+              "overlappingVias": 0,
+              "singleLayerVias": 7,
+              "widthMismatches": 0,
+              "duplicateSegments": 1,
+              "parallelCoupling": 49,
+              "antennaKeepout": 0,
+              "netlessPours": 0,
+              "viaCrossesPlane": 0,
+              "floatingIslands": 0,
+              "powerNotPoured": 4,
+              "netlessViaInPad": 0,
+              "widthUnderSpec": 4,
+              "silkOverPad": 9,
+              "silkOffBoard": 2,
+              "decapTooFar": 12,
+              "viaInPad": 18,
+              "copperNearEdge": 0,
+              "fiducialMissing": 1,
+              "zoneViolation": 0,
+              "internalOnEdge": 0,
+              "connectorPlugClearance": 1,
+              "connectorMatingBlocked": 0,
+              "connectorOpeningInward": 0,
+              "errors": 4,
+              "warnings": 189,
+              "total": 190
+            },
+            "trackCount": 820
+          },
+          "drc": {
+            "exit_code": 1,
+            "total": 27,
+            "counts": {
+              "Clearance Error": 17,
+              "Connection Error": 10
+            },
+            "passed": false
+          }
+        }
+      },
+      "offlineReport": {
+        "B_layer_constraints": 8,
+        "B_layer_satisfied": 8,
+        "B_layer_violated": 0,
+        "B_layer_pass_rate_pct": 100.0,
+        "C_layer_count": 0,
+        "hard_feasible": true,
+        "hard_violations": [],
+        "hard_violation_count": 0,
+        "decoupling_mean_distance_mil": 125.006,
+        "decoupling_max_distance_mil": 178.145,
+        "loop_mean_perimeter_mil": 705.422,
+        "loop_max_perimeter_mil": 833.071,
+        "edge_mean_distance_mil": 100.601,
+        "min_bbox_gap_mil": 12.002,
+        "overlap_pairs": 0,
+        "off_board_count": 0
+      },
+      "optimizer": {
+        "iterations": 12000,
+        "seed": 42,
+        "accepted_moves": 1740,
+        "best_improvements": 95,
+        "final_soft_cost": 5956.5967
+      },
+      "subsetMovableMovedCount": 5,
+      "nonSubsetFixedMovedCount": 0,
+      "rotatedCount": 0,
+      "nonSubsetRotatedCount": 0,
+      "lockedDisplacementsMil": {
+        "CN2": 0.0,
+        "LQ-TC264-SYSVC-S": 0.0,
+        "SCREW1": 0.0,
+        "U4": 0.0
+      },
+      "maxLockedDisplacementMil": 0.0,
+      "lockedMovedCount": 0,
+      "baselineCommands": [
+        {
+          "cmd": "python scripts/apply_layout.py --mode apply (60 planned entries)",
+          "exit": 0
+        }
+      ]
+    }
+  }
+}
