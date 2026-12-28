@@ -56,13 +56,14 @@ jobs:
           done
           echo "All 5 constraint specifications passed validate_spec.py."
 
-      - name: Run offline self-test suites (577 assertions)
+      - name: Run offline self-test suites (627 assertions)
         run: |
           TEST_OUT="$(mktemp -d)"
           python3 scripts/test_pipeline.py --out "$TEST_OUT/pipeline-tests.json"
           python3 scripts/test_solver.py --out "$TEST_OUT/solver-tests.json"
           python3 scripts/test_layout.py --out "$TEST_OUT/layout-tests.json"
           python3 scripts/test_placement_priors.py --out "$TEST_OUT/priors-tests.json"
+          python3 scripts/test_feasibility_gate.py --out "$TEST_OUT/feasibility-tests.json"
           python3 - "$TEST_OUT" <<'PY'
           import json
           import sys
@@ -73,10 +74,12 @@ jobs:
           s = json.loads((out / "solver-tests.json").read_text(encoding="utf-8"))
           l = json.loads((out / "layout-tests.json").read_text(encoding="utf-8"))
           pr = json.loads((out / "priors-tests.json").read_text(encoding="utf-8"))
+          fg = json.loads((out / "feasibility-tests.json").read_text(encoding="utf-8"))
           assert p["ok"] and p["passed"] == 440 and p["total"] == 440, p
           assert s["ok"] and s["passed"] == 34 and s["total"] == 34, s
           assert l["all_pass"] and l["passed"] == 73 and l["total"] == 73, l
           assert pr["all_pass"] and pr["passed"] == 30 and pr["total"] == 30, pr
           assert pr["esp32_strict_experience_coverage_pct"] == 100.0, pr
-          print("All offline suites verified: pipeline 440 + solver 34 + layout 73 + placement-priors 30 = 577 assertions.")
+          assert fg["all_pass"] and fg["passed"] == 50 and fg["total"] == 50, fg
+          print("All offline suites verified: pipeline 440 + solver 34 + layout 73 + placement-priors 30 + feasibility 50 = 627 assertions.")
           PY

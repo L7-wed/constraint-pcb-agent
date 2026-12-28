@@ -1,0 +1,257 @@
+{
+  "all_pass": true,
+  "passed": 50,
+  "total": 50,
+  "results": [
+    {
+      "name": "real_board_verdict",
+      "ok": true,
+      "detail": "feasible_with_warnings"
+    },
+    {
+      "name": "real_board_auto_ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "real_board_zero_blocks",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "real_board_one_warn",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "real_board_outline_pass",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "real_board_component_fit_pass",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "real_board_density_warn",
+      "ok": true,
+      "detail": "0.5921"
+    },
+    {
+      "name": "real_board_edge_windows_pass",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "real_board_routing_pass",
+      "ok": true,
+      "detail": "{'signal_layers_needed': 1, 'total_layers_needed': 1, 'available_layers': 2, 'layers_max': 2, 'mst_signal_length_mil': 21448.7, 'track_area_need_mil2': 343178.9, 'capacity_per_layer_mil2': 347698.0}"
+    },
+    {
+      "name": "real_board_components_37",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "real_board_pads_180",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "real_board_signal_nets_33",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "real_board_power_nets_4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "real_board_2_layers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "real_board_no_current_overlaps",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "small_outline_fit_block",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "small_outline_density_block",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "small_outline_verdict",
+      "ok": true,
+      "detail": "need_smaller_parts"
+    },
+    {
+      "name": "small_outline_not_auto",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "small_outline_suggestion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fixed_holes_valid_edge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fixed_holes_valid_spacing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fixed_holes_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hole_too_close_to_edge_block",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hole_edge_verdict",
+      "ok": true,
+      "detail": "need_hole_or_outline_change"
+    },
+    {
+      "name": "hole_edge_value",
+      "ok": true,
+      "detail": "-20.0"
+    },
+    {
+      "name": "hole_pair_overlap_block",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hole_pair_gap_value",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hole_vs_locked_block",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hole_vs_locked_verdict",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fixed_holes_dict_form",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "edge_window_infeasible_block",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "edge_window_verdict",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "routing_capacity_block",
+      "ok": true,
+      "detail": "{'signal_layers_needed': 2, 'total_layers_needed': 2, 'available_layers': 1, 'layers_max': 1, 'mst_signal_length_mil': 1800.0, 'track_area_need_mil2': 28800.0, 'capacity_per_layer_mil2': 28160.0}"
+    },
+    {
+      "name": "routing_capacity_needs_more_layers",
+      "ok": true,
+      "detail": "needs_more_layers"
+    },
+    {
+      "name": "imp_3313_50ohm_pass",
+      "ok": true,
+      "detail": "{'measured': [{'net': 'USB_D+', 'stackup': 'JLC04161H-3313A', 'mode': 'single', 'target_ohm': 50, 'struct_type': 'CoatedMicrostrip1B', 'required_width_mil': 14.37, 'within_width_rules': True}], 'requires_online_si9000': []}"
+    },
+    {
+      "name": "imp_7628_50ohm_block",
+      "ok": true,
+      "detail": "{'measured': [{'net': 'USB_D+', 'stackup': 'JLC04161H-7628B', 'mode': 'single', 'target_ohm': 50, 'struct_type': 'CoatedMicrostrip1B', 'required_width_mil': 39.67, 'within_width_rules': False}], 'requires_online_si9000': []}"
+    },
+    {
+      "name": "imp_7628_suggests_coplanar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "imp_7628_verdict",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "imp_7628_coplanar_pass",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "imp_3313_diff90_pass",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "imp_7628_diff90_pass",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "imp_unknown_requires_online",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case_case1_mcu_min_feasible",
+      "ok": true,
+      "detail": "feasible"
+    },
+    {
+      "name": "case_case2_dcdc_sensor_feasible",
+      "ok": true,
+      "detail": "feasible"
+    },
+    {
+      "name": "case_case3_smartcar_camera_feasible",
+      "ok": true,
+      "detail": "feasible"
+    },
+    {
+      "name": "deterministic",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "input_immutable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "strict_cli_blocks",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "strict_cli_passes",
+      "ok": true,
+      "detail": "0"
+    }
+  ]
+}

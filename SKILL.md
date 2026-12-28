@@ -1,17 +1,17 @@
 ---
 name: constraint-pcb-agent
-description: 面向嘉立创 EDA Pro 的约束驱动型 PCB 质量管控 Agent Skill。从自然语言需求与器件资料提取分级约束，生成可追溯规范表，编译为 EDA 原生规则与分阶段求解计划，逐项回读校验并输出质量证据链。
+description: 面向嘉立创 EDA Pro 的约束驱动型 PCB 自动布局与布线 Agent Skill。给定原理图/网表、板框尺寸与固定插孔等要求，先做可行性评估，再从网表自动推断工程师布局先验、生成分级约束，驱动自动布局与布线并用官方 DRC 闭环验收。
 ---
 
-# 约束驱动型 PCB 设计 Agent（Constraint-Driven PCB Agent）
+# 约束驱动的 PCB 自动布局与布线 Agent（Constraint-Driven PCB Agent）
 
 ## 定位
 
-面向学生、硬件入门者与小批量打样开发者，解决「打样翻车、返工耗时、专业门槛高」的问题。核心不是让大模型直接画板，而是把工程师经验转化为可量化、可编译、可举证的约束体系，由 AI 做策略调度、确定性求解器算几何、easyeda CLI 写回并验收。
+面向学生、硬件入门者与小批量打样开发者，解决「打样翻车、返工耗时、专业门槛高」的问题。目标闭环是：**用户给原理图/网表 + 板框大小 + 固定插孔等要求 → 先评估可行性 → 尽量自动完成布局与布线（必要时转为辅助并给出人工介入清单）→ 官方 DRC 验收**。核心不是让大模型直接画板，而是把工程师经验转化为可量化、可编译、可举证的约束体系，由 AI 做策略调度、确定性求解与官方引擎编排、easyeda CLI 写回并验收。
 
 ## 触发条件
 
-用户需求中出现：PCB 约束提取、分级规范表、DFM 规则注入、关键网分级布线、PCB 质量校验、打样前复核等意图时使用本 Skill。
+用户需求中出现：给原理图/网表自动布局布线、板框与固定插孔可行性评估、PCB 约束提取、分级规范表、DFM 规则注入、关键网分级布线、PCB 质量校验、打样前复核等意图时使用本 Skill。
 
 ## 资料来源的两层分工
 
@@ -25,6 +25,7 @@ description: 面向嘉立创 EDA Pro 的约束驱动型 PCB 质量管控 Agent S
 ## 工作流（Workflow）
 
 0. **运行时资料收集（项目专属）**：从需求或 BOM 识别本次用到的器件与 LCSC 料号，用 `easyeda lib by-lcsc` / `lib search` 核实真实库身份与封装；针对不熟悉的器件主动收集其 datasheet、官方参考设计与应用笔记，记录文档名、版本、章节/页码。若某关键器件查不到权威资料，明确报「资料不足，需人工提供 datasheet」，禁止凭模型记忆编造电气参数。
+0.5. **可行性评估 Gate（动手布局前）**：`scripts/feasibility_gate.py --board <网表/板快照> [--requirements <用户要求>] [--constraints <规范表>]` 纯离线量化判定板框面积与器件封装可放入性、指定插孔到板边/孔间/锁定器件冲突、`board_edge` 硬约束窗口可达性、布线层数估算（MST 走线面积启发式）与阻抗叠构可达性（嘉立创官方 SI9000 实测真值表）。输出 `feasible` / `feasible_with_warnings` / `needs_more_layers` / `need_hole_or_outline_change` / `need_smaller_parts` / `need_stackup_or_coplanar_change` / `infeasible` 与整改建议；`--strict` 在不可自动布局时退出码 2，先向用户回报可行性结论，绝不硬跑翻车。层数估算明确标注为启发式，最终以自动布线器实测为准。
 1. **资料与需求输入**：接收自然语言需求与第 0 步收集的器件资料，叠加 `rules/` 中的普遍性规则库；所有来源均记录文件、章节/页码与版本。
 2. **约束提取与分级**：按 `schema/constraint_spec.schema.json` 输出 JSON 规范表，每条约束必带来源、量化值、优先级（P0/P1/P2）、可执行层级（A/B/C）、置信度与验证命令。低置信度（<0.85）或来源缺失的条目强制阻断并转人工复核。
 3. **规范表硬门禁**：`scripts/validate_spec.py` 校验 Schema 与来源/置信度/模糊词/重复 ID/非法命令；任一失败即阻断，A 类未声明 `eda_action` 的条目显式跳过、绝不从中文猜参数。
@@ -55,7 +56,7 @@ description: 面向嘉立创 EDA Pro 的约束驱动型 PCB 质量管控 Agent S
 
 - `schema/` 约束规范表 JSON Schema
 - `rules/` 七域普遍性规则库 127 条（制造/电气/SI/电源热/器件模板/DFT/系统方法），含 `INDEX.md` 速查表与 `sources.json` 资料总表
-- `scripts/` 22 个脚本：规则库校验、探针、校验（含 layout 字段硬门禁）、编译、策略、自研布线求解器、双向对比、冲突轮次独立复验、布线写回、布局指标核心 `layout_core.py`、**工程师布局先验自动推断 `infer_placement_priors.py`**、布局优化 `layout_opt.py`、布局测量 `layout_metrics.py`、布局写回与恢复 `apply_layout.py`、布局对照实验 `run_layout_experiment.py`、举证与四类自检、一键运行
+- `scripts/` 24 个脚本：规则库校验、探针、校验（含 layout 字段硬门禁）、编译、策略、自研布线求解器、双向对比、冲突轮次独立复验、布线写回、**布局前可行性评估 `feasibility_gate.py`**、**工程师布局先验自动推断 `infer_placement_priors.py`**、布局指标核心 `layout_core.py`、布局优化 `layout_opt.py`、布局测量 `layout_metrics.py`、布局写回与恢复 `apply_layout.py`、布局对照实验 `run_layout_experiment.py`、举证与五类自检、一键运行
 - `cases/` 5 个可运行测试案例（case1–3 布线规范表案例 + `case_b4_layout` B4 子集布局约束案例 + `case_esp32_fullboard` ESP32 整板布局约束案例）
 - `evidence/phase0`、`evidence/phase1`、`evidence/<case>/` 真实运行日志与原始 JSON
 - `docs/demo-script.md` 演示视频脚本、`docs/experiment.md` 对照实验设计

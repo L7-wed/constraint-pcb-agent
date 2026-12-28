@@ -1,21 +1,22 @@
-# 约束驱动型 PCB 设计 Agent
+# 约束驱动的 PCB 自动布局与布线 Agent
 
 [![CI](https://github.com/L7-wed/constraint-pcb-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/L7-wed/constraint-pcb-agent/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B%20stdlib-blue.svg)](.github/workflows/ci.yml)
 
-面向嘉立创 EDA 专业版的约束驱动型 PCB 质量管控 Agent Skill（AI Agent 赛道 / Agent Skill + Workflow）。
+面向嘉立创 EDA 专业版：给定原理图/网表 + 板框尺寸 + 固定插孔位置等要求，**先做可行性评估，再自动（或辅助）完成布局与布线**，用官方 DRC 与量化指标闭环验收（AI Agent 赛道 / Agent Skill + Workflow）。
 
 ## 解决什么问题
 
-把「资料喂入 → 提取约束 → 分级规范表 → 驱动布线」从单点想法升级为**可编译、可执行、可举证**的工程闭环：
+把「需求输入 → 可行性评估 → 工程师先验推断 → 分级规范表 → 布局/布线 → 阻抗与等长后处理 → 官方验收」串成**可编译、可执行、可举证**的工程闭环：
 
-- **AI 策略层**只做顺序、拓扑、冲突仲裁与失败重排，不输出走线坐标；
-- **自研确定性求解器**（`scripts/solver.py`）在真实板快照上计算几何，单层零过孔输出兼容并由官方 `pcb route check` 独立复验；
-- **easyeda CLI** 负责规则注入、写回工程与原生校验；
-- **规范表**每条约束带来源、量化值、优先级、可执行层级、置信度与验证命令。
+- **可行性评估 Gate**（`scripts/feasibility_gate.py`）：布局前量化判定板框面积、器件封装可放入性、指定孔位与板边硬约束冲突、布线层数估算、阻抗叠构可达性；不可行时明确给出「需扩板 / 需改孔位 / 需加层 / 需改叠构」结论，而不是硬跑翻车。
+- **工程师先验推断**（`scripts/infer_placement_priors.py`）：从真实焊盘网表自动还原去耦电容贴身、LED 限流/按键上拉/接口 ESD 元件组与功能模块分区，对应「先模块化设计后调整」。
+- **AI 策略层**只做顺序、拓扑、冲突仲裁与失败重排，不让大模型直接输出毫米级坐标；
+- **布局优化与确定性求解**（`scripts/layout_opt.py`、`scripts/solver.py`）：模拟退火 + 硬约束合法化、自研布线求解器，兼容官方 `pcb route check` 独立复验；
+- **官方引擎与规则闭环**：`easyeda CLI` 负责阻抗规则写入、原生多层自动布线、蛇形等长补偿与官方 DRC 回读。实测 50/50 网络布通、Connection/Clearance/Differential Pair Error 全 0，详见 `evidence/` 与实验报告。
 
-不以官方自动布线为主力（降为对照基线），也不让大模型直接输出毫米级坐标。
+规范表每条约束带来源、量化值、优先级、可执行层级、置信度与验证命令；所有结论附原始 JSON 日志，不以预设结果代替实际运行。
 
 ## 安装步骤
 
@@ -95,11 +96,18 @@ python3 scripts/verify_evidence.py --spec cases/case1_mcu_min/constraints.json \
 # 规则库完整性与索引生成（127 条 / 7 域）
 python3 scripts/check_rules.py --write-index
 
-# 离线自检：流水线（440 项）+ 布线求解器（34 项）+ 布局约束与优化器（73 项）+ 工程师布局先验推断（30 项）
+# 离线自检：流水线（440 项）+ 布线求解器（34 项）+ 布局优化（73 项）+ 工程师先验（30 项）+ 可行性评估（50 项）
 python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
 python3 scripts/test_solver.py --out evidence/solver/solver-tests.json
 python3 scripts/test_layout.py --out evidence/layout/layout-tests.json
 python3 scripts/test_placement_priors.py --out evidence/placement-priors/priors-tests.json
+python3 scripts/test_feasibility_gate.py --out evidence/feasibility/feasibility-tests.json
+
+# 布局前可行性评估（可传用户要求：板框尺寸 / 固定孔位 / 层数上限 / 阻抗目标）
+python3 scripts/feasibility_gate.py \
+  --board evidence/placement-priors/esp32-netlist.json \
+  --constraints cases/case_esp32_fullboard/constraints.json \
+  --out out/feasibility.json
 
 # 从真实 pcb dump 网表自动推断元件组与功能模块（无需人工逐条手写 proximity/decoupling）
 python3 scripts/infer_placement_priors.py \
@@ -107,7 +115,7 @@ python3 scripts/infer_placement_priors.py \
   --out out/placement-priors.json
 ```
 
-以上离线自检与 5 个案例规范表硬门禁（`validate_spec.py`）已由 GitHub Actions CI（`.github/workflows/ci.yml`）在 Python 3.10–3.13 矩阵上自动运行，并附带开源许可证与版权/隐私文件红线检查（禁止 PDF/EPUB/工程归档/交接日志入库），无需嘉立创 EDA 客户端或 `easyeda` 可执行文件即可复现全部 577 项断言。
+以上离线自检与 5 个案例规范表硬门禁（`validate_spec.py`）已由 GitHub Actions CI（`.github/workflows/ci.yml`）在 Python 3.10–3.13 矩阵上自动运行，并附带开源许可证与版权/隐私文件红线检查（禁止 PDF/EPUB/工程归档/交接日志入库），无需嘉立创 EDA 客户端或 `easyeda` 可执行文件即可复现全部 627 项断言。
 
 ```bash
 
@@ -139,7 +147,23 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 | 写回与连通 | `net-path` 对 GND（U1.3→U2.3）与 VIN（U1.1→U2.1）均 PASS |
 | DRC 收敛 | 写回前 5 项违规（4× Connection Error + 1× Netlist Error）→ 写回后 1 项（仅 Netlist Error），**4 个断连违规全部消除** |
 | 逐条举证 | 8 条约束：3 `machine_verified`、4 `machine_measured`、1 `human_review_required`、0 `evidence_missing`；P0 机器证据率 83.33% |
-| 离线自检 | 440 项流水线断言 + 34 项求解器断言 + 73 项布局约束/优化/写回保护断言 + 30 项工程师布局先验断言全通过，含负例阻断测试 |
+| 离线自检 | 440 项流水线断言 + 34 项求解器断言 + 73 项布局约束/优化/写回保护断言 + 30 项工程师布局先验断言 + 50 项可行性评估断言全通过，含负例阻断测试 |
+
+## 布局前可行性评估 Gate（`scripts/feasibility_gate.py`）
+
+输入 `pcb dump` / 网表快照 + 可选用户要求 JSON（`board_width_mil`/`board_height_mil`、`fixed_holes`、`locked_refs`、`layers_max`、`min_gap_mil`、`clearance_mil`、`track_width_mil`、`impedance_targets`、`edge_constraints`），纯离线输出 `verdict` 与逐项量化证据：
+
+| 检查项 | 判定内容 |
+| --- | --- |
+| `outline_valid` / `component_fit` / `component_area_density` | 板框合法性、每个器件 0°/90° 是否放得下（含板边裕量）、元件包围盒占用率（>55% 提醒，>75% 阻断） |
+| `fixed_hole_edge_clearance` / `fixed_hole_spacing` / `fixed_hole_vs_locked_parts` | 指定插孔到板边铜皮距离、孔间净距、与锁定器件冲突 |
+| `edge_constraint_window` | `board_edge` 硬约束窗口与板内可达区间是否有交集（支持连接器允许悬出板边的负距离窗口） |
+| `routing_capacity` | 按每网欧氏 MST 总长 × 走线节距与可用铜面积 × 利用率（0.22）估算所需信号层数；**明确为保守启发式，最终以自动布线器实测为准** |
+| `impedance_reachability` | 对照嘉立创官方 SI9000 在线反算实测真值表（3313 50Ω=14.37mil、7628 50Ω=39.67mil、7628 共面 50Ω=17.83mil、3313 差分 90Ω=9.16mil、7628 差分共面 90Ω=18.20mil）；未实测组合如实标记需在线 SI9000 反算 |
+
+`verdict` 分为 `feasible` / `feasible_with_warnings` / `needs_more_layers` / `need_hole_or_outline_change` / `need_smaller_parts` / `need_stackup_or_coplanar_change` / `infeasible`，并附整改建议；`--strict` 在不可自动布局时返回退出码 2，便于编排流水线截断。
+
+模型校准：在 37 器件 ESP32 真板（1968.5×1968.5 mil、180 焊盘、33 信号网）上判为 `feasible_with_warnings`（仅 59.2% 占用率提醒），估算 1 层信号 / 2 层可用；该板后续原生 `autoroute` 实测 50/50 网络布通、Connection Error=0，与评估结论一致。
 
 > 剩余 1 项 Netlist Error 来自测试夹具直接在 PCB 上加器件、未同步原理图，属夹具局限，如实保留不做掩盖。
 
@@ -168,7 +192,7 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 | `SKILL.md` | Skill 入口与完整 Workflow（含运行时资料收集第 0 步） |
 | `schema/constraint_spec.schema.json` | 规范表数据契约 |
 | `rules/` | 七域普遍性规则库 127 条，每条带出处与适用条件；`rules/README.md` 为结构说明，`rules/INDEX.md` 为全量速查表，`rules/sources.json` 为资料总表 |
-| `scripts/` | 规则库校验、校验（含 layout 硬门禁）、编译、策略、自研布线求解器、对比、布线写回、工程师布局先验自动推断、布局优化/测量/写回与实验、自检、一键运行共 22 个脚本 |
+| `scripts/` | 规则库校验、校验（含 layout 硬门禁）、编译、策略、自研布线求解器、对比、布线写回、布局前可行性评估、工程师布局先验自动推断、布局优化/测量/写回与实验、自检、一键运行共 24 个脚本 |
 | `evidence/placement-priors/` | ESP32 全板网表最小夹具（37 器件）与 30 项先验推断自检证据 |
 | `evidence/solver/` | 自研求解器实测报告、官方双向复验、双层换孔与真机写回、多网冲突 rip-up 收敛举证与 34 项自检 |
 | `evidence/layout/` | 布局最小验证报告、四臂对比 `comparison.json`、备份 SHA256、各臂官方 lint/score/check/DRC 原始证据、SVG 预览与 73 项自检 |
@@ -180,7 +204,7 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 | `acceptance.md` | 目标验收表 |
 | `docs/demo-script.md` | 演示视频脚本（含异常场景） |
 | `docs/experiment.md` | 2×2 对照实验设计 |
-| `.github/workflows/ci.yml` | GitHub Actions CI：开源许可证与版权卫生门禁 + 127 条规则库校验 + 5 案例硬门禁 + 577 项离线断言（Python 3.10–3.13） |
+| `.github/workflows/ci.yml` | GitHub Actions CI：开源许可证与版权卫生门禁 + 127 条规则库校验 + 5 案例硬门禁 + 627 项离线断言（Python 3.10–3.13） |
 | `LICENSE` | MIT 开源许可证 |
 
 ## 现有限制
