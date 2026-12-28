@@ -1,0 +1,2027 @@
+{
+ "components": [
+  {
+   "designator": "U1",
+   "device": "ESP32-S",
+   "x": 1005,
+   "y": 1245,
+   "rotation": 0,
+   "bbox": {
+    "minX": 591.615,
+    "minY": 831.4150000000001,
+    "maxX": 1418.3850000000002,
+    "maxY": 1910.4750000000001
+   },
+   "pads": [
+    {
+     "padNumber": "39",
+     "net": "GND",
+     "x": 961.5,
+     "y": 1316.5,
+     "width": 141.7,
+     "height": 141.7
+    },
+    {
+     "padNumber": "38",
+     "net": "GND",
+     "x": 1359.3,
+     "y": 1599.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "37",
+     "net": "IO23",
+     "x": 1359.3,
+     "y": 1549.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "36",
+     "net": "IO22",
+     "x": 1359.3,
+     "y": 1499.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "35",
+     "net": "UART_TX",
+     "x": 1359.3,
+     "y": 1449.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "34",
+     "net": "UART_RX",
+     "x": 1359.3,
+     "y": 1399.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "33",
+     "net": "IO21",
+     "x": 1359.3,
+     "y": 1349.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "32",
+     "net": "",
+     "x": 1359.3,
+     "y": 1299.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "31",
+     "net": "IO19",
+     "x": 1359.3,
+     "y": 1249.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "30",
+     "net": "IO18",
+     "x": 1359.3,
+     "y": 1199.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "29",
+     "net": "IO5",
+     "x": 1359.3,
+     "y": 1149.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "28",
+     "net": "IO17",
+     "x": 1359.3,
+     "y": 1099.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "27",
+     "net": "IO16",
+     "x": 1359.3,
+     "y": 1049.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "26",
+     "net": "IO4",
+     "x": 1359.3,
+     "y": 999.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "25",
+     "net": "IO0",
+     "x": 1359.3,
+     "y": 949.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "14",
+     "net": "IO12",
+     "x": 650.7,
+     "y": 949.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "13",
+     "net": "IO14",
+     "x": 650.7,
+     "y": 999.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "12",
+     "net": "IO27",
+     "x": 650.7,
+     "y": 1049.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "11",
+     "net": "IO26",
+     "x": 650.7,
+     "y": 1099.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "10",
+     "net": "IO25",
+     "x": 650.7,
+     "y": 1149.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "9",
+     "net": "IO33",
+     "x": 650.7,
+     "y": 1199.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "8",
+     "net": "IO32",
+     "x": 650.7,
+     "y": 1249.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "7",
+     "net": "IO35",
+     "x": 650.7,
+     "y": 1299.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "6",
+     "net": "IO34",
+     "x": 650.7,
+     "y": 1349.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "5",
+     "net": "S_VN",
+     "x": 650.7,
+     "y": 1399.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "4",
+     "net": "S_VP",
+     "x": 650.7,
+     "y": 1449.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "3",
+     "net": "EN",
+     "x": 650.7,
+     "y": 1499.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "2",
+     "net": "3V3",
+     "x": 650.7,
+     "y": 1549.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "1",
+     "net": "GND",
+     "x": 650.7,
+     "y": 1599.5,
+     "width": 118.1,
+     "height": 39.4
+    },
+    {
+     "padNumber": "24",
+     "net": "IO2",
+     "x": 1230,
+     "y": 890.5,
+     "width": 39.4,
+     "height": 118.1
+    },
+    {
+     "padNumber": "23",
+     "net": "IO15",
+     "x": 1180,
+     "y": 890.5,
+     "width": 39.4,
+     "height": 118.1
+    },
+    {
+     "padNumber": "22",
+     "net": "SDI",
+     "x": 1130,
+     "y": 890.5,
+     "width": 39.4,
+     "height": 118.1
+    },
+    {
+     "padNumber": "21",
+     "net": "SDO",
+     "x": 1080,
+     "y": 890.5,
+     "width": 39.4,
+     "height": 118.1
+    },
+    {
+     "padNumber": "20",
+     "net": "CLK",
+     "x": 1030,
+     "y": 890.5,
+     "width": 39.4,
+     "height": 118.1
+    },
+    {
+     "padNumber": "19",
+     "net": "CMD",
+     "x": 980,
+     "y": 890.5,
+     "width": 39.4,
+     "height": 118.1
+    },
+    {
+     "padNumber": "18",
+     "net": "SD3",
+     "x": 930,
+     "y": 890.5,
+     "width": 39.4,
+     "height": 118.1
+    },
+    {
+     "padNumber": "17",
+     "net": "SD2",
+     "x": 880,
+     "y": 890.5,
+     "width": 39.4,
+     "height": 118.1
+    },
+    {
+     "padNumber": "16",
+     "net": "IO13",
+     "x": 830,
+     "y": 890.5,
+     "width": 39.4,
+     "height": 118.1
+    },
+    {
+     "padNumber": "15",
+     "net": "GND",
+     "x": 780,
+     "y": 890.5,
+     "width": 39.4,
+     "height": 118.1
+    }
+   ]
+  },
+  {
+   "designator": "C1",
+   "device": "GRM21BB31C106KE15L",
+   "x": 535,
+   "y": 1515,
+   "rotation": -90.00000000000001,
+   "bbox": {
+    "minX": 496.42499999999995,
+    "minY": 1434.693,
+    "maxX": 573.575,
+    "maxY": 1595.307
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 535,
+     "y": 1475.6,
+     "width": 53.10000000000002,
+     "height": 55.50000000000002
+    },
+    {
+     "padNumber": "1",
+     "net": "3V3",
+     "x": 535,
+     "y": 1554.4,
+     "width": 53.10000000000002,
+     "height": 55.50000000000002
+    }
+   ]
+  },
+  {
+   "designator": "C1001",
+   "device": "CC0603KRX7R9BB104",
+   "x": 700,
+   "y": 420,
+   "rotation": 90,
+   "bbox": {
+    "minX": 667.043,
+    "minY": 360.27899983599895,
+    "maxX": 732.954,
+    "maxY": 479.7250000410136
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 700,
+     "y": 447.6,
+     "width": 35.4,
+     "height": 31.500000000000004
+    },
+    {
+     "padNumber": "1",
+     "net": "$1N7",
+     "x": 700,
+     "y": 392.4,
+     "width": 35.4,
+     "height": 31.500000000000004
+    }
+   ]
+  },
+  {
+   "designator": "C1002",
+   "device": "CC0603KRX7R9BB104",
+   "x": 785,
+   "y": 480,
+   "rotation": -90.00000000000001,
+   "bbox": {
+    "minX": 752.046,
+    "minY": 420.2749999589864,
+    "maxX": 817.957,
+    "maxY": 539.721000164001
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 785,
+     "y": 452.4,
+     "width": 35.40000000000001,
+     "height": 31.500000000000014
+    },
+    {
+     "padNumber": "1",
+     "net": "3V3",
+     "x": 785,
+     "y": 507.6,
+     "width": 35.40000000000001,
+     "height": 31.500000000000014
+    }
+   ]
+  },
+  {
+   "designator": "C1003",
+   "device": "GRM21BB31C106KE15L",
+   "x": 460,
+   "y": 340,
+   "rotation": 180,
+   "bbox": {
+    "minX": 379.693,
+    "minY": 301.42499999999995,
+    "maxX": 540.307,
+    "maxY": 378.57500000000005
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 420.6,
+     "y": 340,
+     "width": 55.50000000000001,
+     "height": 53.10000000000001
+    },
+    {
+     "padNumber": "1",
+     "net": "+5V",
+     "x": 499.4,
+     "y": 340,
+     "width": 55.50000000000001,
+     "height": 53.10000000000001
+    }
+   ]
+  },
+  {
+   "designator": "C1004",
+   "device": "GRM21BB31C106KE15L",
+   "x": 598.9053,
+   "y": 199.6775,
+   "rotation": -90.00000000000001,
+   "bbox": {
+    "minX": 560.3303,
+    "minY": 119.3705,
+    "maxX": 637.4802999999999,
+    "maxY": 279.9845
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 598.9,
+     "y": 160.3,
+     "width": 53.10000000000002,
+     "height": 55.50000000000002
+    },
+    {
+     "padNumber": "1",
+     "net": "+5V",
+     "x": 598.9,
+     "y": 239,
+     "width": 53.10000000000002,
+     "height": 55.50000000000002
+    }
+   ]
+  },
+  {
+   "designator": "C1005",
+   "device": "CL10A106MO8NQNC",
+   "x": 900,
+   "y": 640,
+   "rotation": 180,
+   "bbox": {
+    "minX": 840.2749999589864,
+    "minY": 607.043,
+    "maxX": 959.721000164001,
+    "maxY": 672.954
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "3V3",
+     "x": 872.4,
+     "y": 640,
+     "width": 31.500000000000004,
+     "height": 35.400000000000006
+    },
+    {
+     "padNumber": "1",
+     "net": "GND",
+     "x": 927.6,
+     "y": 640,
+     "width": 31.500000000000004,
+     "height": 35.400000000000006
+    }
+   ]
+  },
+  {
+   "designator": "C1006",
+   "device": "TCC0603X7R104K500CT",
+   "x": 755,
+   "y": 590,
+   "rotation": 0,
+   "bbox": {
+    "minX": 695.278999835999,
+    "minY": 557.046,
+    "maxX": 814.7250000410136,
+    "maxY": 622.957
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "3V3",
+     "x": 782.6,
+     "y": 590,
+     "width": 31.5,
+     "height": 35.4
+    },
+    {
+     "padNumber": "1",
+     "net": "GND",
+     "x": 727.4,
+     "y": 590,
+     "width": 31.5,
+     "height": 35.4
+    }
+   ]
+  },
+  {
+   "designator": "C2",
+   "device": "VJ0603G105KXJCW1BC",
+   "x": 385,
+   "y": 1195,
+   "rotation": 180,
+   "bbox": {
+    "minX": 325.2749999589864,
+    "minY": 1162.0430000000001,
+    "maxX": 444.72100016400105,
+    "maxY": 1227.954
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "EN",
+     "x": 357.4,
+     "y": 1195,
+     "width": 31.500000000000004,
+     "height": 35.400000000000006
+    },
+    {
+     "padNumber": "1",
+     "net": "GND",
+     "x": 412.6,
+     "y": 1195,
+     "width": 31.500000000000004,
+     "height": 35.400000000000006
+    }
+   ]
+  },
+  {
+   "designator": "F1001",
+   "device": "MF-USMF050-2",
+   "x": 720.7773,
+   "y": 233.9334,
+   "rotation": -90.00000000000001,
+   "bbox": {
+    "minX": 652.7773000000001,
+    "minY": 125.94139999999999,
+    "maxX": 788.7773,
+    "maxY": 341.9254000000001
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "+5V",
+     "x": 720.8,
+     "y": 170.9,
+     "width": 109.50000000000003,
+     "height": 58.50000000000004
+    },
+    {
+     "padNumber": "1",
+     "net": "UVCC",
+     "x": 720.8,
+     "y": 296.9,
+     "width": 109.50000000000003,
+     "height": 58.50000000000004
+    }
+   ]
+  },
+  {
+   "designator": "H1",
+   "device": "PZ254V-12-20P",
+   "x": 205,
+   "y": 1080,
+   "rotation": -90.00000000000001,
+   "bbox": {
+    "minX": 99.99999999999991,
+    "minY": 575,
+    "maxX": 310.00000000000006,
+    "maxY": 1585
+   },
+   "pads": [
+    {
+     "padNumber": "20",
+     "net": "CMD",
+     "x": 255,
+     "y": 630,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "19",
+     "net": "SD3",
+     "x": 155,
+     "y": 630,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "18",
+     "net": "SD2",
+     "x": 255,
+     "y": 730,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "17",
+     "net": "IO13",
+     "x": 155,
+     "y": 730,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "16",
+     "net": "GND",
+     "x": 255,
+     "y": 830,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "15",
+     "net": "IO12",
+     "x": 155,
+     "y": 830,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "14",
+     "net": "IO14",
+     "x": 255,
+     "y": 930,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "13",
+     "net": "IO27",
+     "x": 155,
+     "y": 930,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "12",
+     "net": "IO26",
+     "x": 255,
+     "y": 1030,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "11",
+     "net": "IO25",
+     "x": 155,
+     "y": 1030,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "10",
+     "net": "IO33",
+     "x": 255,
+     "y": 1130,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "9",
+     "net": "IO32",
+     "x": 155,
+     "y": 1130,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "8",
+     "net": "IO35",
+     "x": 255,
+     "y": 1230,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "7",
+     "net": "IO34",
+     "x": 155,
+     "y": 1230,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "6",
+     "net": "S_VN",
+     "x": 255,
+     "y": 1330,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "5",
+     "net": "S_VP",
+     "x": 155,
+     "y": 1330,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "4",
+     "net": "EN",
+     "x": 255,
+     "y": 1430,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "3",
+     "net": "3V3",
+     "x": 155,
+     "y": 1430,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 255,
+     "y": 1530,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "1",
+     "net": "3V3",
+     "x": 155,
+     "y": 1530,
+     "width": 66.90000000000003,
+     "height": 66.90000000000003
+    }
+   ]
+  },
+  {
+   "designator": "H2",
+   "device": "PZ254V-12-20P",
+   "x": 1765,
+   "y": 1195,
+   "rotation": -90.00000000000001,
+   "bbox": {
+    "minX": 1660,
+    "minY": 690,
+    "maxX": 1870,
+    "maxY": 1700
+   },
+   "pads": [
+    {
+     "padNumber": "20",
+     "net": "SDO",
+     "x": 1815,
+     "y": 745,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "19",
+     "net": "CLK",
+     "x": 1715,
+     "y": 745,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "18",
+     "net": "IO15",
+     "x": 1815,
+     "y": 845,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "17",
+     "net": "SDI",
+     "x": 1715,
+     "y": 845,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "16",
+     "net": "IO0",
+     "x": 1815,
+     "y": 945,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "15",
+     "net": "IO2",
+     "x": 1715,
+     "y": 945,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "14",
+     "net": "IO16",
+     "x": 1815,
+     "y": 1045,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "13",
+     "net": "IO4",
+     "x": 1715,
+     "y": 1045,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "12",
+     "net": "IO5",
+     "x": 1815,
+     "y": 1145,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "11",
+     "net": "IO17",
+     "x": 1715,
+     "y": 1145,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "10",
+     "net": "IO19",
+     "x": 1815,
+     "y": 1245,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "9",
+     "net": "IO18",
+     "x": 1715,
+     "y": 1245,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "8",
+     "net": "IO21",
+     "x": 1815,
+     "y": 1345,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "7",
+     "net": "GND",
+     "x": 1715,
+     "y": 1345,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "6",
+     "net": "UART_TX",
+     "x": 1815,
+     "y": 1445,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "5",
+     "net": "UART_RX",
+     "x": 1715,
+     "y": 1445,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "4",
+     "net": "IO23",
+     "x": 1815,
+     "y": 1545,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "3",
+     "net": "IO22",
+     "x": 1715,
+     "y": 1545,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "2",
+     "net": "3V3",
+     "x": 1815,
+     "y": 1645,
+     "width": 66.9,
+     "height": 66.9
+    },
+    {
+     "padNumber": "1",
+     "net": "GND",
+     "x": 1715,
+     "y": 1645,
+     "width": 66.90000000000003,
+     "height": 66.90000000000003
+    }
+   ]
+  },
+  {
+   "designator": "H3",
+   "device": "JL124D-35003G01",
+   "x": 1495,
+   "y": 200,
+   "rotation": 0,
+   "bbox": {
+    "minX": 1282.0249999999999,
+    "minY": 51.990000000000016,
+    "maxX": 1725,
+    "maxY": 358.64300000000003
+   },
+   "pads": [
+    {
+     "padNumber": "1",
+     "net": "+5V",
+     "x": 1357.2,
+     "y": 200,
+     "width": 78.7,
+     "height": 78.7
+    },
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 1495,
+     "y": 200,
+     "width": 78.7,
+     "height": 78.7
+    },
+    {
+     "padNumber": "3",
+     "net": "3V3",
+     "x": 1632.8,
+     "y": 200,
+     "width": 78.7,
+     "height": 78.7
+    }
+   ]
+  },
+  {
+   "designator": "H4",
+   "device": "PZ254V-11-02P",
+   "x": 145,
+   "y": 465,
+   "rotation": 180,
+   "bbox": {
+    "minX": 41,
+    "minY": 411,
+    "maxX": 249,
+    "maxY": 519
+   },
+   "pads": [
+    {
+     "padNumber": "1",
+     "net": "GND",
+     "x": 195,
+     "y": 465,
+     "width": 78.70000000000002,
+     "height": 78.70000000000002
+    },
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 95,
+     "y": 465,
+     "width": 78.7,
+     "height": 78.7
+    }
+   ]
+  },
+  {
+   "designator": "H5",
+   "device": "PZ254V-11-02P",
+   "x": 470,
+   "y": 1845,
+   "rotation": 180,
+   "bbox": {
+    "minX": 366,
+    "minY": 1791,
+    "maxX": 574,
+    "maxY": 1899
+   },
+   "pads": [
+    {
+     "padNumber": "1",
+     "net": "GND",
+     "x": 520,
+     "y": 1845,
+     "width": 78.70000000000002,
+     "height": 78.70000000000002
+    },
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 420,
+     "y": 1845,
+     "width": 78.7,
+     "height": 78.7
+    }
+   ]
+  },
+  {
+   "designator": "LED1001",
+   "device": "HSMG-C150",
+   "x": 1895,
+   "y": 205,
+   "rotation": 90,
+   "bbox": {
+    "minX": 1851.109,
+    "minY": 95.907,
+    "maxX": 1938.891,
+    "maxY": 304.992
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 1895,
+     "y": 146.2,
+     "width": 63.800000000000004,
+     "height": 58.50000000000001
+    },
+    {
+     "padNumber": "1",
+     "net": "$1N37",
+     "x": 1895,
+     "y": 263.8,
+     "width": 63.800000000000004,
+     "height": 58.50000000000001
+    }
+   ]
+  },
+  {
+   "designator": "LED1002",
+   "device": "HSMG-C150",
+   "x": 1490,
+   "y": 1600,
+   "rotation": 90,
+   "bbox": {
+    "minX": 1446.109,
+    "minY": 1490.907,
+    "maxX": 1533.891,
+    "maxY": 1699.992
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "$1N27",
+     "x": 1490,
+     "y": 1541.2,
+     "width": 63.800000000000004,
+     "height": 58.50000000000001
+    },
+    {
+     "padNumber": "1",
+     "net": "3V3",
+     "x": 1490,
+     "y": 1658.8,
+     "width": 63.800000000000004,
+     "height": 58.50000000000001
+    }
+   ]
+  },
+  {
+   "designator": "LED1003",
+   "device": "HSMG-C150",
+   "x": 1545,
+   "y": 480,
+   "rotation": 180,
+   "bbox": {
+    "minX": 1445.008,
+    "minY": 436.10900000000004,
+    "maxX": 1654.093,
+    "maxY": 523.891
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "$1N26",
+     "x": 1603.8,
+     "y": 480,
+     "width": 58.50000000000001,
+     "height": 63.800000000000004
+    },
+    {
+     "padNumber": "1",
+     "net": "3V3",
+     "x": 1486.2,
+     "y": 480,
+     "width": 58.50000000000001,
+     "height": 63.800000000000004
+    }
+   ]
+  },
+  {
+   "designator": "LED1004",
+   "device": "HSMG-C150",
+   "x": 75,
+   "y": 1700,
+   "rotation": -90.00000000000001,
+   "bbox": {
+    "minX": 31.10899999999998,
+    "minY": 1600.008,
+    "maxX": 118.89100000000002,
+    "maxY": 1809.093
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "$1N43",
+     "x": 75,
+     "y": 1758.8,
+     "width": 63.80000000000002,
+     "height": 58.50000000000002
+    },
+    {
+     "padNumber": "1",
+     "net": "IO13",
+     "x": 75,
+     "y": 1641.2,
+     "width": 63.80000000000002,
+     "height": 58.50000000000002
+    }
+   ]
+  },
+  {
+   "designator": "Q1001",
+   "device": "SS8050",
+   "x": 1780,
+   "y": 610,
+   "rotation": 180,
+   "bbox": {
+    "minX": 1714.643,
+    "minY": 546.913,
+    "maxX": 1839.0549999999998,
+    "maxY": 673.087
+   },
+   "pads": [
+    {
+     "padNumber": "1",
+     "net": "$1N31",
+     "x": 1740.6,
+     "y": 647.4,
+     "width": 39.4,
+     "height": 25.600000000000005
+    },
+    {
+     "padNumber": "2",
+     "net": "$1N9",
+     "x": 1740.6,
+     "y": 572.6,
+     "width": 39.4,
+     "height": 25.600000000000005
+    },
+    {
+     "padNumber": "3",
+     "net": "IO0",
+     "x": 1819.4,
+     "y": 610,
+     "width": 39.4,
+     "height": 25.600000000000005
+    }
+   ]
+  },
+  {
+   "designator": "Q1002",
+   "device": "SS8050",
+   "x": 510,
+   "y": 1685,
+   "rotation": 0,
+   "bbox": {
+    "minX": 450.94499999999994,
+    "minY": 1621.913,
+    "maxX": 575.357,
+    "maxY": 1748.087
+   },
+   "pads": [
+    {
+     "padNumber": "1",
+     "net": "$1N33",
+     "x": 549.4,
+     "y": 1647.6,
+     "width": 39.4,
+     "height": 25.6
+    },
+    {
+     "padNumber": "2",
+     "net": "$1N10",
+     "x": 549.4,
+     "y": 1722.4,
+     "width": 39.4,
+     "height": 25.6
+    },
+    {
+     "padNumber": "3",
+     "net": "EN",
+     "x": 470.6,
+     "y": 1685,
+     "width": 39.4,
+     "height": 25.6
+    }
+   ]
+  },
+  {
+   "designator": "R1",
+   "device": "1206W4F7154T5E",
+   "x": 230,
+   "y": 1720,
+   "rotation": 0,
+   "bbox": {
+    "minX": 136.011,
+    "minY": 1674.516,
+    "maxX": 323.989,
+    "maxY": 1765.484
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 288.2,
+     "y": 1720,
+     "width": 47.5,
+     "height": 67
+    },
+    {
+     "padNumber": "1",
+     "net": "$1N43",
+     "x": 171.8,
+     "y": 1720,
+     "width": 47.5,
+     "height": 67
+    }
+   ]
+  },
+  {
+   "designator": "R1001",
+   "device": "0805W8F2210T5E",
+   "x": 610,
+   "y": 430,
+   "rotation": 90,
+   "bbox": {
+    "minX": 570.894,
+    "minY": 357.664,
+    "maxX": 649.106,
+    "maxY": 502.336
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 610,
+     "y": 469.4,
+     "width": 54.2,
+     "height": 44.6
+    },
+    {
+     "padNumber": "1",
+     "net": "$1N7",
+     "x": 610,
+     "y": 390.6,
+     "width": 54.2,
+     "height": 44.6
+    }
+   ]
+  },
+  {
+   "designator": "R1002",
+   "device": "1206W4F7154T5E",
+   "x": 1595,
+   "y": 1485,
+   "rotation": -90.00000000000001,
+   "bbox": {
+    "minX": 1549.5159999999998,
+    "minY": 1391.011,
+    "maxX": 1640.4840000000002,
+    "maxY": 1578.989
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "UART_RX",
+     "x": 1595,
+     "y": 1426.8,
+     "width": 67.00000000000001,
+     "height": 47.50000000000003
+    },
+    {
+     "padNumber": "1",
+     "net": "$1N27",
+     "x": 1595,
+     "y": 1543.2,
+     "width": 67.00000000000001,
+     "height": 47.50000000000003
+    }
+   ]
+  },
+  {
+   "designator": "R1003",
+   "device": "1206W4F7154T5E",
+   "x": 1765,
+   "y": 485,
+   "rotation": 0,
+   "bbox": {
+    "minX": 1671.011,
+    "minY": 439.51599999999996,
+    "maxX": 1858.989,
+    "maxY": 530.484
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "UART_TX",
+     "x": 1823.2,
+     "y": 485,
+     "width": 47.5,
+     "height": 67
+    },
+    {
+     "padNumber": "1",
+     "net": "$1N26",
+     "x": 1706.8,
+     "y": 485,
+     "width": 47.5,
+     "height": 67
+    }
+   ]
+  },
+  {
+   "designator": "R1004",
+   "device": "1206W4F7154T5E",
+   "x": 1790,
+   "y": 320,
+   "rotation": -90.00000000000001,
+   "bbox": {
+    "minX": 1744.5159999999998,
+    "minY": 226.011,
+    "maxX": 1835.4840000000002,
+    "maxY": 413.989
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "$1N37",
+     "x": 1790,
+     "y": 261.8,
+     "width": 67.00000000000001,
+     "height": 47.50000000000003
+    },
+    {
+     "padNumber": "1",
+     "net": "3V3",
+     "x": 1790,
+     "y": 378.2,
+     "width": 67.00000000000001,
+     "height": 47.50000000000003
+    }
+   ]
+  },
+  {
+   "designator": "R1005",
+   "device": "0805W8F2210T5E",
+   "x": 1125,
+   "y": 740,
+   "rotation": 0,
+   "bbox": {
+    "minX": 1052.664,
+    "minY": 700.894,
+    "maxX": 1197.336,
+    "maxY": 779.106
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "$1N31",
+     "x": 1164.4,
+     "y": 740,
+     "width": 44.6,
+     "height": 54.2
+    },
+    {
+     "padNumber": "1",
+     "net": "$1N10",
+     "x": 1085.6,
+     "y": 740,
+     "width": 44.6,
+     "height": 54.2
+    }
+   ]
+  },
+  {
+   "designator": "R1006",
+   "device": "0805W8F2210T5E",
+   "x": 1115,
+   "y": 645,
+   "rotation": 0,
+   "bbox": {
+    "minX": 1042.664,
+    "minY": 605.894,
+    "maxX": 1187.336,
+    "maxY": 684.106
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "$1N33",
+     "x": 1154.4,
+     "y": 645,
+     "width": 44.6,
+     "height": 54.2
+    },
+    {
+     "padNumber": "1",
+     "net": "$1N9",
+     "x": 1075.6,
+     "y": 645,
+     "width": 44.6,
+     "height": 54.2
+    }
+   ]
+  },
+  {
+   "designator": "R1007",
+   "device": "0805W8F2210T5E",
+   "x": 1575,
+   "y": 985,
+   "rotation": 90,
+   "bbox": {
+    "minX": 1535.8940000000002,
+    "minY": 912.664,
+    "maxX": 1614.1059999999998,
+    "maxY": 1057.336
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "IO0",
+     "x": 1575,
+     "y": 1024.4,
+     "width": 54.2,
+     "height": 44.6
+    },
+    {
+     "padNumber": "1",
+     "net": "$1N39",
+     "x": 1575,
+     "y": 945.6,
+     "width": 54.2,
+     "height": 44.6
+    }
+   ]
+  },
+  {
+   "designator": "R1008",
+   "device": "0805W8F2210T5E",
+   "x": 1480,
+   "y": 1030,
+   "rotation": 90,
+   "bbox": {
+    "minX": 1440.8940000000002,
+    "minY": 957.664,
+    "maxX": 1519.1059999999998,
+    "maxY": 1102.336
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "3V3",
+     "x": 1480,
+     "y": 1069.4,
+     "width": 54.2,
+     "height": 44.6
+    },
+    {
+     "padNumber": "1",
+     "net": "IO0",
+     "x": 1480,
+     "y": 990.6,
+     "width": 54.2,
+     "height": 44.6
+    }
+   ]
+  },
+  {
+   "designator": "R1009",
+   "device": "0805W8F2210T5E",
+   "x": 395,
+   "y": 1690,
+   "rotation": 90,
+   "bbox": {
+    "minX": 355.894,
+    "minY": 1617.664,
+    "maxX": 434.106,
+    "maxY": 1762.336
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "EN",
+     "x": 395,
+     "y": 1729.4,
+     "width": 54.2,
+     "height": 44.6
+    },
+    {
+     "padNumber": "1",
+     "net": "$1N38",
+     "x": 395,
+     "y": 1650.6,
+     "width": 54.2,
+     "height": 44.6
+    }
+   ]
+  },
+  {
+   "designator": "R1010",
+   "device": "0805W8F2210T5E",
+   "x": 310,
+   "y": 1855,
+   "rotation": 90,
+   "bbox": {
+    "minX": 270.894,
+    "minY": 1782.664,
+    "maxX": 349.106,
+    "maxY": 1927.336
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "3V3",
+     "x": 310,
+     "y": 1894.4,
+     "width": 54.2,
+     "height": 44.6
+    },
+    {
+     "padNumber": "1",
+     "net": "EN",
+     "x": 310,
+     "y": 1815.6,
+     "width": 54.2,
+     "height": 44.6
+    }
+   ]
+  },
+  {
+   "designator": "SW1001",
+   "device": "轻触开关,3*6*5塑头白色,260G,行程0.25mm,贴片",
+   "x": 405,
+   "y": 1425,
+   "rotation": -90.00000000000001,
+   "bbox": {
+    "minX": 329.131,
+    "minY": 1247.841,
+    "maxX": 480.865,
+    "maxY": 1602.159
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 405,
+     "y": 1275.4,
+     "width": 59.1,
+     "height": 55.1
+    },
+    {
+     "padNumber": "1",
+     "net": "$1N38",
+     "x": 405,
+     "y": 1574.6,
+     "width": 59.1,
+     "height": 55.1
+    }
+   ]
+  },
+  {
+   "designator": "SW1002",
+   "device": "轻触开关,3*6*5塑头白色,260G,行程0.25mm,贴片",
+   "x": 1565,
+   "y": 720,
+   "rotation": -90.00000000000001,
+   "bbox": {
+    "minX": 1489.1309999999999,
+    "minY": 542.841,
+    "maxX": 1640.865,
+    "maxY": 897.1590000000001
+   },
+   "pads": [
+    {
+     "padNumber": "2",
+     "net": "GND",
+     "x": 1565,
+     "y": 570.4,
+     "width": 59.1,
+     "height": 55.1
+    },
+    {
+     "padNumber": "1",
+     "net": "$1N39",
+     "x": 1565,
+     "y": 869.6,
+     "width": 59.1,
+     "height": 55.1
+    }
+   ]
+  },
+  {
+   "designator": "U1001",
+   "device": "CH340C",
+   "x": 1049.9999,
+   "y": 440,
+   "rotation": 0,
+   "bbox": {
+    "minX": 834.3543999999999,
+    "minY": 288.42449999999997,
+    "maxX": 1252.8499,
+    "maxY": 587.4405
+   },
+   "pads": [
+    {
+     "padNumber": "1",
+     "net": "GND",
+     "x": 875,
+     "y": 326.9,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "2",
+     "net": "UART_RX",
+     "x": 925,
+     "y": 326.9,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "3",
+     "net": "UART_TX",
+     "x": 975,
+     "y": 326.9,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "4",
+     "net": "3V3",
+     "x": 1025,
+     "y": 326.9,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "5",
+     "net": "$1N3",
+     "x": 1075,
+     "y": 326.9,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "6",
+     "net": "$1N4",
+     "x": 1125,
+     "y": 326.9,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "7",
+     "net": "",
+     "x": 1175,
+     "y": 326.9,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "8",
+     "net": "",
+     "x": 1225,
+     "y": 326.9,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "16",
+     "net": "3V3",
+     "x": 875,
+     "y": 553.1,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "15",
+     "net": "",
+     "x": 925,
+     "y": 553.1,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "14",
+     "net": "$1N10",
+     "x": 975,
+     "y": 553.1,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "13",
+     "net": "$1N9",
+     "x": 1025,
+     "y": 553.1,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "12",
+     "net": "",
+     "x": 1075,
+     "y": 553.1,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "11",
+     "net": "",
+     "x": 1125,
+     "y": 553.1,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "10",
+     "net": "",
+     "x": 1175,
+     "y": 553.1,
+     "width": 22,
+     "height": 68.7
+    },
+    {
+     "padNumber": "9",
+     "net": "",
+     "x": 1225,
+     "y": 553.1,
+     "width": 22,
+     "height": 68.7
+    }
+   ]
+  },
+  {
+   "designator": "U1002",
+   "device": "AMS1117-3.3",
+   "x": 385,
+   "y": 150,
+   "rotation": 0,
+   "bbox": {
+    "minX": 224.768,
+    "minY": 16.046999999999993,
+    "maxX": 545.232,
+    "maxY": 283.953
+   },
+   "pads": [
+    {
+     "padNumber": "1",
+     "net": "GND",
+     "x": 496.6,
+     "y": 59.5,
+     "width": 97.2,
+     "height": 38.6
+    },
+    {
+     "padNumber": "2",
+     "net": "3V3",
+     "x": 496.6,
+     "y": 150,
+     "width": 97.2,
+     "height": 38.6
+    },
+    {
+     "padNumber": "3",
+     "net": "+5V",
+     "x": 496.6,
+     "y": 240.6,
+     "width": 97.2,
+     "height": 38.6
+    },
+    {
+     "padNumber": "4",
+     "net": "3V3",
+     "x": 273.4,
+     "y": 150,
+     "width": 97.2,
+     "height": 141.7
+    }
+   ]
+  },
+  {
+   "designator": "USB1001",
+   "device": "TYPE-C16PIN",
+   "x": 993.9075,
+   "y": 156.9574,
+   "rotation": 0,
+   "bbox": {
+    "minX": 804.0424999999999,
+    "minY": -44.89159999999998,
+    "maxX": 1183.7725,
+    "maxY": 272.70640000000003
+   },
+   "pads": [
+    {
+     "padNumber": "A1B12",
+     "net": "GND",
+     "x": 867.9,
+     "y": 250,
+     "width": 23.6,
+     "height": 45.3
+    },
+    {
+     "padNumber": "A4B9",
+     "net": "UVCC",
+     "x": 899.4,
+     "y": 250,
+     "width": 23.6,
+     "height": 45.3
+    },
+    {
+     "padNumber": "B1A12",
+     "net": "GND",
+     "x": 1119.9,
+     "y": 250,
+     "width": 23.6,
+     "height": 45.3
+    },
+    {
+     "padNumber": "B4A9",
+     "net": "UVCC",
+     "x": 1088.4,
+     "y": 250,
+     "width": 23.6,
+     "height": 45.3
+    },
+    {
+     "padNumber": "B5",
+     "net": "",
+     "x": 1062.8,
+     "y": 250,
+     "width": 11.8,
+     "height": 45.3
+    },
+    {
+     "padNumber": "A8",
+     "net": "",
+     "x": 1043.1,
+     "y": 250,
+     "width": 11.8,
+     "height": 45.3
+    },
+    {
+     "padNumber": "B6",
+     "net": "$1N3",
+     "x": 1023.4,
+     "y": 250,
+     "width": 11.8,
+     "height": 45.3
+    },
+    {
+     "padNumber": "A7",
+     "net": "$1N4",
+     "x": 1003.7,
+     "y": 250,
+     "width": 11.8,
+     "height": 45.3
+    },
+    {
+     "padNumber": "A6",
+     "net": "$1N3",
+     "x": 984.1,
+     "y": 250,
+     "width": 11.8,
+     "height": 45.3
+    },
+    {
+     "padNumber": "B7",
+     "net": "$1N4",
+     "x": 964.4,
+     "y": 250,
+     "width": 11.8,
+     "height": 45.3
+    },
+    {
+     "padNumber": "A5",
+     "net": "",
+     "x": 944.7,
+     "y": 250,
+     "width": 11.8,
+     "height": 45.3
+    },
+    {
+     "padNumber": "B8",
+     "net": "",
+     "x": 925,
+     "y": 250,
+     "width": 11.8,
+     "height": 45.3
+    },
+    {
+     "padNumber": "4",
+     "net": "$1N7",
+     "x": 1164,
+     "y": 63.9,
+     "width": 39.4,
+     "height": 70.9
+    },
+    {
+     "padNumber": "3",
+     "net": "$1N7",
+     "x": 823.8,
+     "y": 63.9,
+     "width": 39.4,
+     "height": 70.9
+    },
+    {
+     "padNumber": "2",
+     "net": "$1N7",
+     "x": 1164,
+     "y": 227.3,
+     "width": 39.4,
+     "height": 82.7
+    },
+    {
+     "padNumber": "1",
+     "net": "$1N7",
+     "x": 823.8,
+     "y": 227.3,
+     "width": 39.4,
+     "height": 82.7
+    }
+   ]
+  }
+ ],
+ "outline": {
+  "bbox": {
+   "minX": -5,
+   "minY": -5,
+   "maxX": 1973.5,
+   "maxY": 1973.5
+  },
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1968.5
+   ],
+   [
+    1968.5,
+    1968.5
+   ],
+   [
+    1968.5,
+    0
+   ]
+  ],
+  "source": "polygon",
+  "format": "polyline"
+ }
+}

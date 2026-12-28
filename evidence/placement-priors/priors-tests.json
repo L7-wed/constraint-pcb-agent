@@ -1,0 +1,185 @@
+{
+  "all_pass": true,
+  "passed": 30,
+  "total": 30,
+  "results": [
+    {
+      "name": "synth_decoupling_3v3_group",
+      "pass": true,
+      "detail": "{('+5V', ('C3',), ('U2',)), ('3V3', ('C1', 'C2'), ('U1', 'U2'))}"
+    },
+    {
+      "name": "synth_decoupling_5v_group",
+      "pass": true,
+      "detail": "{('+5V', ('C3',), ('U2',)), ('3V3', ('C1', 'C2'), ('U1', 'U2'))}"
+    },
+    {
+      "name": "synth_led_series_resistor_pair",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "synth_switch_pullup_pair",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "synth_usb_fuse_pair",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "synth_usb_esd_cap_pair",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "synth_switch_pullup_secondary_anchor",
+      "pass": true,
+      "detail": "{('R2', 'U1', 'EN')}"
+    },
+    {
+      "name": "synth_interface_anchor_detected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "synth_power_chain_3v3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "synth_functional_modules_nonempty",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "synth_usb_module_isolated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "esp32_board_components",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "esp32_power_nets_detected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "esp32_decoupling_groups_2",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "esp32_dec_3v3_caps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "esp32_dec_5v_caps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "esp32_led_pairs_4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "esp32_switch_pairs_2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "esp32_switch_secondary_anchors_2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "esp32_interface_anchors_6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "esp32_functional_modules_7",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "esp32_usb_download_module_8",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "esp32_manual_layout_constraints_29",
+      "pass": true,
+      "detail": "29"
+    },
+    {
+      "name": "esp32_strict_experience_coverage_100pct",
+      "pass": true,
+      "detail": "19/19"
+    },
+    {
+      "name": "esp32_experience_plus_interface_anchor_100pct",
+      "pass": true,
+      "detail": "25/25"
+    },
+    {
+      "name": "esp32_mechanical_window_not_overclaimed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "esp32_novel_priors_found_3",
+      "pass": true,
+      "detail": "['USB1001<->C1001', 'R1006<->U1001', 'R1005<->U1001']"
+    },
+    {
+      "name": "esp32_novel_usb_esd_cap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "esp32_all_suggested_constraints_strings",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "priors_layout_invariant",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "esp32_strict_experience_coverage_pct": 100.0,
+  "esp32_experience_plus_anchor_coverage_pct": 100.0,
+  "novel_priors": [
+    {
+      "net": "$1N7",
+      "a": "USB1001",
+      "b": "C1001",
+      "role": "信号滤波/ESD电容贴身",
+      "measured_pad_dist_mil": 206.36,
+      "suggested_constraint": "proximity_distance(USB1001, C1001, net=$1N7) <= 200 mil"
+    },
+    {
+      "net": "$1N9",
+      "a": "R1006",
+      "b": "U1001",
+      "role": "上拉/串联电阻贴身",
+      "measured_pad_dist_mil": 104.909,
+      "suggested_constraint": "proximity_distance(R1006, U1001, net=$1N9) <= 200 mil"
+    },
+    {
+      "net": "$1N10",
+      "a": "R1005",
+      "b": "U1001",
+      "role": "上拉/串联电阻贴身",
+      "measured_pad_dist_mil": 217.173,
+      "suggested_constraint": "proximity_distance(R1005, U1001, net=$1N10) <= 200 mil"
+    }
+  ]
+}

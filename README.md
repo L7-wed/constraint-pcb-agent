@@ -95,13 +95,19 @@ python3 scripts/verify_evidence.py --spec cases/case1_mcu_min/constraints.json \
 # 规则库完整性与索引生成（127 条 / 7 域）
 python3 scripts/check_rules.py --write-index
 
-# 离线自检：流水线（440 项）+ 布线求解器（34 项）+ 布局约束与优化器（73 项）
+# 离线自检：流水线（440 项）+ 布线求解器（34 项）+ 布局约束与优化器（73 项）+ 工程师布局先验推断（30 项）
 python3 scripts/test_pipeline.py --out evidence/phase1/pipeline-tests.json
 python3 scripts/test_solver.py --out evidence/solver/solver-tests.json
 python3 scripts/test_layout.py --out evidence/layout/layout-tests.json
+python3 scripts/test_placement_priors.py --out evidence/placement-priors/priors-tests.json
+
+# 从真实 pcb dump 网表自动推断元件组与功能模块（无需人工逐条手写 proximity/decoupling）
+python3 scripts/infer_placement_priors.py \
+  --board evidence/placement-priors/esp32-netlist.json \
+  --out out/placement-priors.json
 ```
 
-以上离线自检与 5 个案例规范表硬门禁（`validate_spec.py`）已由 GitHub Actions CI（`.github/workflows/ci.yml`）在 Python 3.10–3.13 矩阵上自动运行，并附带开源许可证与版权/隐私文件红线检查（禁止 PDF/EPUB/工程归档/交接日志入库），无需嘉立创 EDA 客户端或 `easyeda` 可执行文件即可复现全部 547 项断言。
+以上离线自检与 5 个案例规范表硬门禁（`validate_spec.py`）已由 GitHub Actions CI（`.github/workflows/ci.yml`）在 Python 3.10–3.13 矩阵上自动运行，并附带开源许可证与版权/隐私文件红线检查（禁止 PDF/EPUB/工程归档/交接日志入库），无需嘉立创 EDA 客户端或 `easyeda` 可执行文件即可复现全部 577 项断言。
 
 ```bash
 
@@ -133,13 +139,14 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 | 写回与连通 | `net-path` 对 GND（U1.3→U2.3）与 VIN（U1.1→U2.1）均 PASS |
 | DRC 收敛 | 写回前 5 项违规（4× Connection Error + 1× Netlist Error）→ 写回后 1 项（仅 Netlist Error），**4 个断连违规全部消除** |
 | 逐条举证 | 8 条约束：3 `machine_verified`、4 `machine_measured`、1 `human_review_required`、0 `evidence_missing`；P0 机器证据率 83.33% |
-| 离线自检 | 440 项流水线断言 + 34 项求解器断言 + 73 项布局约束/优化/写回保护断言全通过，含负例阻断测试 |
+| 离线自检 | 440 项流水线断言 + 34 项求解器断言 + 73 项布局约束/优化/写回保护断言 + 30 项工程师布局先验断言全通过，含负例阻断测试 |
 
 > 剩余 1 项 Netlist Error 来自测试夹具直接在 PCB 上加器件、未同步原理图，属夹具局限，如实保留不做掩盖。
 
 ## B4 子集约束驱动自动布局最小验证（2026-12-28 实测）
 
 - **规范表扩展**：约束条目新增 `kind: "layout"` 与 `layout` 对象（6 类：`decoupling_distance` / `loop_perimeter` / `board_edge` / `min_spacing` / `proximity_distance` / `keepout_zone`），仅允许 B/C 层、禁止 `eda_action`，字段与阈值合法性由 `validate_spec.py` 与 `constraint_spec.schema.json` 双重约束。其中 `board_edge` 支持 `min_distance_mil >= -100`（插接外壳微凸出板框平齐），`proximity_distance` 量化保险丝/ESD 到被保护端口的距离，`keepout_zone` 建模插拔通道等锚定跟随式禁布矩形。
+- **工程师布局先验自动推断（`scripts/infer_placement_priors.py`）**：规则库只回答「怎么算、底线是什么」，本模块从 `pcb dump` 的真实焊盘网表自动推断「老工程师会怎么分组」——去耦电容↔同电源网 IC 绑定、LED 限流电阻/按键上拉/接口 ESD 电容贴身组、按键上拉到主控引脚的二级锚定、连接器↔保险丝输入保护链、电源链，以及按专属信号网聚类的功能模块（对应「先模块化设计后调整」），并直接生成 `decoupling_distance` / `proximity_distance` / `keepout_zone` 约束草案。以人工手写 29 条 ESP32 布局约束为金标准，**19/19 经验类约束 100% 复现、25/25 含接口锚点识别 100% 复现**，且额外发现 3 条人工遗漏的贴身先验（USB CC 脚 ESD 电容、CH340 自动下载三极管基极电阻）；推断结果与器件具体坐标解耦，是布局前即可获得的设计先验。主控精确板边窗口与机械方位仍如实保留为人工决策。
 - **离线优化器**：`scripts/layout_opt.py`（纯标准库，60k 迭代在 37 器件整板约 5 s）在 `pcb dump` 快照上做硬约束合法化（锁定/非子集器件位置与角度不动、板框与 bbox 净距、硬板边窗口、硬禁布区清空）+ 模拟退火软约束搜索（支持 90° 整数倍旋转 `rotationAngles`/`rotationByRef`/`fixedRotationRefs` 与非 GND 网络 HPWL 线长目标），输出 `placement.json`（bbox 中心平移+旋转语义）、`placement.svg` 预览与逐条满足报告。
 - **安全与写回**：实验前用 `project export-source` 备份 `.epro2`（已 `.gitignore` 排除）并导入**独立副本工程**执行全部在线基线与写回，原 B4 工程实验后只读复核 60/60 器件与 820 走线零变化；`apply_layout.py` 分步 `modify --center` → `pcb lock` → `save` → `doc reload`，写前实时检查 `locked=true` 拒绝移动，写后回读位置并跑 `layout-lint` / `layout-score` / `pcb check` / `drc`。
 - **B4 子集实测结果**（详见 `evidence/layout/REPORT.md`）：8 条 B 类布局约束满足率从初始 25%（官方 `place-constrained` 25%、`auto-place` 12.5%）提升到 **100%**；去耦平均距离 **3423.2 → 125.0 mil**，回路平均周长 **6963.0 → 705.4 mil**，CN3 右侧板边距保持 **100.788 mil**（窗口 60–130）；锁定器件与 50 个非子集器件零位移、零重叠；官方 `layout-score` 的 `protection` 维度 **5.9 → 23.2**、总分 **55.5 → 58.5**，`layout-lint` 重叠为 0（`auto-place` 为 7 处重叠 / `verdict=short`）。已布线板上因只移器件不重布旧走线导致的 DRC 增量（12→27，对比 `auto-place` 12→246）已在报告中如实分析。
@@ -161,7 +168,8 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 | `SKILL.md` | Skill 入口与完整 Workflow（含运行时资料收集第 0 步） |
 | `schema/constraint_spec.schema.json` | 规范表数据契约 |
 | `rules/` | 七域普遍性规则库 127 条，每条带出处与适用条件；`rules/README.md` 为结构说明，`rules/INDEX.md` 为全量速查表，`rules/sources.json` 为资料总表 |
-| `scripts/` | 规则库校验、校验（含 layout 硬门禁）、编译、策略、自研布线求解器、对比、布线写回、布局优化/测量/写回与实验、自检、一键运行共 20 个脚本 |
+| `scripts/` | 规则库校验、校验（含 layout 硬门禁）、编译、策略、自研布线求解器、对比、布线写回、工程师布局先验自动推断、布局优化/测量/写回与实验、自检、一键运行共 22 个脚本 |
+| `evidence/placement-priors/` | ESP32 全板网表最小夹具（37 器件）与 30 项先验推断自检证据 |
 | `evidence/solver/` | 自研求解器实测报告、官方双向复验、双层换孔与真机写回、多网冲突 rip-up 收敛举证与 34 项自检 |
 | `evidence/layout/` | 布局最小验证报告、四臂对比 `comparison.json`、备份 SHA256、各臂官方 lint/score/check/DRC 原始证据、SVG 预览与 73 项自检 |
 | `evidence/esp32_fullboard/` | ESP32 整板对照作者参考板的改进实测报告、四联对比图、单次冷启动与三阶段精修各阶段配置、PCB1 保存重开后的官方 lint/score/check/DRC 原始 JSON |
@@ -172,7 +180,7 @@ python3 scripts/apply_layout.py --mode apply --placement out/layout-self/placeme
 | `acceptance.md` | 目标验收表 |
 | `docs/demo-script.md` | 演示视频脚本（含异常场景） |
 | `docs/experiment.md` | 2×2 对照实验设计 |
-| `.github/workflows/ci.yml` | GitHub Actions CI：开源许可证与版权卫生门禁 + 127 条规则库校验 + 5 案例硬门禁 + 547 项离线断言（Python 3.10–3.13） |
+| `.github/workflows/ci.yml` | GitHub Actions CI：开源许可证与版权卫生门禁 + 127 条规则库校验 + 5 案例硬门禁 + 577 项离线断言（Python 3.10–3.13） |
 | `LICENSE` | MIT 开源许可证 |
 
 ## 现有限制
