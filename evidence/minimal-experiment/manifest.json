@@ -1,0 +1,90 @@
+[
+  {
+    "request_id": "REQ-01",
+    "priority": "P0",
+    "net": "BAT",
+    "from": "SW6.2",
+    "to": "SW7.2",
+    "lock": true,
+    "segments": 7,
+    "vias": 4,
+    "lengthMil": 2242.776756
+  },
+  {
+    "request_id": "REQ-02",
+    "priority": "P0",
+    "net": "BAT",
+    "from": "CN2.2",
+    "to": "CN3.2",
+    "lock": true,
+    "segments": 3,
+    "vias": 0,
+    "lengthMil": 341.421356
+  },
+  {
+    "request_id": "REQ-03",
+    "priority": "P0",
+    "net": "3.3V",
+    "from": "R1.1",
+    "to": "R6.1",
+    "lock": true,
+    "segments": 7,
+    "vias": 2,
+    "lengthMil": 465.694067
+  },
+  {
+    "request_id": "REQ-04",
+    "priority": "P1",
+    "net": "$1N273",
+    "from": "LED2.1",
+    "to": "R8.2",
+    "lock": false,
+    "segments": 8,
+    "vias": 4,
+    "lengthMil": 565.157804
+  },
+  {
+    "request_id": "REQ-05",
+    "priority": "P1",
+    "net": "P21.3",
+    "from": "LQ-TC264-SYSVC-S.38",
+    "to": "U1.3",
+    "lock": false,
+    "segments": 5,
+    "vias": 2,
+    "lengthMil": 959.585261
+  },
+  {
+    "request_id": "REQ-06",
+    "priority": "P1",
+    "net": "P21.5",
+    "from": "LQ-TC264-SYSVC-S.44",
+    "to": "U1.9",
+    "lock": false,
+    "segments": 10,
+    "vias": 2,
+    "lengthMil": 1155.505998
+  },
+  {
+    "request_id": "REQ-07",
+    "priority": "P1",
+    "net": "TX0",
+    "from": "LQ-TC264-SYSVC-S.37",
+    "to": "H4.4",
+    "lock": false,
+    "segments": 7,
+    "vias": 2,
+    "lengthMil": 3995.028103
+  },
+  {
+    "request_id": "REQ-08",
+    "priority": "P1",
+    "net": "P33.12",
+    "from": "LQ-TC264-SYSVC-S.27",
+    "to": "SW1.3",
+    "lock": false,
+    "segments": 8,
+    "vias": 4,
+    "lengthMil": 1764.023052
+  }
+]

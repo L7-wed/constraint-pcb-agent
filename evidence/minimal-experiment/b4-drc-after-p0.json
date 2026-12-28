@@ -1,0 +1,4284 @@
+{
+  "passed": false,
+  "total": 60,
+  "counts": {
+    "Clearance Error": 44,
+    "Connection Error": 16
+  },
+  "violations": [
+    {
+      "rule": "Clearance Error",
+      "objType": "Hole to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 6035,
+      "y": -4159.91,
+      "layer": "Bottom Layer",
+      "objs": [
+        "7562595ff1a17633",
+        "a93e30de381ed9ffe12"
+      ],
+      "message": "(BAT): e1215 to ($1N260): H2_2 distance is 0mil, should be \u003e= 6.9mil",
+      "globalIndex": "err100"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "TH Pad to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 5904,
+      "y": -4159.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "7562595ff1a17633",
+        "a93e30de381ed9ffe13"
+      ],
+      "message": "(BAT): e1215 to (GND): H2_1 distance is 0mil, should be \u003e= 6mil",
+      "globalIndex": "err101"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Hole to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 5935,
+      "y": -4159.91,
+      "layer": "Bottom Layer",
+      "objs": [
+        "7562595ff1a17633",
+        "a93e30de381ed9ffe13"
+      ],
+      "message": "(BAT): e1215 to (GND): H2_1 distance is 0mil, should be \u003e= 6.9mil",
+      "globalIndex": "err102"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "TH Pad to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 6577.85,
+      "y": -3949.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "2029c79a2f00810b",
+        "592ba990a8fc8b72e4"
+      ],
+      "message": "(BAT): e1217 to : SW7_4 distance is 0mil, should be \u003e= 6mil",
+      "globalIndex": "err103"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "TH Pad to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 6135,
+      "y": -4159.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "7562595ff1a17633",
+        "a93e30de381ed9ffe11"
+      ],
+      "message": "(BAT): e1215 to (P33.10): H2_3 distance is 0mil, should be \u003e= 6mil",
+      "globalIndex": "err97"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Hole to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 6135,
+      "y": -4159.91,
+      "layer": "Bottom Layer",
+      "objs": [
+        "7562595ff1a17633",
+        "a93e30de381ed9ffe11"
+      ],
+      "message": "(BAT): e1215 to (P33.10): H2_3 distance is 0mil, should be \u003e= 6.9mil",
+      "globalIndex": "err98"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "TH Pad to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 6035,
+      "y": -4159.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "7562595ff1a17633",
+        "a93e30de381ed9ffe12"
+      ],
+      "message": "(BAT): e1215 to ($1N260): H2_2 distance is 0mil, should be \u003e= 6mil",
+      "globalIndex": "err99"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 4855.5,
+      "y": -4164.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "a4a9182535d8daad",
+        "fe9eb03ee97f3462"
+      ],
+      "message": "(GND): e1e1 to (BAT): e1214 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err60"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 5935,
+      "y": -4159.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "0327ff5ddc1f749e",
+        "7562595ff1a17633"
+      ],
+      "message": "(GND): e1e1 to (BAT): e1215 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err61"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 5550.5,
+      "y": -4159.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "a4a9182535d8daad",
+        "7562595ff1a17633"
+      ],
+      "message": "(GND): e1e1 to (BAT): e1215 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err62"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6336.8,
+      "y": -2480,
+      "layer": "Bottom Layer",
+      "objs": [
+        "a4a9182535d8daad",
+        "fc6e987065974ad9"
+      ],
+      "message": "(GND): e1e1 to (3.3V): e1226 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err63"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 4765.5,
+      "y": -4084.9,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "d666a713dc617fdb"
+      ],
+      "message": "(GND): e0e0 to (BAT): e1213 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err64"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6345.5,
+      "y": -4054.9,
+      "layer": "Top Layer",
+      "objs": [
+        "8be5e44c53fd0b8f",
+        "a77bb4afb2d7542f"
+      ],
+      "message": "(GND): e0e0 to (BAT): e1216 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err65"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6710.5,
+      "y": -3969.9,
+      "layer": "Top Layer",
+      "objs": [
+        "8be5e44c53fd0b8f",
+        "64570dedf6a11311"
+      ],
+      "message": "(GND): e0e0 to (BAT): e1218 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err66"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 9825,
+      "y": -2575,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "83e40c631da2a77d"
+      ],
+      "message": "(GND): e0e0 to (BAT): e1220 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err67"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 9850,
+      "y": -2700,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "8a172cdba70bf640"
+      ],
+      "message": "(GND): e0e0 to (BAT): e1221 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err68"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 9846.78,
+      "y": -2650,
+      "layer": "Top Layer",
+      "objs": [
+        "4052cabc8a4f8c96",
+        "8a172cdba70bf640"
+      ],
+      "message": "(GND): e0e0 to (BAT): e1221 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err69"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 9825,
+      "y": -2825,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "d046abb605cbf896"
+      ],
+      "message": "(GND): e0e0 to (BAT): e1222 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err70"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6186.8,
+      "y": -2285,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "c5a324e9396da2f5"
+      ],
+      "message": "(GND): e0e0 to (3.3V): e1223 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err71"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6246.8,
+      "y": -2380,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "12fd805e06cfeedd"
+      ],
+      "message": "(GND): e0e0 to (3.3V): e1224 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err72"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6321.8,
+      "y": -2440,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "03a01b4adc7b4dd9"
+      ],
+      "message": "(GND): e0e0 to (3.3V): e1225 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err73"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6361.8,
+      "y": -2545,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "9b49d6ee47a7b68c"
+      ],
+      "message": "(GND): e0e0 to (3.3V): e1227 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err74"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6386.8,
+      "y": -2585,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "85cd8c552e408415"
+      ],
+      "message": "(GND): e0e0 to (3.3V): e1228 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err75"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6386.8,
+      "y": -2591.95,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "62f7061ad40a4d65"
+      ],
+      "message": "(GND): e0e0 to (3.3V): e1229 distance is 7.1mil, should be \u003e= 10mil",
+      "globalIndex": "err76"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Via",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 4862.5,
+      "y": -4169.9,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "28a8af1a56db3369"
+      ],
+      "message": "(GND): e0e0 to (BAT): e120 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err77"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Hole",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 4856.5,
+      "y": -4169.9,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "28a8af1a56db3369"
+      ],
+      "message": "(GND): e0e0 to (BAT): e120 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err78"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Via",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6252.5,
+      "y": -4159.9,
+      "layer": "Top Layer",
+      "objs": [
+        "8be5e44c53fd0b8f",
+        "84eda7e90fb9022b"
+      ],
+      "message": "(GND): e0e0 to (BAT): e121 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err79"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Hole",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6246.5,
+      "y": -4159.9,
+      "layer": "Top Layer",
+      "objs": [
+        "8be5e44c53fd0b8f",
+        "84eda7e90fb9022b"
+      ],
+      "message": "(GND): e0e0 to (BAT): e121 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err80"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Via",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6462.5,
+      "y": -3949.9,
+      "layer": "Top Layer",
+      "objs": [
+        "8be5e44c53fd0b8f",
+        "3096a99d7177757c"
+      ],
+      "message": "(GND): e0e0 to (BAT): e122 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err81"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Hole",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6456.5,
+      "y": -3949.9,
+      "layer": "Top Layer",
+      "objs": [
+        "8be5e44c53fd0b8f",
+        "3096a99d7177757c"
+      ],
+      "message": "(GND): e0e0 to (BAT): e122 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err82"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Via",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6702.5,
+      "y": -3949.9,
+      "layer": "Top Layer",
+      "objs": [
+        "8be5e44c53fd0b8f",
+        "576fe54df55fe739"
+      ],
+      "message": "(GND): e0e0 to (BAT): e123 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err83"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Hole",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6696.5,
+      "y": -3949.9,
+      "layer": "Top Layer",
+      "objs": [
+        "8be5e44c53fd0b8f",
+        "576fe54df55fe739"
+      ],
+      "message": "(GND): e0e0 to (BAT): e123 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err84"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Via",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6348.8,
+      "y": -2440,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "f92b7510cd6f0094"
+      ],
+      "message": "(GND): e0e0 to (3.3V): e124 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err85"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Hole",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6342.8,
+      "y": -2440,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "f92b7510cd6f0094"
+      ],
+      "message": "(GND): e0e0 to (3.3V): e124 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err86"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Via",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6348.8,
+      "y": -2520,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "5a0056632f799384"
+      ],
+      "message": "(GND): e0e0 to (3.3V): e125 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err87"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Hole",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6342.8,
+      "y": -2520,
+      "layer": "Top Layer",
+      "objs": [
+        "da7c65348270b7ce",
+        "5a0056632f799384"
+      ],
+      "message": "(GND): e0e0 to (3.3V): e125 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err88"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Via",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 4862.5,
+      "y": -4169.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "a4a9182535d8daad",
+        "28a8af1a56db3369"
+      ],
+      "message": "(GND): e1e1 to (BAT): e120 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err89"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Hole",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 4856.5,
+      "y": -4169.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "a4a9182535d8daad",
+        "28a8af1a56db3369"
+      ],
+      "message": "(GND): e1e1 to (BAT): e120 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err90"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Via",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6252.5,
+      "y": -4159.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "a4a9182535d8daad",
+        "84eda7e90fb9022b"
+      ],
+      "message": "(GND): e1e1 to (BAT): e121 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err91"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Hole",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6246.5,
+      "y": -4159.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "a4a9182535d8daad",
+        "84eda7e90fb9022b"
+      ],
+      "message": "(GND): e1e1 to (BAT): e121 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err92"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Via",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6348.8,
+      "y": -2440,
+      "layer": "Bottom Layer",
+      "objs": [
+        "a4a9182535d8daad",
+        "f92b7510cd6f0094"
+      ],
+      "message": "(GND): e1e1 to (3.3V): e124 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err93"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Hole",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6342.8,
+      "y": -2440,
+      "layer": "Bottom Layer",
+      "objs": [
+        "a4a9182535d8daad",
+        "f92b7510cd6f0094"
+      ],
+      "message": "(GND): e1e1 to (3.3V): e124 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err94"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Via",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6348.8,
+      "y": -2520,
+      "layer": "Bottom Layer",
+      "objs": [
+        "a4a9182535d8daad",
+        "5a0056632f799384"
+      ],
+      "message": "(GND): e1e1 to (3.3V): e125 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err95"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Copper Region(Filled) to Hole",
+      "ruleName": "copperThickness1oz",
+      "net": "GND",
+      "x": 6342.8,
+      "y": -2520,
+      "layer": "Bottom Layer",
+      "objs": [
+        "a4a9182535d8daad",
+        "5a0056632f799384"
+      ],
+      "message": "(GND): e1e1 to (3.3V): e125 distance is 0mil, should be \u003e= 10mil",
+      "globalIndex": "err96"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "$1N273",
+      "x": 6507.5,
+      "y": -4160,
+      "objs": [
+        "31bc02fc6f6cdbe2"
+      ],
+      "message": "($1N273): e809 is disconnected from other objects of the same network",
+      "globalIndex": "err108"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "SMD Pad",
+      "ruleName": "Common",
+      "net": "$1N273",
+      "x": 6645,
+      "y": -3839.37,
+      "objs": [
+        "cd12df1bb72b4205e10"
+      ],
+      "message": "($1N273): R8_2 is disconnected from other objects of the same network",
+      "globalIndex": "err109"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "BAT",
+      "x": 6739.55,
+      "y": -4001.44,
+      "objs": [
+        "592ba990a8fc8b72e3"
+      ],
+      "message": "(BAT): SW7_2 is disconnected from other objects of the same network",
+      "globalIndex": "err110"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "BAT",
+      "x": 9800,
+      "y": -2850,
+      "objs": [
+        "83968cde4e298c94e10"
+      ],
+      "message": "(BAT): CN3_2 is disconnected from other objects of the same network",
+      "globalIndex": "err111"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "CSI_VSYNC2",
+      "x": 4287.5,
+      "y": -3465,
+      "objs": [
+        "1aca7361ade2b063"
+      ],
+      "message": "(CSI_VSYNC2): e1190 is disconnected from other objects of the same network",
+      "globalIndex": "err118"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "CSI_VSYNC2",
+      "x": 5765,
+      "y": -2510,
+      "objs": [
+        "7b738d77a2bd3de9e75"
+      ],
+      "message": "(CSI_VSYNC2): LQ-TC264-SYSVC-S_64 is disconnected from other objects of the same network",
+      "globalIndex": "err119"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "P21.3",
+      "x": 6065,
+      "y": -3310,
+      "objs": [
+        "7b738d77a2bd3de9e23"
+      ],
+      "message": "(P21.3): LQ-TC264-SYSVC-S_38 is disconnected from other objects of the same network",
+      "globalIndex": "err112"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "P21.3",
+      "x": 6960,
+      "y": -3371.55,
+      "objs": [
+        "4f507931f1f7ebf3"
+      ],
+      "message": "(P21.3): e854 is disconnected from other objects of the same network",
+      "globalIndex": "err113"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "P21.5",
+      "x": 6276.4,
+      "y": -3215,
+      "objs": [
+        "233482274c6a22c4"
+      ],
+      "message": "(P21.5): e693 is disconnected from other objects of the same network",
+      "globalIndex": "err104"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "P21.5",
+      "x": 7100,
+      "y": -3120,
+      "objs": [
+        "307aa6d284e5153a"
+      ],
+      "message": "(P21.5): e695 is disconnected from other objects of the same network",
+      "globalIndex": "err105"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "P33.12",
+      "x": 6597.5,
+      "y": -3810,
+      "objs": [
+        "d374262f3c543202"
+      ],
+      "message": "(P33.12): e1194 is disconnected from other objects of the same network",
+      "globalIndex": "err114"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "P33.12",
+      "x": 7260,
+      "y": -4340,
+      "objs": [
+        "3bf7b8c70f14b158e41"
+      ],
+      "message": "(P33.12): SW1_3 is disconnected from other objects of the same network",
+      "globalIndex": "err115"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "TX0",
+      "x": 6217.5,
+      "y": -3455,
+      "objs": [
+        "a7cec3322584ec41"
+      ],
+      "message": "(TX0): e757 is disconnected from other objects of the same network",
+      "globalIndex": "err106"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "TX0",
+      "x": 9800,
+      "y": -3450,
+      "objs": [
+        "792e41066ad94a2be15"
+      ],
+      "message": "(TX0): H4_4 is disconnected from other objects of the same network",
+      "globalIndex": "err107"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "VCC",
+      "x": 4602.05,
+      "y": -3999.94,
+      "objs": [
+        "1185772280fa4086e1"
+      ],
+      "message": "(VCC): SW6_1 is disconnected from other objects of the same network",
+      "globalIndex": "err116"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "VCC",
+      "x": 6669.81,
+      "y": -3520.01,
+      "objs": [
+        "ae81178a50d100c6e17"
+      ],
+      "message": "(VCC): U5_1 is disconnected from other objects of the same network",
+      "globalIndex": "err117"
+    }
+  ],
+  "nativeResult": {
+    "passed": false,
+    "violations": [
+      {
+        "count": 44,
+        "list": [
+          {
+            "count": 17,
+            "list": [
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err60",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "a4a9182535d8daad",
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "fe9eb03ee97f3462",
+                    "obj2Suffix": "(BAT): e1214",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 485.55,
+                      "y": -416.48999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err60",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(GND): e1e1",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e1214",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "a4a9182535d8daad",
+                  "fe9eb03ee97f3462"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 485.55,
+                  "y": -416.48999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err61",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "0327ff5ddc1f749e",
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "7562595ff1a17633",
+                    "obj2Suffix": "(BAT): e1215",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 593.5,
+                      "y": -415.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err61",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(GND): e1e1",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "0327ff5ddc1f749e",
+                  "7562595ff1a17633"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 593.5,
+                  "y": -415.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err62",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "a4a9182535d8daad",
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "7562595ff1a17633",
+                    "obj2Suffix": "(BAT): e1215",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 555.05,
+                      "y": -415.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err62",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(GND): e1e1",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "a4a9182535d8daad",
+                  "7562595ff1a17633"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 555.05,
+                  "y": -415.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err63",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "a4a9182535d8daad",
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "fc6e987065974ad9",
+                    "obj2Suffix": "(3.3V): e1226",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 633.6800000000001,
+                      "y": -248
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err63",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(GND): e1e1",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e1226",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "a4a9182535d8daad",
+                  "fc6e987065974ad9"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 633.6800000000001,
+                  "y": -248
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err64",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "d666a713dc617fdb",
+                    "obj2Suffix": "(BAT): e1213",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 476.55,
+                      "y": -408.49
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err64",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e1213",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "d666a713dc617fdb"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 476.55,
+                  "y": -408.49
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err65",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "8be5e44c53fd0b8f",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "a77bb4afb2d7542f",
+                    "obj2Suffix": "(BAT): e1216",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 634.55,
+                      "y": -405.49
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err65",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e1216",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "8be5e44c53fd0b8f",
+                  "a77bb4afb2d7542f"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 634.55,
+                  "y": -405.49
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err66",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "8be5e44c53fd0b8f",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "64570dedf6a11311",
+                    "obj2Suffix": "(BAT): e1218",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 671.05,
+                      "y": -396.99
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err66",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e1218",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "8be5e44c53fd0b8f",
+                  "64570dedf6a11311"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 671.05,
+                  "y": -396.99
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err67",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "83e40c631da2a77d",
+                    "obj2Suffix": "(BAT): e1220",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 982.5,
+                      "y": -257.5
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err67",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e1220",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "83e40c631da2a77d"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 982.5,
+                  "y": -257.5
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err68",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "8a172cdba70bf640",
+                    "obj2Suffix": "(BAT): e1221",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 985,
+                      "y": -270
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err68",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e1221",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "8a172cdba70bf640"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 985,
+                  "y": -270
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err69",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "4052cabc8a4f8c96",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "8a172cdba70bf640",
+                    "obj2Suffix": "(BAT): e1221",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 984.6782,
+                      "y": -264.9999999999999
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err69",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e1221",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "4052cabc8a4f8c96",
+                  "8a172cdba70bf640"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 984.6782,
+                  "y": -264.9999999999999
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err70",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "d046abb605cbf896",
+                    "obj2Suffix": "(BAT): e1222",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 982.5,
+                      "y": -282.5
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err70",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e1222",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "d046abb605cbf896"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 982.5,
+                  "y": -282.5
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err71",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "c5a324e9396da2f5",
+                    "obj2Suffix": "(3.3V): e1223",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 618.6800000000001,
+                      "y": -228.5
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err71",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e1223",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "c5a324e9396da2f5"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 618.6800000000001,
+                  "y": -228.5
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err72",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "12fd805e06cfeedd",
+                    "obj2Suffix": "(3.3V): e1224",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 624.6800000000001,
+                      "y": -238
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err72",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e1224",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "12fd805e06cfeedd"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 624.6800000000001,
+                  "y": -238
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err73",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "03a01b4adc7b4dd9",
+                    "obj2Suffix": "(3.3V): e1225",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 632.1800000000001,
+                      "y": -244
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err73",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e1225",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "03a01b4adc7b4dd9"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 632.1800000000001,
+                  "y": -244
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err74",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "9b49d6ee47a7b68c",
+                    "obj2Suffix": "(3.3V): e1227",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 636.1800000000001,
+                      "y": -254.5
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err74",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e1227",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "9b49d6ee47a7b68c"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 636.1800000000001,
+                  "y": -254.5
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err75",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "85cd8c552e408415",
+                    "obj2Suffix": "(3.3V): e1228",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 638.6800000000001,
+                      "y": -258.5
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err75",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e1228",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "85cd8c552e408415"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 638.6800000000001,
+                  "y": -258.5
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err76",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0.7107999999999833,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "62f7061ad40a4d65",
+                    "obj2Suffix": "(3.3V): e1229",
+                    "obj2Type": "Track",
+                    "position": {
+                      "x": 638.6800000000001,
+                      "y": -259.19460000000004
+                    }
+                  },
+                  "param": {
+                    "minDistance": "7.1mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err76",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e1229",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "62f7061ad40a4d65"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Track",
+                "pos": {
+                  "x": 638.6800000000001,
+                  "y": -259.19460000000004
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              }
+            ],
+            "name": "Copper Region(Filled) to Track",
+            "title": [
+              "Copper Region(Filled)",
+              "to",
+              "Track",
+              "(17)"
+            ],
+            "visible": true
+          },
+          {
+            "count": 10,
+            "list": [
+              {
+                "errorObjType": "Copper Region(Filled) to Via",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err77",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "28a8af1a56db3369",
+                    "obj2Suffix": "(BAT): e120",
+                    "obj2Type": "Via",
+                    "position": {
+                      "x": 486.25,
+                      "y": -416.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err77",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e120",
+                  "typeName": "Via"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "28a8af1a56db3369"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via",
+                "pos": {
+                  "x": 486.25,
+                  "y": -416.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Via",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err79",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "8be5e44c53fd0b8f",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "84eda7e90fb9022b",
+                    "obj2Suffix": "(BAT): e121",
+                    "obj2Type": "Via",
+                    "position": {
+                      "x": 625.25,
+                      "y": -415.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err79",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e121",
+                  "typeName": "Via"
+                },
+                "objs": [
+                  "8be5e44c53fd0b8f",
+                  "84eda7e90fb9022b"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via",
+                "pos": {
+                  "x": 625.25,
+                  "y": -415.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Via",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err81",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "8be5e44c53fd0b8f",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "3096a99d7177757c",
+                    "obj2Suffix": "(BAT): e122",
+                    "obj2Type": "Via",
+                    "position": {
+                      "x": 646.25,
+                      "y": -394.99
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err81",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e122",
+                  "typeName": "Via"
+                },
+                "objs": [
+                  "8be5e44c53fd0b8f",
+                  "3096a99d7177757c"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via",
+                "pos": {
+                  "x": 646.25,
+                  "y": -394.99
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Via",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err83",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "8be5e44c53fd0b8f",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "576fe54df55fe739",
+                    "obj2Suffix": "(BAT): e123",
+                    "obj2Type": "Via",
+                    "position": {
+                      "x": 670.25,
+                      "y": -394.99
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err83",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e123",
+                  "typeName": "Via"
+                },
+                "objs": [
+                  "8be5e44c53fd0b8f",
+                  "576fe54df55fe739"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via",
+                "pos": {
+                  "x": 670.25,
+                  "y": -394.99
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Via",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err85",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "f92b7510cd6f0094",
+                    "obj2Suffix": "(3.3V): e124",
+                    "obj2Type": "Via",
+                    "position": {
+                      "x": 634.8800000000001,
+                      "y": -244
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err85",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e124",
+                  "typeName": "Via"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "f92b7510cd6f0094"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via",
+                "pos": {
+                  "x": 634.8800000000001,
+                  "y": -244
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Via",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err87",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "5a0056632f799384",
+                    "obj2Suffix": "(3.3V): e125",
+                    "obj2Type": "Via",
+                    "position": {
+                      "x": 634.8800000000001,
+                      "y": -252
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err87",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e125",
+                  "typeName": "Via"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "5a0056632f799384"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via",
+                "pos": {
+                  "x": 634.8800000000001,
+                  "y": -252
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Via",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err89",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "a4a9182535d8daad",
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "28a8af1a56db3369",
+                    "obj2Suffix": "(BAT): e120",
+                    "obj2Type": "Via",
+                    "position": {
+                      "x": 486.25,
+                      "y": -416.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err89",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(GND): e1e1",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e120",
+                  "typeName": "Via"
+                },
+                "objs": [
+                  "a4a9182535d8daad",
+                  "28a8af1a56db3369"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via",
+                "pos": {
+                  "x": 486.25,
+                  "y": -416.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Via",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err91",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "a4a9182535d8daad",
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "84eda7e90fb9022b",
+                    "obj2Suffix": "(BAT): e121",
+                    "obj2Type": "Via",
+                    "position": {
+                      "x": 625.25,
+                      "y": -415.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err91",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(GND): e1e1",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e121",
+                  "typeName": "Via"
+                },
+                "objs": [
+                  "a4a9182535d8daad",
+                  "84eda7e90fb9022b"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via",
+                "pos": {
+                  "x": 625.25,
+                  "y": -415.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Via",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err93",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "a4a9182535d8daad",
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "f92b7510cd6f0094",
+                    "obj2Suffix": "(3.3V): e124",
+                    "obj2Type": "Via",
+                    "position": {
+                      "x": 634.8800000000001,
+                      "y": -244
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err93",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(GND): e1e1",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e124",
+                  "typeName": "Via"
+                },
+                "objs": [
+                  "a4a9182535d8daad",
+                  "f92b7510cd6f0094"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via",
+                "pos": {
+                  "x": 634.8800000000001,
+                  "y": -244
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Via",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err95",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "a4a9182535d8daad",
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "5a0056632f799384",
+                    "obj2Suffix": "(3.3V): e125",
+                    "obj2Type": "Via",
+                    "position": {
+                      "x": 634.8800000000001,
+                      "y": -252
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err95",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(GND): e1e1",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e125",
+                  "typeName": "Via"
+                },
+                "objs": [
+                  "a4a9182535d8daad",
+                  "5a0056632f799384"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Via",
+                "pos": {
+                  "x": 634.8800000000001,
+                  "y": -252
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              }
+            ],
+            "name": "Copper Region(Filled) to Via",
+            "title": [
+              "Copper Region(Filled)",
+              "to",
+              "Via",
+              "(10)"
+            ],
+            "visible": true
+          },
+          {
+            "count": 10,
+            "list": [
+              {
+                "errorObjType": "Copper Region(Filled) to Hole",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err78",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "28a8af1a56db3369",
+                    "obj2Suffix": "(BAT): e120",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 485.65000000000003,
+                      "y": -416.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err78",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e120",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "28a8af1a56db3369"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole",
+                "pos": {
+                  "x": 485.65000000000003,
+                  "y": -416.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Hole",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err80",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "8be5e44c53fd0b8f",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "84eda7e90fb9022b",
+                    "obj2Suffix": "(BAT): e121",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 624.65,
+                      "y": -415.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err80",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e121",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "8be5e44c53fd0b8f",
+                  "84eda7e90fb9022b"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole",
+                "pos": {
+                  "x": 624.65,
+                  "y": -415.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Hole",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err82",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "8be5e44c53fd0b8f",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "3096a99d7177757c",
+                    "obj2Suffix": "(BAT): e122",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 645.65,
+                      "y": -394.99
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err82",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e122",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "8be5e44c53fd0b8f",
+                  "3096a99d7177757c"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole",
+                "pos": {
+                  "x": 645.65,
+                  "y": -394.99
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Hole",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err84",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "8be5e44c53fd0b8f",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "576fe54df55fe739",
+                    "obj2Suffix": "(BAT): e123",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 669.65,
+                      "y": -394.99
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err84",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e123",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "8be5e44c53fd0b8f",
+                  "576fe54df55fe739"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole",
+                "pos": {
+                  "x": 669.65,
+                  "y": -394.99
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Hole",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err86",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "f92b7510cd6f0094",
+                    "obj2Suffix": "(3.3V): e124",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 634.2800000000001,
+                      "y": -244
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err86",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e124",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "f92b7510cd6f0094"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole",
+                "pos": {
+                  "x": 634.2800000000001,
+                  "y": -244
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Hole",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err88",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "da7c65348270b7ce",
+                    "obj1Suffix": "(GND): e0e0",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "5a0056632f799384",
+                    "obj2Suffix": "(3.3V): e125",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 634.2800000000001,
+                      "y": -252
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err88",
+                "layer": "Top Layer",
+                "obj1": {
+                  "suffix": "(GND): e0e0",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e125",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "da7c65348270b7ce",
+                  "5a0056632f799384"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole",
+                "pos": {
+                  "x": 634.2800000000001,
+                  "y": -252
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Hole",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err90",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "a4a9182535d8daad",
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "28a8af1a56db3369",
+                    "obj2Suffix": "(BAT): e120",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 485.65000000000003,
+                      "y": -416.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err90",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(GND): e1e1",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e120",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "a4a9182535d8daad",
+                  "28a8af1a56db3369"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole",
+                "pos": {
+                  "x": 485.65000000000003,
+                  "y": -416.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Hole",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err92",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "a4a9182535d8daad",
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "84eda7e90fb9022b",
+                    "obj2Suffix": "(BAT): e121",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 624.65,
+                      "y": -415.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err92",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(GND): e1e1",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(BAT): e121",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "a4a9182535d8daad",
+                  "84eda7e90fb9022b"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole",
+                "pos": {
+                  "x": 624.65,
+                  "y": -415.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Hole",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err94",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "a4a9182535d8daad",
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "f92b7510cd6f0094",
+                    "obj2Suffix": "(3.3V): e124",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 634.2800000000001,
+                      "y": -244
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err94",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(GND): e1e1",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e124",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "a4a9182535d8daad",
+                  "f92b7510cd6f0094"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole",
+                "pos": {
+                  "x": 634.2800000000001,
+                  "y": -244
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Copper Region(Filled) to Hole",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err96",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "a4a9182535d8daad",
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "5a0056632f799384",
+                    "obj2Suffix": "(3.3V): e125",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 634.2800000000001,
+                      "y": -252
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 10mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err96",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(GND): e1e1",
+                  "typeName": "Copper Region(Filled)"
+                },
+                "obj2": {
+                  "suffix": "(3.3V): e125",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "a4a9182535d8daad",
+                  "5a0056632f799384"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to Hole",
+                "pos": {
+                  "x": 634.2800000000001,
+                  "y": -252
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              }
+            ],
+            "name": "Copper Region(Filled) to Hole",
+            "title": [
+              "Copper Region(Filled)",
+              "to",
+              "Hole",
+              "(10)"
+            ],
+            "visible": true
+          },
+          {
+            "count": 4,
+            "list": [
+              {
+                "errorObjType": "TH Pad to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err97",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "7562595ff1a17633",
+                    "obj1Suffix": "(BAT): e1215",
+                    "obj1Type": "Track",
+                    "obj2": "a93e30de381ed9ffe11",
+                    "obj2Suffix": "(P33.10): H2_3",
+                    "obj2Type": "TH Pad",
+                    "position": {
+                      "x": 613.5,
+                      "y": -415.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err97",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "(P33.10): H2_3",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "7562595ff1a17633",
+                  "a93e30de381ed9ffe11"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|TH Pad to Track",
+                "pos": {
+                  "x": 613.5,
+                  "y": -415.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err99",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "7562595ff1a17633",
+                    "obj1Suffix": "(BAT): e1215",
+                    "obj1Type": "Track",
+                    "obj2": "a93e30de381ed9ffe12",
+                    "obj2Suffix": "($1N260): H2_2",
+                    "obj2Type": "TH Pad",
+                    "position": {
+                      "x": 603.5,
+                      "y": -415.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err99",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "($1N260): H2_2",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "7562595ff1a17633",
+                  "a93e30de381ed9ffe12"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|TH Pad to Track",
+                "pos": {
+                  "x": 603.5,
+                  "y": -415.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err101",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "7562595ff1a17633",
+                    "obj1Suffix": "(BAT): e1215",
+                    "obj1Type": "Track",
+                    "obj2": "a93e30de381ed9ffe13",
+                    "obj2Suffix": "(GND): H2_1",
+                    "obj2Type": "TH Pad",
+                    "position": {
+                      "x": 590.4,
+                      "y": -415.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err101",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "(GND): H2_1",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "7562595ff1a17633",
+                  "a93e30de381ed9ffe13"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|TH Pad to Track",
+                "pos": {
+                  "x": 590.4,
+                  "y": -415.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err103",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "2029c79a2f00810b",
+                    "obj1Suffix": "(BAT): e1217",
+                    "obj1Type": "Track",
+                    "obj2": "592ba990a8fc8b72e4",
+                    "obj2Suffix": ": SW7_4",
+                    "obj2Type": "TH Pad",
+                    "position": {
+                      "x": 657.7850000000001,
+                      "y": -394.99
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err103",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1217",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": ": SW7_4",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "2029c79a2f00810b",
+                  "592ba990a8fc8b72e4"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|TH Pad to Track",
+                "pos": {
+                  "x": 657.7850000000001,
+                  "y": -394.99
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              }
+            ],
+            "name": "TH Pad to Track",
+            "title": [
+              "TH Pad",
+              "to",
+              "Track",
+              "(4)"
+            ],
+            "visible": true
+          },
+          {
+            "count": 3,
+            "list": [
+              {
+                "errorObjType": "Hole to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.6929000000000001,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err98",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "7562595ff1a17633",
+                    "obj1Suffix": "(BAT): e1215",
+                    "obj1Type": "Track",
+                    "obj2": "a93e30de381ed9ffe11",
+                    "obj2Suffix": "(P33.10): H2_3",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 613.5,
+                      "y": -415.99105
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6.9mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err98",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "(P33.10): H2_3",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "7562595ff1a17633",
+                  "a93e30de381ed9ffe11"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Track",
+                "pos": {
+                  "x": 613.5,
+                  "y": -415.99105
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Hole to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.6929000000000001,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err100",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "7562595ff1a17633",
+                    "obj1Suffix": "(BAT): e1215",
+                    "obj1Type": "Track",
+                    "obj2": "a93e30de381ed9ffe12",
+                    "obj2Suffix": "($1N260): H2_2",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 603.5,
+                      "y": -415.99105
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6.9mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err100",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "($1N260): H2_2",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "7562595ff1a17633",
+                  "a93e30de381ed9ffe12"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Track",
+                "pos": {
+                  "x": 603.5,
+                  "y": -415.99105
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Hole to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.6929000000000001,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err102",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "7562595ff1a17633",
+                    "obj1Suffix": "(BAT): e1215",
+                    "obj1Type": "Track",
+                    "obj2": "a93e30de381ed9ffe13",
+                    "obj2Suffix": "(GND): H2_1",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 593.5,
+                      "y": -415.99105
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6.9mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err102",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "(GND): H2_1",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "7562595ff1a17633",
+                  "a93e30de381ed9ffe13"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Track",
+                "pos": {
+                  "x": 593.5,
+                  "y": -415.99105
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              }
+            ],
+            "name": "Hole to Track",
+            "title": [
+              "Hole",
+              "to",
+              "Track",
+              "(3)"
+            ],
+            "visible": true
+          }
+        ],
+        "name": "Clearance Error",
+        "title": [
+          "Clearance Error",
+          "(44)"
+        ],
+        "visible": true
+      },
+      {
+        "count": 16,
+        "list": [
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err104",
+                    "isFree": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "name": "Common",
+                    "net": "P21.5",
+                    "obj1": "233482274c6a22c4",
+                    "obj1Suffix": "(P21.5): e693",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 627.64,
+                      "y": -321.5
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err104",
+                "isFree": false,
+                "net": "P21.5",
+                "obj1": {
+                  "suffix": "(P21.5): e693",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "233482274c6a22c4"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|P21.5",
+                "pos": {
+                  "x": 627.64,
+                  "y": -321.5
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err105",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "name": "Common",
+                    "net": "P21.5",
+                    "obj1": "307aa6d284e5153a",
+                    "obj1Suffix": "(P21.5): e695",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 710,
+                      "y": -312
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err105",
+                "isFree": false,
+                "net": "P21.5",
+                "obj1": {
+                  "suffix": "(P21.5): e695",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "307aa6d284e5153a"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|P21.5",
+                "pos": {
+                  "x": 710,
+                  "y": -312
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "P21.5",
+            "title": "P21.5 (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err106",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "name": "Common",
+                    "net": "TX0",
+                    "obj1": "a7cec3322584ec41",
+                    "obj1Suffix": "(TX0): e757",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 621.75,
+                      "y": -345.5
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err106",
+                "isFree": false,
+                "net": "TX0",
+                "obj1": {
+                  "suffix": "(TX0): e757",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "a7cec3322584ec41"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|TX0",
+                "pos": {
+                  "x": 621.75,
+                  "y": -345.5
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err107",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "TX0",
+                    "obj1": "792e41066ad94a2be15",
+                    "obj1Suffix": "(TX0): H4_4",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 980,
+                      "y": -345
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err107",
+                "isFree": false,
+                "net": "TX0",
+                "obj1": {
+                  "suffix": "(TX0): H4_4",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "792e41066ad94a2be15"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|TX0",
+                "pos": {
+                  "x": 980,
+                  "y": -345
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "TX0",
+            "title": "TX0 (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err108",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "name": "Common",
+                    "net": "$1N273",
+                    "obj1": "31bc02fc6f6cdbe2",
+                    "obj1Suffix": "($1N273): e809",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 650.75,
+                      "y": -416
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err108",
+                "isFree": false,
+                "net": "$1N273",
+                "obj1": {
+                  "suffix": "($1N273): e809",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "31bc02fc6f6cdbe2"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|$1N273",
+                "pos": {
+                  "x": 650.75,
+                  "y": -416
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "SMD Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err109",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "name": "Common",
+                    "net": "$1N273",
+                    "obj1": "cd12df1bb72b4205e10",
+                    "obj1Suffix": "($1N273): R8_2",
+                    "obj1Type": "SMD Pad",
+                    "position": {
+                      "x": 664.5,
+                      "y": -383.937
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err109",
+                "isFree": false,
+                "net": "$1N273",
+                "obj1": {
+                  "suffix": "($1N273): R8_2",
+                  "typeName": "SMD Pad"
+                },
+                "objs": [
+                  "cd12df1bb72b4205e10"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|$1N273",
+                "pos": {
+                  "x": 664.5,
+                  "y": -383.937
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "$1N273",
+            "title": "$1N273 (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err110",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "BAT",
+                    "obj1": "592ba990a8fc8b72e3",
+                    "obj1Suffix": "(BAT): SW7_2",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 673.955,
+                      "y": -400.144
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err110",
+                "isFree": false,
+                "net": "BAT",
+                "obj1": {
+                  "suffix": "(BAT): SW7_2",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "592ba990a8fc8b72e3"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|BAT",
+                "pos": {
+                  "x": 673.955,
+                  "y": -400.144
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err111",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "BAT",
+                    "obj1": "83968cde4e298c94e10",
+                    "obj1Suffix": "(BAT): CN3_2",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 979.99995,
+                      "y": -285
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err111",
+                "isFree": false,
+                "net": "BAT",
+                "obj1": {
+                  "suffix": "(BAT): CN3_2",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "83968cde4e298c94e10"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|BAT",
+                "pos": {
+                  "x": 979.99995,
+                  "y": -285
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "BAT",
+            "title": "BAT (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err112",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "P21.3",
+                    "obj1": "7b738d77a2bd3de9e23",
+                    "obj1Suffix": "(P21.3): LQ-TC264-SYSVC-S_38",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 606.5,
+                      "y": -331
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err112",
+                "isFree": false,
+                "net": "P21.3",
+                "obj1": {
+                  "suffix": "(P21.3): LQ-TC264-SYSVC-S_38",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "7b738d77a2bd3de9e23"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|P21.3",
+                "pos": {
+                  "x": 606.5,
+                  "y": -331
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err113",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "name": "Common",
+                    "net": "P21.3",
+                    "obj1": "4f507931f1f7ebf3",
+                    "obj1Suffix": "(P21.3): e854",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 696,
+                      "y": -337.155
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err113",
+                "isFree": false,
+                "net": "P21.3",
+                "obj1": {
+                  "suffix": "(P21.3): e854",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "4f507931f1f7ebf3"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|P21.3",
+                "pos": {
+                  "x": 696,
+                  "y": -337.155
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "P21.3",
+            "title": "P21.3 (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err114",
+                    "isFree": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "name": "Common",
+                    "net": "P33.12",
+                    "obj1": "d374262f3c543202",
+                    "obj1Suffix": "(P33.12): e1194",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 659.75,
+                      "y": -381
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err114",
+                "isFree": false,
+                "net": "P33.12",
+                "obj1": {
+                  "suffix": "(P33.12): e1194",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "d374262f3c543202"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|P33.12",
+                "pos": {
+                  "x": 659.75,
+                  "y": -381
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err115",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "P33.12",
+                    "obj1": "3bf7b8c70f14b158e41",
+                    "obj1Suffix": "(P33.12): SW1_3",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 726,
+                      "y": -434
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err115",
+                "isFree": false,
+                "net": "P33.12",
+                "obj1": {
+                  "suffix": "(P33.12): SW1_3",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "3bf7b8c70f14b158e41"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|P33.12",
+                "pos": {
+                  "x": 726,
+                  "y": -434
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "P33.12",
+            "title": "P33.12 (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err116",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "VCC",
+                    "obj1": "1185772280fa4086e1",
+                    "obj1Suffix": "(VCC): SW6_1",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 460.2049999999999,
+                      "y": -399.99399999999997
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err116",
+                "isFree": false,
+                "net": "VCC",
+                "obj1": {
+                  "suffix": "(VCC): SW6_1",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "1185772280fa4086e1"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|VCC",
+                "pos": {
+                  "x": 460.2049999999999,
+                  "y": -399.99399999999997
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err117",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "VCC",
+                    "obj1": "ae81178a50d100c6e17",
+                    "obj1Suffix": "(VCC): U5_1",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 666.9805,
+                      "y": -352.0005
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err117",
+                "isFree": false,
+                "net": "VCC",
+                "obj1": {
+                  "suffix": "(VCC): U5_1",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "ae81178a50d100c6e17"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|VCC",
+                "pos": {
+                  "x": 666.9805,
+                  "y": -352.0005
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "VCC",
+            "title": "VCC (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err118",
+                    "isFree": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "name": "Common",
+                    "net": "CSI_VSYNC2",
+                    "obj1": "1aca7361ade2b063",
+                    "obj1Suffix": "(CSI_VSYNC2): e1190",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 428.75,
+                      "y": -346.5
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err118",
+                "isFree": false,
+                "net": "CSI_VSYNC2",
+                "obj1": {
+                  "suffix": "(CSI_VSYNC2): e1190",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "1aca7361ade2b063"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|CSI_VSYNC2",
+                "pos": {
+                  "x": 428.75,
+                  "y": -346.5
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err119",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "CSI_VSYNC2",
+                    "obj1": "7b738d77a2bd3de9e75",
+                    "obj1Suffix": "(CSI_VSYNC2): LQ-TC264-SYSVC-S_64",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 576.5,
+                      "y": -251
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err119",
+                "isFree": false,
+                "net": "CSI_VSYNC2",
+                "obj1": {
+                  "suffix": "(CSI_VSYNC2): LQ-TC264-SYSVC-S_64",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "7b738d77a2bd3de9e75"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|CSI_VSYNC2",
+                "pos": {
+                  "x": 576.5,
+                  "y": -251
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "CSI_VSYNC2",
+            "title": "CSI_VSYNC2 (2)",
+            "visible": true
+          }
+        ],
+        "name": "Connection Error",
+        "title": [
+          "Connection Error",
+          "(16)"
+        ],
+        "visible": true
+      }
+    ]
+  }
+}
+pcb drc: native verdict failed; inspect the returned violations

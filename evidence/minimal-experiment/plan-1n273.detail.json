@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "status": "incomplete",
+  "solver": "constraint-pcb-agent/scripts/solver.py v1.0",
+  "reason": "no_feasible_path",
+  "planSha256": "a343d39063f8d5dac679eee761544ec0db5f9184de93615c4debbe60d21c91bc",
+  "lengthMil": 0.0,
+  "bends": 0,
+  "states": 50287,
+  "layers": [],
+  "vias": [],
+  "routes": []
+}

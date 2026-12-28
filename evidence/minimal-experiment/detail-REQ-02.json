@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "solver": "self-via",
+  "lengthMil": 341.421356,
+  "bends": 2,
+  "layers": [
+    1
+  ],
+  "routes": [
+    {
+      "layer": 1,
+      "widthMil": 10.0,
+      "points": [
+        [
+          9800.0,
+          -2550.0
+        ],
+        [
+          9850.0,
+          -2600.0
+        ],
+        [
+          9850.0,
+          -2800.0
+        ],
+        [
+          9800.0,
+          -2850.0
+        ]
+      ]
+    }
+  ],
+  "vias": []
+}

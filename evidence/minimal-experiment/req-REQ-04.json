@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "units": "mil",
+  "net": "$1N273",
+  "layer": 1,
+  "widthMil": 10,
+  "from": "LED2.1",
+  "to": "R8.2",
+  "stepMil": 10,
+  "maxDetourMil": 800,
+  "maxStates": 150000,
+  "allowVias": true,
+  "layers": [
+    1,
+    2
+  ]
+}

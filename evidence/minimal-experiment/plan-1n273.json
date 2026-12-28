@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "status": "incomplete",
+  "boardSha256": "5565e7107c54ca48512615bf98c292c64b068d984f74e0052d8f5147ed12d7e4",
+  "requestSha256": "7271174aeb37901f22af13a37eb02a9999b78ca7091a11802471b2d52f83fccc",
+  "preview": "evidence\\minimal-experiment\\plan-1n273.svg",
+  "candidate": {
+    "net": "$1N273",
+    "layer": 1,
+    "widthMil": 10.0,
+    "points": []
+  },
+  "search": {
+    "status": "incomplete",
+    "points": [],
+    "states": 50287,
+    "length": 0.0,
+    "bends": 0
+  },
+  "lengthMil": 0.0,
+  "bends": 0,
+  "limitations": [
+    "deterministic grid A* with exact measured geometry; no global optimality claim",
+    "official pcb route check compatibility applies to single-layer zero-via plans only"
+  ]
+}

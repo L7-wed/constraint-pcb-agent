@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "units": "mil",
+  "net": "P21.3",
+  "layer": 1,
+  "widthMil": 10,
+  "from": "LQ-TC264-SYSVC-S.38",
+  "to": "U1.3",
+  "stepMil": 10,
+  "maxDetourMil": 800,
+  "maxStates": 150000,
+  "allowVias": true,
+  "layers": [
+    1,
+    2
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "strategy": "P0电源优先→P1关键信号，自研求解，剩余网交官方autoroute",
+  "solve_requests": [
+    {
+      "request_id": "REQ-01",
+      "priority": "P0",
+      "lock_after_write": true,
+      "args": {
+        "schemaVersion": 1,
+        "units": "mil",
+        "net": "BAT",
+        "layer": 1,
+        "widthMil": 10,
+        "from": "SW6.2",
+        "to": "SW7.2",
+        "stepMil": 10,
+        "maxDetourMil": 800,
+        "maxStates": 150000,
+        "allowVias": true,
+        "layers": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "request_id": "REQ-02",
+      "priority": "P0",
+      "lock_after_write": true,
+      "args": {
+        "schemaVersion": 1,
+        "units": "mil",
+        "net": "BAT",
+        "layer": 1,
+        "widthMil": 10,
+        "from": "CN2.2",
+        "to": "CN3.2",
+        "stepMil": 10,
+        "maxDetourMil": 800,
+        "maxStates": 150000,
+        "allowVias": true,
+        "layers": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "request_id": "REQ-03",
+      "priority": "P0",
+      "lock_after_write": true,
+      "args": {
+        "schemaVersion": 1,
+        "units": "mil",
+        "net": "3.3V",
+        "layer": 1,
+        "widthMil": 10,
+        "from": "R1.1",
+        "to": "R6.1",
+        "stepMil": 10,
+        "maxDetourMil": 800,
+        "maxStates": 150000,
+        "allowVias": true,
+        "layers": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "request_id": "REQ-04",
+      "priority": "P1",
+      "lock_after_write": true,
+      "args": {
+        "schemaVersion": 1,
+        "units": "mil",
+        "net": "$1N273",
+        "layer": 1,
+        "widthMil": 10,
+        "from": "LED2.1",
+        "to": "R8.2",
+        "stepMil": 10,
+        "maxDetourMil": 800,
+        "maxStates": 150000,
+        "allowVias": true,
+        "layers": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "request_id": "REQ-05",
+      "priority": "P1",
+      "lock_after_write": true,
+      "args": {
+        "schemaVersion": 1,
+        "units": "mil",
+        "net": "P21.3",
+        "layer": 1,
+        "widthMil": 10,
+        "from": "LQ-TC264-SYSVC-S.38",
+        "to": "U1.3",
+        "stepMil": 10,
+        "maxDetourMil": 800,
+        "maxStates": 150000,
+        "allowVias": true,
+        "layers": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "request_id": "REQ-06",
+      "priority": "P1",
+      "lock_after_write": true,
+      "args": {
+        "schemaVersion": 1,
+        "units": "mil",
+        "net": "P21.5",
+        "layer": 1,
+        "widthMil": 10,
+        "from": "LQ-TC264-SYSVC-S.44",
+        "to": "U1.9",
+        "stepMil": 10,
+        "maxDetourMil": 800,
+        "maxStates": 150000,
+        "allowVias": true,
+        "layers": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "request_id": "REQ-07",
+      "priority": "P1",
+      "lock_after_write": true,
+      "args": {
+        "schemaVersion": 1,
+        "units": "mil",
+        "net": "TX0",
+        "layer": 1,
+        "widthMil": 10,
+        "from": "LQ-TC264-SYSVC-S.37",
+        "to": "H4.4",
+        "stepMil": 10,
+        "maxDetourMil": 800,
+        "maxStates": 150000,
+        "allowVias": true,
+        "layers": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "request_id": "REQ-08",
+      "priority": "P1",
+      "lock_after_write": true,
+      "args": {
+        "schemaVersion": 1,
+        "units": "mil",
+        "net": "P33.12",
+        "layer": 1,
+        "widthMil": 10,
+        "from": "LQ-TC264-SYSVC-S.27",
+        "to": "SW1.3",
+        "stepMil": 10,
+        "maxDetourMil": 800,
+        "maxStates": 150000,
+        "allowVias": true,
+        "layers": [
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

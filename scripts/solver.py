@@ -142,6 +142,20 @@ class Obstacle:
     geom: object                   # poly: list[(x,y)]; seg: (a,b,half_w); circle: (cx,cy,r)
     locked: bool = False
     owner: str = ""                # 生成该障碍的网络/请求，供 rip-up 使用
+    bbox: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
+
+    def __post_init__(self) -> None:
+        if self.kind == "poly":
+            xs = [p[0] for p in self.geom]
+            ys = [p[1] for p in self.geom]
+            self.bbox = (min(xs), min(ys), max(xs), max(ys))
+        elif self.kind == "seg":
+            (ax, ay), (bx, by), hw = self.geom
+            self.bbox = (min(ax, bx) - hw, min(ay, by) - hw,
+                         max(ax, bx) + hw, max(ay, by) + hw)
+        elif self.kind == "circle":
+            cx, cy, r = self.geom
+            self.bbox = (cx - r, cy - r, cx + r, cy + r)
 
 
 @dataclass
@@ -163,8 +177,41 @@ class Board:
         self.outline = self._outline(data.get("outline", {}))
         self.pads: dict[str, Pad] = {}
         self.obstacles: list[Obstacle] = []
+        self._grid: dict[tuple[int, int], list[Obstacle]] | None = None
+        self._cell: float = 60.0
         self._load_pads(data)
         self._load_copper(data.get("copper", {}))
+
+    def build_spatial_index(self, cell: float = 60.0) -> None:
+        """按障碍 bbox 外扩净距建立均匀网格索引，仅减少精确几何检查的候选数，不改变判定。"""
+        self._cell = cell
+        clr = _obs_clearance(self, "")
+        grid: dict[tuple[int, int], list[Obstacle]] = {}
+        for ob in self.obstacles:
+            x0, y0, x1, y1 = ob.bbox
+            ix0, iy0 = math.floor((x0 - clr) / cell), math.floor((y0 - clr) / cell)
+            ix1, iy1 = math.floor((x1 + clr) / cell), math.floor((y1 + clr) / cell)
+            for ix in range(ix0, ix1 + 1):
+                for iy in range(iy0, iy1 + 1):
+                    grid.setdefault((ix, iy), []).append(ob)
+        self._grid = grid
+
+    def query_obstacles(self, x0: float, y0: float, x1: float, y1: float,
+                        pad: float = 0.0) -> list[Obstacle]:
+        """取与查询矩形可能相交的障碍候选（去重）。"""
+        if self._grid is None:
+            return self.obstacles
+        cell = self._cell
+        seen: set[int] = set()
+        out: list[Obstacle] = []
+        for ix in range(math.floor((x0 - pad) / cell), math.floor((x1 + pad) / cell) + 1):
+            for iy in range(math.floor((y0 - pad) / cell), math.floor((y1 + pad) / cell) + 1):
+                for ob in self._grid.get((ix, iy), ()):
+                    oid = id(ob)
+                    if oid not in seen:
+                        seen.add(oid)
+                        out.append(ob)
+        return out
 
     @staticmethod
     def _rules(r: dict) -> dict:
@@ -337,7 +384,9 @@ def segment_clear(board: Board, net: str, layer: int,
         d_edge = seg_poly_boundary_dist(a, b, board.outline)
         if d_edge < board.rules["copperToEdgeMil"] + half_w - EPS:
             return False, "edge_clearance"
-    for ob in board.obstacles:
+    candidates = board.query_obstacles(min(a[0], b[0]), min(a[1], b[1]),
+                                       max(a[0], b[0]), max(a[1], b[1]), half_w)
+    for ob in candidates:
         if ob.layer != 0 and ob.layer != layer:
             continue
         if ob.net == net and ob.net != "":
@@ -362,10 +411,13 @@ def via_clear(board: Board, net: str, p: tuple[float, float],
             return False, "edge_clearance"
     if not allow_via_in_pad:
         for pad in board.pads.values():
+            x0, y0, x1, y1 = pad.bbox
+            if p[0] < x0 - r or p[0] > x1 + r or p[1] < y0 - r or p[1] > y1 + r:
+                continue
             d = seg_poly_dist(p, p, pad.poly)
             if d < r - EPS:
                 return False, "via_in_pad:" + pad.ref
-    for ob in board.obstacles:
+    for ob in board.query_obstacles(p[0], p[1], p[0], p[1], r):
         if ob.layer != 0 and ob.layer not in LAYER_IDS:
             continue
         if ob.net == net and ob.net != "":
@@ -442,7 +494,9 @@ def route_pair(board: Board, req: dict, extra_obstacles: Iterable[Obstacle] = ()
     allow_via_in_pad = bool(req.get("allowViaInPad", False))
 
     saved = board.obstacles
+    saved_grid = board._grid
     board.obstacles = list(saved) + list(extra_obstacles)
+    board.build_spatial_index()
     try:
         ox, oy = sp.x, sp.y
         gx_end, gy_end = _snap(ep.x, ep.y, ox, oy, step)
@@ -591,6 +645,7 @@ def route_pair(board: Board, req: dict, extra_obstacles: Iterable[Obstacle] = ()
         return res
     finally:
         board.obstacles = saved
+        board._grid = saved_grid
 
 
 # --------------------------------------------------------------------------- #

@@ -1,0 +1,1571 @@
+{
+  "passed": false,
+  "total": 23,
+  "counts": {
+    "Clearance Error": 7,
+    "Connection Error": 16
+  },
+  "violations": [
+    {
+      "rule": "Clearance Error",
+      "objType": "TH Pad to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 6135,
+      "y": -4159.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "7562595ff1a17633",
+        "a93e30de381ed9ffe11"
+      ],
+      "message": "(BAT): e1215 to (P33.10): H2_3 distance is 0mil, should be \u003e= 6mil",
+      "globalIndex": "err0"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Hole to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 6135,
+      "y": -4159.91,
+      "layer": "Bottom Layer",
+      "objs": [
+        "7562595ff1a17633",
+        "a93e30de381ed9ffe11"
+      ],
+      "message": "(BAT): e1215 to (P33.10): H2_3 distance is 0mil, should be \u003e= 6.9mil",
+      "globalIndex": "err1"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "TH Pad to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 6035,
+      "y": -4159.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "7562595ff1a17633",
+        "a93e30de381ed9ffe12"
+      ],
+      "message": "(BAT): e1215 to ($1N260): H2_2 distance is 0mil, should be \u003e= 6mil",
+      "globalIndex": "err2"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Hole to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 6035,
+      "y": -4159.91,
+      "layer": "Bottom Layer",
+      "objs": [
+        "7562595ff1a17633",
+        "a93e30de381ed9ffe12"
+      ],
+      "message": "(BAT): e1215 to ($1N260): H2_2 distance is 0mil, should be \u003e= 6.9mil",
+      "globalIndex": "err3"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "TH Pad to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 5904,
+      "y": -4159.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "7562595ff1a17633",
+        "a93e30de381ed9ffe13"
+      ],
+      "message": "(BAT): e1215 to (GND): H2_1 distance is 0mil, should be \u003e= 6mil",
+      "globalIndex": "err4"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "Hole to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 5935,
+      "y": -4159.91,
+      "layer": "Bottom Layer",
+      "objs": [
+        "7562595ff1a17633",
+        "a93e30de381ed9ffe13"
+      ],
+      "message": "(BAT): e1215 to (GND): H2_1 distance is 0mil, should be \u003e= 6.9mil",
+      "globalIndex": "err5"
+    },
+    {
+      "rule": "Clearance Error",
+      "objType": "TH Pad to Track",
+      "ruleName": "copperThickness1oz",
+      "net": "BAT",
+      "x": 6577.85,
+      "y": -3949.9,
+      "layer": "Bottom Layer",
+      "objs": [
+        "2029c79a2f00810b",
+        "592ba990a8fc8b72e4"
+      ],
+      "message": "(BAT): e1217 to : SW7_4 distance is 0mil, should be \u003e= 6mil",
+      "globalIndex": "err6"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "$1N273",
+      "x": 6507.5,
+      "y": -4160,
+      "objs": [
+        "31bc02fc6f6cdbe2"
+      ],
+      "message": "($1N273): e809 is disconnected from other objects of the same network",
+      "globalIndex": "err11"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "SMD Pad",
+      "ruleName": "Common",
+      "net": "$1N273",
+      "x": 6645,
+      "y": -3839.37,
+      "objs": [
+        "cd12df1bb72b4205e10"
+      ],
+      "message": "($1N273): R8_2 is disconnected from other objects of the same network",
+      "globalIndex": "err12"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "BAT",
+      "x": 6739.55,
+      "y": -4001.44,
+      "objs": [
+        "592ba990a8fc8b72e3"
+      ],
+      "message": "(BAT): SW7_2 is disconnected from other objects of the same network",
+      "globalIndex": "err13"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "BAT",
+      "x": 9800,
+      "y": -2850,
+      "objs": [
+        "83968cde4e298c94e10"
+      ],
+      "message": "(BAT): CN3_2 is disconnected from other objects of the same network",
+      "globalIndex": "err14"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "CSI_VSYNC2",
+      "x": 4287.5,
+      "y": -3465,
+      "objs": [
+        "1aca7361ade2b063"
+      ],
+      "message": "(CSI_VSYNC2): e1190 is disconnected from other objects of the same network",
+      "globalIndex": "err21"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "CSI_VSYNC2",
+      "x": 5765,
+      "y": -2510,
+      "objs": [
+        "7b738d77a2bd3de9e75"
+      ],
+      "message": "(CSI_VSYNC2): LQ-TC264-SYSVC-S_64 is disconnected from other objects of the same network",
+      "globalIndex": "err22"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "P21.3",
+      "x": 6065,
+      "y": -3310,
+      "objs": [
+        "7b738d77a2bd3de9e23"
+      ],
+      "message": "(P21.3): LQ-TC264-SYSVC-S_38 is disconnected from other objects of the same network",
+      "globalIndex": "err15"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "P21.3",
+      "x": 6960,
+      "y": -3371.55,
+      "objs": [
+        "4f507931f1f7ebf3"
+      ],
+      "message": "(P21.3): e854 is disconnected from other objects of the same network",
+      "globalIndex": "err16"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "P21.5",
+      "x": 6276.4,
+      "y": -3215,
+      "objs": [
+        "233482274c6a22c4"
+      ],
+      "message": "(P21.5): e693 is disconnected from other objects of the same network",
+      "globalIndex": "err7"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "P21.5",
+      "x": 7100,
+      "y": -3120,
+      "objs": [
+        "307aa6d284e5153a"
+      ],
+      "message": "(P21.5): e695 is disconnected from other objects of the same network",
+      "globalIndex": "err8"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "P33.12",
+      "x": 6597.5,
+      "y": -3810,
+      "objs": [
+        "d374262f3c543202"
+      ],
+      "message": "(P33.12): e1194 is disconnected from other objects of the same network",
+      "globalIndex": "err17"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "P33.12",
+      "x": 7260,
+      "y": -4340,
+      "objs": [
+        "3bf7b8c70f14b158e41"
+      ],
+      "message": "(P33.12): SW1_3 is disconnected from other objects of the same network",
+      "globalIndex": "err18"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "TX0",
+      "x": 9800,
+      "y": -3450,
+      "objs": [
+        "792e41066ad94a2be15"
+      ],
+      "message": "(TX0): H4_4 is disconnected from other objects of the same network",
+      "globalIndex": "err10"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "Track",
+      "ruleName": "Common",
+      "net": "TX0",
+      "x": 6217.5,
+      "y": -3455,
+      "objs": [
+        "a7cec3322584ec41"
+      ],
+      "message": "(TX0): e757 is disconnected from other objects of the same network",
+      "globalIndex": "err9"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "VCC",
+      "x": 4602.05,
+      "y": -3999.94,
+      "objs": [
+        "1185772280fa4086e1"
+      ],
+      "message": "(VCC): SW6_1 is disconnected from other objects of the same network",
+      "globalIndex": "err19"
+    },
+    {
+      "rule": "Connection Error",
+      "objType": "TH Pad",
+      "ruleName": "Common",
+      "net": "VCC",
+      "x": 6669.81,
+      "y": -3520.01,
+      "objs": [
+        "ae81178a50d100c6e17"
+      ],
+      "message": "(VCC): U5_1 is disconnected from other objects of the same network",
+      "globalIndex": "err20"
+    }
+  ],
+  "nativeResult": {
+    "passed": false,
+    "violations": [
+      {
+        "count": 7,
+        "list": [
+          {
+            "count": 4,
+            "list": [
+              {
+                "errorObjType": "TH Pad to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err0",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "7562595ff1a17633",
+                    "obj1Suffix": "(BAT): e1215",
+                    "obj1Type": "Track",
+                    "obj2": "a93e30de381ed9ffe11",
+                    "obj2Suffix": "(P33.10): H2_3",
+                    "obj2Type": "TH Pad",
+                    "position": {
+                      "x": 613.5,
+                      "y": -415.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err0",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "(P33.10): H2_3",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "7562595ff1a17633",
+                  "a93e30de381ed9ffe11"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|TH Pad to Track",
+                "pos": {
+                  "x": 613.5,
+                  "y": -415.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err2",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "7562595ff1a17633",
+                    "obj1Suffix": "(BAT): e1215",
+                    "obj1Type": "Track",
+                    "obj2": "a93e30de381ed9ffe12",
+                    "obj2Suffix": "($1N260): H2_2",
+                    "obj2Type": "TH Pad",
+                    "position": {
+                      "x": 603.5,
+                      "y": -415.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err2",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "($1N260): H2_2",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "7562595ff1a17633",
+                  "a93e30de381ed9ffe12"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|TH Pad to Track",
+                "pos": {
+                  "x": 603.5,
+                  "y": -415.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err4",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "7562595ff1a17633",
+                    "obj1Suffix": "(BAT): e1215",
+                    "obj1Type": "Track",
+                    "obj2": "a93e30de381ed9ffe13",
+                    "obj2Suffix": "(GND): H2_1",
+                    "obj2Type": "TH Pad",
+                    "position": {
+                      "x": 590.4,
+                      "y": -415.98999999999995
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err4",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "(GND): H2_1",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "7562595ff1a17633",
+                  "a93e30de381ed9ffe13"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|TH Pad to Track",
+                "pos": {
+                  "x": 590.4,
+                  "y": -415.98999999999995
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err6",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "2029c79a2f00810b",
+                    "obj1Suffix": "(BAT): e1217",
+                    "obj1Type": "Track",
+                    "obj2": "592ba990a8fc8b72e4",
+                    "obj2Suffix": ": SW7_4",
+                    "obj2Type": "TH Pad",
+                    "position": {
+                      "x": 657.7850000000001,
+                      "y": -394.99
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err6",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1217",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": ": SW7_4",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "2029c79a2f00810b",
+                  "592ba990a8fc8b72e4"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|TH Pad to Track",
+                "pos": {
+                  "x": 657.7850000000001,
+                  "y": -394.99
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              }
+            ],
+            "name": "TH Pad to Track",
+            "title": [
+              "TH Pad",
+              "to",
+              "Track",
+              "(4)"
+            ],
+            "visible": true
+          },
+          {
+            "count": 3,
+            "list": [
+              {
+                "errorObjType": "Hole to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.6929000000000001,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err1",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "7562595ff1a17633",
+                    "obj1Suffix": "(BAT): e1215",
+                    "obj1Type": "Track",
+                    "obj2": "a93e30de381ed9ffe11",
+                    "obj2Suffix": "(P33.10): H2_3",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 613.5,
+                      "y": -415.99105
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6.9mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err1",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "(P33.10): H2_3",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "7562595ff1a17633",
+                  "a93e30de381ed9ffe11"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Track",
+                "pos": {
+                  "x": 613.5,
+                  "y": -415.99105
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Hole to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.6929000000000001,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err3",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "7562595ff1a17633",
+                    "obj1Suffix": "(BAT): e1215",
+                    "obj1Type": "Track",
+                    "obj2": "a93e30de381ed9ffe12",
+                    "obj2Suffix": "($1N260): H2_2",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 603.5,
+                      "y": -415.99105
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6.9mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err3",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "($1N260): H2_2",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "7562595ff1a17633",
+                  "a93e30de381ed9ffe12"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Track",
+                "pos": {
+                  "x": 603.5,
+                  "y": -415.99105
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              },
+              {
+                "errorObjType": "Hole to Track",
+                "errorType": "Clearance Error",
+                "explanation": {
+                  "errData": {
+                    "clearance": 0.6929000000000001,
+                    "errorType": "Safe Spacing",
+                    "globalIndex": "err5",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      2,
+                      12
+                    ],
+                    "minDistance": 0,
+                    "name": "copperThickness1oz",
+                    "obj1": "7562595ff1a17633",
+                    "obj1Suffix": "(BAT): e1215",
+                    "obj1Type": "Track",
+                    "obj2": "a93e30de381ed9ffe13",
+                    "obj2Suffix": "(GND): H2_1",
+                    "obj2Type": "Hole",
+                    "position": {
+                      "x": 593.5,
+                      "y": -415.99105
+                    }
+                  },
+                  "param": {
+                    "minDistance": "0mil",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "shouldBe": "\u003e= 6.9mil",
+                    "type": "ClearanceError"
+                  },
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}"
+                },
+                "globalIndex": "err5",
+                "layer": "Bottom Layer",
+                "obj1": {
+                  "suffix": "(BAT): e1215",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "(GND): H2_1",
+                  "typeName": "Hole"
+                },
+                "objs": [
+                  "7562595ff1a17633",
+                  "a93e30de381ed9ffe13"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Track",
+                "pos": {
+                  "x": 593.5,
+                  "y": -415.99105
+                },
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "visible": true
+              }
+            ],
+            "name": "Hole to Track",
+            "title": [
+              "Hole",
+              "to",
+              "Track",
+              "(3)"
+            ],
+            "visible": true
+          }
+        ],
+        "name": "Clearance Error",
+        "title": [
+          "Clearance Error",
+          "(7)"
+        ],
+        "visible": true
+      },
+      {
+        "count": 16,
+        "list": [
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err7",
+                    "isFree": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "name": "Common",
+                    "net": "P21.5",
+                    "obj1": "233482274c6a22c4",
+                    "obj1Suffix": "(P21.5): e693",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 627.64,
+                      "y": -321.5
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err7",
+                "isFree": false,
+                "net": "P21.5",
+                "obj1": {
+                  "suffix": "(P21.5): e693",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "233482274c6a22c4"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|P21.5",
+                "pos": {
+                  "x": 627.64,
+                  "y": -321.5
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err8",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "name": "Common",
+                    "net": "P21.5",
+                    "obj1": "307aa6d284e5153a",
+                    "obj1Suffix": "(P21.5): e695",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 710,
+                      "y": -312
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err8",
+                "isFree": false,
+                "net": "P21.5",
+                "obj1": {
+                  "suffix": "(P21.5): e695",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "307aa6d284e5153a"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|P21.5",
+                "pos": {
+                  "x": 710,
+                  "y": -312
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "P21.5",
+            "title": "P21.5 (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err9",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "name": "Common",
+                    "net": "TX0",
+                    "obj1": "a7cec3322584ec41",
+                    "obj1Suffix": "(TX0): e757",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 621.75,
+                      "y": -345.5
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err9",
+                "isFree": false,
+                "net": "TX0",
+                "obj1": {
+                  "suffix": "(TX0): e757",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "a7cec3322584ec41"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|TX0",
+                "pos": {
+                  "x": 621.75,
+                  "y": -345.5
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err10",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "TX0",
+                    "obj1": "792e41066ad94a2be15",
+                    "obj1Suffix": "(TX0): H4_4",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 980,
+                      "y": -345
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err10",
+                "isFree": false,
+                "net": "TX0",
+                "obj1": {
+                  "suffix": "(TX0): H4_4",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "792e41066ad94a2be15"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|TX0",
+                "pos": {
+                  "x": 980,
+                  "y": -345
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "TX0",
+            "title": "TX0 (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err11",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "name": "Common",
+                    "net": "$1N273",
+                    "obj1": "31bc02fc6f6cdbe2",
+                    "obj1Suffix": "($1N273): e809",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 650.75,
+                      "y": -416
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err11",
+                "isFree": false,
+                "net": "$1N273",
+                "obj1": {
+                  "suffix": "($1N273): e809",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "31bc02fc6f6cdbe2"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|$1N273",
+                "pos": {
+                  "x": 650.75,
+                  "y": -416
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "SMD Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err12",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "name": "Common",
+                    "net": "$1N273",
+                    "obj1": "cd12df1bb72b4205e10",
+                    "obj1Suffix": "($1N273): R8_2",
+                    "obj1Type": "SMD Pad",
+                    "position": {
+                      "x": 664.5,
+                      "y": -383.937
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err12",
+                "isFree": false,
+                "net": "$1N273",
+                "obj1": {
+                  "suffix": "($1N273): R8_2",
+                  "typeName": "SMD Pad"
+                },
+                "objs": [
+                  "cd12df1bb72b4205e10"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|$1N273",
+                "pos": {
+                  "x": 664.5,
+                  "y": -383.937
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "$1N273",
+            "title": "$1N273 (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err13",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "BAT",
+                    "obj1": "592ba990a8fc8b72e3",
+                    "obj1Suffix": "(BAT): SW7_2",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 673.955,
+                      "y": -400.144
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err13",
+                "isFree": false,
+                "net": "BAT",
+                "obj1": {
+                  "suffix": "(BAT): SW7_2",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "592ba990a8fc8b72e3"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|BAT",
+                "pos": {
+                  "x": 673.955,
+                  "y": -400.144
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err14",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "BAT",
+                    "obj1": "83968cde4e298c94e10",
+                    "obj1Suffix": "(BAT): CN3_2",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 979.99995,
+                      "y": -285
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err14",
+                "isFree": false,
+                "net": "BAT",
+                "obj1": {
+                  "suffix": "(BAT): CN3_2",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "83968cde4e298c94e10"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|BAT",
+                "pos": {
+                  "x": 979.99995,
+                  "y": -285
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "BAT",
+            "title": "BAT (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err15",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "P21.3",
+                    "obj1": "7b738d77a2bd3de9e23",
+                    "obj1Suffix": "(P21.3): LQ-TC264-SYSVC-S_38",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 606.5,
+                      "y": -331
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err15",
+                "isFree": false,
+                "net": "P21.3",
+                "obj1": {
+                  "suffix": "(P21.3): LQ-TC264-SYSVC-S_38",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "7b738d77a2bd3de9e23"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|P21.3",
+                "pos": {
+                  "x": 606.5,
+                  "y": -331
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err16",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "name": "Common",
+                    "net": "P21.3",
+                    "obj1": "4f507931f1f7ebf3",
+                    "obj1Suffix": "(P21.3): e854",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 696,
+                      "y": -337.155
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err16",
+                "isFree": false,
+                "net": "P21.3",
+                "obj1": {
+                  "suffix": "(P21.3): e854",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "4f507931f1f7ebf3"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|P21.3",
+                "pos": {
+                  "x": 696,
+                  "y": -337.155
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "P21.3",
+            "title": "P21.3 (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err17",
+                    "isFree": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "name": "Common",
+                    "net": "P33.12",
+                    "obj1": "d374262f3c543202",
+                    "obj1Suffix": "(P33.12): e1194",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 659.75,
+                      "y": -381
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err17",
+                "isFree": false,
+                "net": "P33.12",
+                "obj1": {
+                  "suffix": "(P33.12): e1194",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "d374262f3c543202"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|P33.12",
+                "pos": {
+                  "x": 659.75,
+                  "y": -381
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err18",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "P33.12",
+                    "obj1": "3bf7b8c70f14b158e41",
+                    "obj1Suffix": "(P33.12): SW1_3",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 726,
+                      "y": -434
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err18",
+                "isFree": false,
+                "net": "P33.12",
+                "obj1": {
+                  "suffix": "(P33.12): SW1_3",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "3bf7b8c70f14b158e41"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|P33.12",
+                "pos": {
+                  "x": 726,
+                  "y": -434
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "P33.12",
+            "title": "P33.12 (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err19",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "VCC",
+                    "obj1": "1185772280fa4086e1",
+                    "obj1Suffix": "(VCC): SW6_1",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 460.2049999999999,
+                      "y": -399.99399999999997
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err19",
+                "isFree": false,
+                "net": "VCC",
+                "obj1": {
+                  "suffix": "(VCC): SW6_1",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "1185772280fa4086e1"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|VCC",
+                "pos": {
+                  "x": 460.2049999999999,
+                  "y": -399.99399999999997
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err20",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "VCC",
+                    "obj1": "ae81178a50d100c6e17",
+                    "obj1Suffix": "(VCC): U5_1",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 666.9805,
+                      "y": -352.0005
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err20",
+                "isFree": false,
+                "net": "VCC",
+                "obj1": {
+                  "suffix": "(VCC): U5_1",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "ae81178a50d100c6e17"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|VCC",
+                "pos": {
+                  "x": 666.9805,
+                  "y": -352.0005
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "VCC",
+            "title": "VCC (2)",
+            "visible": true
+          },
+          {
+            "count": 2,
+            "doNotTranslate": true,
+            "list": [
+              {
+                "errorObjType": "Track",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err21",
+                    "isFree": false,
+                    "layerIds": [
+                      2
+                    ],
+                    "name": "Common",
+                    "net": "CSI_VSYNC2",
+                    "obj1": "1aca7361ade2b063",
+                    "obj1Suffix": "(CSI_VSYNC2): e1190",
+                    "obj1Type": "Track",
+                    "position": {
+                      "x": 428.75,
+                      "y": -346.5
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err21",
+                "isFree": false,
+                "net": "CSI_VSYNC2",
+                "obj1": {
+                  "suffix": "(CSI_VSYNC2): e1190",
+                  "typeName": "Track"
+                },
+                "objs": [
+                  "1aca7361ade2b063"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|CSI_VSYNC2",
+                "pos": {
+                  "x": 428.75,
+                  "y": -346.5
+                },
+                "ruleName": "Common",
+                "visible": true
+              },
+              {
+                "errorObjType": "TH Pad",
+                "errorType": "Connection Error",
+                "explanation": {
+                  "errData": {
+                    "errorType": "No Connection",
+                    "globalIndex": "err22",
+                    "isFree": false,
+                    "layerIds": [
+                      12
+                    ],
+                    "name": "Common",
+                    "net": "CSI_VSYNC2",
+                    "obj1": "7b738d77a2bd3de9e75",
+                    "obj1Suffix": "(CSI_VSYNC2): LQ-TC264-SYSVC-S_64",
+                    "obj1Type": "TH Pad",
+                    "position": {
+                      "x": 576.5,
+                      "y": -251
+                    }
+                  },
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "str": "{obj1} is disconnected from other objects of the same network"
+                },
+                "globalIndex": "err22",
+                "isFree": false,
+                "net": "CSI_VSYNC2",
+                "obj1": {
+                  "suffix": "(CSI_VSYNC2): LQ-TC264-SYSVC-S_64",
+                  "typeName": "TH Pad"
+                },
+                "objs": [
+                  "7b738d77a2bd3de9e75"
+                ],
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|CSI_VSYNC2",
+                "pos": {
+                  "x": 576.5,
+                  "y": -251
+                },
+                "ruleName": "Common",
+                "visible": true
+              }
+            ],
+            "name": "CSI_VSYNC2",
+            "title": "CSI_VSYNC2 (2)",
+            "visible": true
+          }
+        ],
+        "name": "Connection Error",
+        "title": [
+          "Connection Error",
+          "(16)"
+        ],
+        "visible": true
+      }
+    ]
+  }
+}
+pcb drc: native verdict failed; inspect the returned violations

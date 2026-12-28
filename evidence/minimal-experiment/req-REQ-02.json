@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "units": "mil",
+  "net": "BAT",
+  "layer": 1,
+  "widthMil": 10,
+  "from": "CN2.2",
+  "to": "CN3.2",
+  "stepMil": 10,
+  "maxDetourMil": 800,
+  "maxStates": 150000,
+  "allowVias": true,
+  "layers": [
+    1,
+    2
+  ]
+}
