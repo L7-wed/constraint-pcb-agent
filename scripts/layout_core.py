@@ -388,6 +388,26 @@ class LayoutProblem:
             for r in {p[0] for p in pts}:
                 self.ref_to_mst.setdefault(r, set()).add(idx)
 
+        # —— 交叉/扇出/聚类 主目标权重（缺省 0，保持旧行为）——
+        self.near_touch_gap = float(lo.get("nearTouchGapMil", 0.0))       # 近邻接触判定间距
+        self.near_touch_pen = float(lo.get("nearTouchPenalty", 0.0))      # 近邻接触软惩罚
+        self.fanout_ent_weight = float(lo.get("fanoutEntropyWeight", 0.0))  # 扇出方向熵惩罚
+        self.cluster_pull_weight = float(lo.get("clusterPullWeight", 0.0))  # 模块簇引力
+        self.cluster_pull_radius = float(lo.get("clusterPullRadiusMil", 0.0))  # 簇引力作用半径（>0 则软钳制）
+        # 模块簇：来自 layoutOptions.clusters = [{refs:[...], weight:...}, ...]
+        # 每个簇内器件受「向簇质心聚拢」的引力，抵消线长局部最优造成的功能模块散开。
+        self.clusters = []
+        raw_clusters = lo.get("clusters") or []
+        for cl in raw_clusters:
+            refs = [r for r in (cl.get("refs") or []) if r in self.board.comps]
+            if len(refs) >= 2:
+                self.clusters.append((refs, float(cl.get("weight", 1.0))))
+        # 器件 -> 所属簇索引集合
+        self.ref_to_cluster = {}
+        for ci, (refs, _) in enumerate(self.clusters):
+            for r in refs:
+                self.ref_to_cluster.setdefault(r, set()).add(ci)
+
     def _net_points(self, pts: list, positions: dict, angles: dict | None) -> list:
         a_map = angles or {}
         out = []
@@ -399,9 +419,12 @@ class LayoutProblem:
         return out
 
     def _mst_segments_for(self, net_idx: int, positions: dict, angles: dict | None) -> tuple:
-        """返回 (mst_len, [(x1,y1,x2,y2), ...])，Prim 最小生成树边作为飞线近似。"""
+        """返回 (mst_len, [(x1,y1,x2,y2, ref_a, ref_b), ...])，Prim 最小生成树边作为飞线近似。
+
+        每条线段额外携带两端器件位号 ref_a/ref_b，供扇出方向熵与模块聚类引力按器件聚合。
+        """
         _, _, raw = self.mst_nets[net_idx]
-        pts = [(x, y) for x, y, _ in self._net_points(raw, positions, angles)]
+        pts = self._net_points(raw, positions, angles)  # [(x, y, ref), ...]
         n = len(pts)
         if n < 2:
             return 0.0, []
@@ -409,7 +432,6 @@ class LayoutProblem:
         dist = [float("inf")] * n
         parent = [0] * n
         dist[0] = 0.0
-        segs = []
         total = 0.0
         for _ in range(n):
             u = -1
@@ -424,11 +446,11 @@ class LayoutProblem:
                 d = math.hypot(pts[u][0] - pts[v][0], pts[u][1] - pts[v][1])
                 if d < dist[v]:
                     dist[v], parent[v] = d, u
-        total = 0.0
+        segs = []
         for i in range(1, n):
             p = parent[i]
             total += math.hypot(pts[i][0] - pts[p][0], pts[i][1] - pts[p][1])
-            segs.append((pts[i][0], pts[i][1], pts[p][0], pts[p][1]))
+            segs.append((pts[i][0], pts[i][1], pts[p][0], pts[p][1], pts[i][2], pts[p][2]))
         return total, segs
 
     def mst_cross_metrics(self, positions: dict, angles: dict | None = None) -> tuple:
@@ -765,7 +787,7 @@ class LayoutProblem:
             total += w * ((max(xs) - min(xs)) + (max(ys) - min(ys)))
         return total
 
-    def evaluate(self, positions: dict, angles: dict | None = None) -> dict:
+    def evaluate(self, positions: dict, angles: dict | None = None, include_wiring: bool = False) -> dict:
         cres = [self._eval_one(it, positions, angles) for it in self.constraints]
         b_items = [r for r in cres if r["enforce_layer"] == "B"]
         sat = sum(1 for r in b_items if r["satisfied"])
@@ -822,7 +844,75 @@ class LayoutProblem:
                 "mst_crossings": (self.mst_cross_metrics(positions, angles)[1] if self.mst_nets else None),
                 "rotated_movable_count": len(rot_refs),
             },
+            "wiring": self._wiring_quality(positions, angles) if include_wiring else None,
         }
+
+    def _wiring_quality(self, positions: dict, angles: dict | None) -> dict:
+        """飞线质量多指标：严格交叉、近邻接触、扇出熵、簇引力（可视化热区数据源）。"""
+        out = {"mst_len_mil": None, "crossings": 0, "near_touch": 0,
+               "fanout_entropy": 0.0, "cluster_pull": 0.0, "cross_points": [],
+               "dense_fanout_refs": []}
+        if not self.mst_nets:
+            return out
+        total_len = 0.0
+        all_segs = []
+        per_ref = {}
+        for i in range(len(self.mst_nets)):
+            ln, segs = self._mst_segments_for(i, positions, angles)
+            total_len += self.mst_nets[i][1] * ln
+            all_segs.extend(segs)
+            for s in segs:
+                per_ref.setdefault(s[4], []).append(s)
+                per_ref.setdefault(s[5], []).append(s)
+        cross_pts = []
+        for a in range(len(all_segs)):
+            for b in range(a + 1, len(all_segs)):
+                if _seg_proper_cross(all_segs[a], all_segs[b]):
+                    ix = self._cross_point(all_segs[a], all_segs[b])
+                    cross_pts.append({"a": all_segs[a][4:6], "b": all_segs[b][4:6],
+                                      "x": round(ix[0], 2), "y": round(ix[1], 2)})
+        near = 0
+        if self.near_touch_gap > 0:
+            for a in range(len(all_segs)):
+                for b in range(a + 1, len(all_segs)):
+                    if _seg_near_touch(all_segs[a], all_segs[b], self.near_touch_gap):
+                        near += 1
+        ent = sum(_fanout_entropy(segs) for segs in per_ref.values())
+        # 簇引力（与 RatsnestTracker._cluster_total 同口径；独立于权重，供诊断）
+        clu = 0.0
+        for refs, w in self.clusters:
+            xs = [positions[r][0] for r in refs]
+            ys = [positions[r][1] for r in refs]
+            cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+            for r in refs:
+                d = math.hypot(positions[r][0] - cx, positions[r][1] - cy)
+                if self.cluster_pull_radius > 0 and d <= self.cluster_pull_radius:
+                    continue
+                clu += w * (d if self.cluster_pull_radius <= 0 else (d - self.cluster_pull_radius))
+        # 密集扇出：扇出数最多的器件
+        dense = sorted(((r, len(segs), _fanout_entropy(segs)) for r, segs in per_ref.items()),
+                       key=lambda t: (-t[1], -t[2]))[:12]
+        out.update({
+            "mst_len_mil": round(total_len, 3),
+            "crossings": len(cross_pts),
+            "near_touch": near,
+            "fanout_entropy": round(ent, 4),
+            "cluster_pull": round(clu, 3),
+            "cross_points": cross_pts,
+            "dense_fanout_refs": [{"ref": r, "fanout": n, "entropy": round(e, 4)} for r, n, e in dense],
+        })
+        return out
+
+    @staticmethod
+    def _cross_point(s1: tuple, s2: tuple) -> tuple:
+        """两线段严格相交时的交点坐标。"""
+        x1, y1, x2, y2 = _seg_coords(s1)
+        x3, y3, x4, y4 = _seg_coords(s2)
+        d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+        if abs(d) < 1e-12:
+            return ((x1 + x2) / 2, (y1 + y2) / 2)
+        t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / d
+        return (x1 + t * (x2 - x1), y1 + t * (y2 - y1))
 
     def soft_item_cost(self, it: dict, positions: dict, angles: dict | None = None) -> float:
         lc = it["layout"]
@@ -911,10 +1001,15 @@ class LayoutProblem:
         return base_wl
 
 
+def _seg_coords(s: tuple) -> tuple:
+    """兼容 4 元组 (x1,y1,x2,y2) 与带 ref 的 6 元组，仅取前 4 个坐标。"""
+    return s[0], s[1], s[2], s[3]
+
+
 def _seg_proper_cross(s1: tuple, s2: tuple) -> bool:
     """两线段严格内部相交（共享端点或共线接触不计，避免同器件相邻飞线误报）。"""
-    x1, y1, x2, y2 = s1
-    x3, y3, x4, y4 = s2
+    x1, y1, x2, y2 = _seg_coords(s1)
+    x3, y3, x4, y4 = _seg_coords(s2)
     if max(x1, x2) < min(x3, x4) - 1e-6 or max(x3, x4) < min(x1, x2) - 1e-6:
         return False
     if max(y1, y2) < min(y3, y4) - 1e-6 or max(y3, y4) < min(y1, y2) - 1e-6:
@@ -932,16 +1027,71 @@ def _seg_proper_cross(s1: tuple, s2: tuple) -> bool:
     return False
 
 
+def _seg_point_dist(s: tuple, px: float, py: float) -> float:
+    """点到线段的最短距离（mil）。"""
+    x1, y1, x2, y2 = _seg_coords(s)
+    dx, dy = x2 - x1, y2 - y1
+    l2 = dx * dx + dy * dy
+    if l2 < 1e-12:
+        return math.hypot(px - x1, py - y1)
+    t = ((px - x1) * dx + (py - y1) * dy) / l2
+    t = max(0.0, min(1.0, t))
+    return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+
+def _seg_min_dist(s1: tuple, s2: tuple) -> float:
+    """两线段之间的最小距离（mil）。"""
+    x1, y1, x2, y2 = _seg_coords(s1)
+    x3, y3, x4, y4 = _seg_coords(s2)
+    # 端点组合到另一线段的最短距离
+    return min(_seg_point_dist(s1, x3, y3), _seg_point_dist(s1, x4, y4),
+               _seg_point_dist(s2, x1, y1), _seg_point_dist(s2, x2, y2))
+
+
+def _seg_near_touch(s1: tuple, s2: tuple, gap_mil: float) -> bool:
+    """两异网飞线段在 gap_mil 内「近邻接触」——捕捉视觉上贴得极近/几乎相切、
+    但未严格穿越的杂乱飞线（严格穿越由 _seg_proper_cross 单独计数）。"""
+    return _seg_min_dist(s1, s2) <= gap_mil
+
+
+def _fanout_entropy(segs: list, angle_bins: int = 8) -> float:
+    """按线段起点的方向角分桶，返回方向分布的 Shannon 熵（0~ln(bins)）。
+
+    同器件飞线若朝四面八方发散，熵高；成束走线熵低。segs 为带 ref 的 6 元组列表。
+    """
+    from collections import Counter
+    cnt = Counter()
+    for s in segs:
+        x1, y1, x2, y2 = s[0], s[1], s[2], s[3]
+        if x1 == x2 and y1 == y2:
+            continue
+        ang = math.degrees(math.atan2(y2 - y1, x2 - x1)) % 360.0
+        cnt[int(ang / (360.0 / angle_bins)) % angle_bins] += 1
+    tot = sum(cnt.values())
+    if tot == 0:
+        return 0.0
+    return -sum((c / tot) * math.log(c / tot) for c in cnt.values() if c > 0)
+
+
 class RatsnestTracker:
-    """增量维护 MST 飞线长与异网交叉数，使 SA 单次移动只需重算受影响网络。"""
+    """增量维护 MST 飞线长、异网交叉数、近邻接触、扇出方向熵与模块簇引力。
+
+    SA 单次移动只需重算受影响网络，新增软目标（近邻接触/扇出熵/簇引力）均按
+    layoutOptions 权重接入，缺省权重为 0 时完全等价于旧行为。
+    """
 
     def __init__(self, problem: LayoutProblem, positions: dict, angles: dict):
         self.p = problem
-        self.enabled = bool(problem.mst_nets) and (problem.mst_weight > 0 or problem.cross_penalty > 0)
+        p = problem
+        self.enabled = bool(problem.mst_nets) and (
+            problem.mst_weight > 0 or problem.cross_penalty > 0
+            or problem.near_touch_pen > 0 or problem.cluster_pull_weight > 0)
         self.net_segs: dict[int, list] = {}
         self.net_len: dict[int, float] = {}
         self.mst_sum = 0.0
         self.cross_sum = 0
+        self.near_cross_sum = 0
+        self.cluster_sum = 0.0
         if self.enabled:
             for i in range(len(problem.mst_nets)):
                 ln, segs = problem._mst_segments_for(i, positions, angles)
@@ -950,7 +1100,12 @@ class RatsnestTracker:
                 self.mst_sum += problem.mst_nets[i][1] * ln
             flat = [s for i in sorted(self.net_segs) for s in self.net_segs[i]]
             self.cross_sum = self._cross_count(flat, flat, self_cross=True)
+            if p.near_touch_pen > 0 and p.near_touch_gap > 0:
+                self.near_cross_sum = self._near_count(flat, flat, self_cross=True)
+            if p.cluster_pull_weight > 0:
+                self.cluster_sum = self._cluster_total(positions)
 
+    # ---------- 严格穿越交叉 ----------
     @staticmethod
     def _cross_count(a_segs: list, b_segs: list, self_cross: bool = False) -> int:
         n_a, n_b = len(a_segs), len(b_segs)
@@ -973,15 +1128,112 @@ class RatsnestTracker:
         rest = [s for i in sorted(seg_map) if i not in changed for s in seg_map[i]]
         return self._cross_count(chg, chg, True) + self._cross_count(chg, rest, False)
 
+    # ---------- 近邻接触（软交叉） ----------
+    @staticmethod
+    def _near_count(a_segs: list, b_segs: list, self_cross: bool = False, gap: float = 0.0) -> int:
+        n_a, n_b = len(a_segs), len(b_segs)
+        cnt = 0
+        if self_cross:
+            for i in range(n_a):
+                for j in range(i + 1, n_a):
+                    if _seg_near_touch(a_segs[i], a_segs[j], gap):
+                        cnt += 1
+        else:
+            for i in range(n_a):
+                ai = a_segs[i]
+                for j in range(n_b):
+                    if _seg_near_touch(ai, b_segs[j], gap):
+                        cnt += 1
+        return cnt
+
+    def _local_near(self, seg_map: dict, changed: set) -> int:
+        chg = [s for i in sorted(changed) for s in seg_map.get(i, [])]
+        rest = [s for i in sorted(seg_map) if i not in changed for s in seg_map[i]]
+        gap = self.p.near_touch_gap
+        # 自交叉（chg 内部）：规模小，直接 O(n²)
+        cnt = self._near_count(chg, chg, True, gap)
+        # chg × rest：用 uniform grid 加速，避免 O(chg × rest) 全量距离计算
+        if not chg or not rest:
+            return cnt
+        cnt += self._near_via_grid(chg, rest, gap)
+        return cnt
+
+    @staticmethod
+    def _near_via_grid(chg: list, rest: list, gap: float) -> int:
+        """uniform grid 加速：rest 线段按包围盒落入网格，chg 只查邻格。"""
+        cell = max(gap, 1.0)
+        grid = {}
+        for s in rest:
+            x1, y1, x2, y2 = _seg_coords(s)
+            minx, maxx = (x1, x2) if x1 <= x2 else (x2, x1)
+            miny, maxy = (y1, y2) if y1 <= y2 else (y2, y1)
+            gx0, gx1 = int(math.floor(minx / cell)), int(math.floor(maxx / cell))
+            gy0, gy1 = int(math.floor(miny / cell)), int(math.floor(maxy / cell))
+            for gx in range(gx0, gx1 + 1):
+                for gy in range(gy0, gy1 + 1):
+                    grid.setdefault((gx, gy), []).append(s)
+        cnt = 0
+        for s in chg:
+            x1, y1, x2, y2 = _seg_coords(s)
+            minx, maxx = (x1, x2) if x1 <= x2 else (x2, x1)
+            miny, maxy = (y1, y2) if y1 <= y2 else (y2, y1)
+            gx0, gx1 = int(math.floor((minx - gap) / cell)), int(math.floor((maxx + gap) / cell))
+            gy0, gy1 = int(math.floor((miny - gap) / cell)), int(math.floor((maxy + gap) / cell))
+            seen = set()
+            for gx in range(gx0, gx1 + 1):
+                for gy in range(gy0, gy1 + 1):
+                    for t in grid.get((gx, gy), ()):
+                        if id(t) in seen:
+                            continue
+                        seen.add(id(t))
+                        if _seg_near_touch(s, t, gap):
+                            cnt += 1
+        return cnt
+
+    # ---------- 扇出方向熵 ----------
+    # 注：扇出方向分布（桶数/最大桶占比/熵）经随机布局对照验证无法区分好坏布局
+    # （飞线方向由网络拓扑决定，与器件位置基本无关），故不作为优化目标；
+    # 仅保留 _fanout_entropy 用于 wiring_quality 的密集扇出诊断输出。
+    @staticmethod
+    def _fanout_total(seg_map: dict) -> float:
+        """全板扇出熵总和（仅诊断用，不进入 SA 代价）。"""
+        from collections import defaultdict
+        by_ref = defaultdict(list)
+        for segs in seg_map.values():
+            for s in segs:
+                by_ref[s[4]].append(s)
+                by_ref[s[5]].append(s)
+        return sum(_fanout_entropy(segs) for segs in by_ref.values())
+
+    # ---------- 模块簇引力 ----------
+    def _cluster_total(self, positions: dict) -> float:
+        """簇引力总和：簇内器件到簇质心的距离（可软钳制在半径内）。"""
+        tot = 0.0
+        for refs, w in self.p.clusters:
+            xs = [positions[r][0] for r in refs]
+            ys = [positions[r][1] for r in refs]
+            cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+            for r in refs:
+                d = math.hypot(positions[r][0] - cx, positions[r][1] - cy)
+                if self.p.cluster_pull_radius > 0 and d <= self.p.cluster_pull_radius:
+                    continue
+                tot += w * (d if self.p.cluster_pull_radius <= 0
+                            else (d - self.p.cluster_pull_radius))
+        return tot
+
+    # ---------- SA 增量接口 ----------
     def propose_delta(self, positions: dict, angles: dict, changed_refs) -> float:
         if not self.enabled:
             return 0.0
         changed = set()
         for r in changed_refs:
             changed |= self.p.ref_to_mst.get(r, set())
+        changed_refs = set(changed_refs)
         self._pending_changed = changed
         if not changed:
             self._pending_segs, self._pending_mst, self._pending_cross = {}, {}, 0.0
+            self._pending_near = self.near_cross_sum
+            self._pending_cluster = self.cluster_sum
             return 0.0
         new_segs, new_mst = {}, {}
         mst_sum = self.mst_sum
@@ -994,9 +1246,24 @@ class RatsnestTracker:
         merged.update(new_segs)
         new_cross_local = self._local_cross(merged, changed)
         cross_sum = self.cross_sum - old_cross + new_cross_local
+        # 近邻接触
+        near_sum = self.near_cross_sum
+        if self.p.near_touch_pen > 0 and self.p.near_touch_gap > 0:
+            near_sum = (self.near_cross_sum
+                        - self._local_near(self.net_segs, changed)
+                        + self._local_near(merged, changed))
+        # 簇引力
+        cluster_sum = self.cluster_sum
+        if self.p.cluster_pull_weight > 0:
+            cluster_sum = self._cluster_total(positions)
         self._pending_segs, self._pending_mst = new_segs, new_mst
         self._pending_cross = cross_sum
-        return self.p.mst_weight * (mst_sum - self.mst_sum) + self.p.cross_penalty * (cross_sum - self.cross_sum)
+        self._pending_near = near_sum
+        self._pending_cluster = cluster_sum
+        return (self.p.mst_weight * (mst_sum - self.mst_sum)
+                + self.p.cross_penalty * (cross_sum - self.cross_sum)
+                + self.p.near_touch_pen * (near_sum - self.near_cross_sum)
+                + self.p.cluster_pull_weight * (cluster_sum - self.cluster_sum))
 
     def commit(self) -> None:
         if not self.enabled or not getattr(self, "_pending_segs", None):
@@ -1006,10 +1273,16 @@ class RatsnestTracker:
             self.net_len[i] = self._pending_mst[i]
         self.mst_sum = sum(self.p.mst_nets[i][1] * self.net_len[i] for i in self.net_len)
         self.cross_sum = self._pending_cross
+        self.near_cross_sum = self._pending_near
+        self.cluster_sum = self._pending_cluster
         self._pending_segs, self._pending_mst = {}, {}
 
     def current_cost(self) -> float:
-        return self.p.mst_weight * self.mst_sum + self.p.cross_penalty * self.cross_sum
+        return (self.p.mst_weight * self.mst_sum
+                + self.p.cross_penalty * self.cross_sum
+                + self.p.near_touch_pen * self.near_cross_sum
+                + self.p.cluster_pull_weight * self.cluster_sum)
+
 
 
 class SoftCostTracker:

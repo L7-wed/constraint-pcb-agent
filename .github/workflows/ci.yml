@@ -68,6 +68,7 @@ jobs:
           python3 scripts/test_cross_board.py --out "$TEST_OUT/cross-board-tests.json"
           python3 scripts/test_eprj3_sandbox.py --out "$TEST_OUT/eprj3-sandbox-tests.json"
           python3 scripts/test_extract_keepouts.py --out "$TEST_OUT/extract-keepouts-tests.json"
+          python3 scripts/test_wiring_quality.py --out "$TEST_OUT/wiring-quality-tests.json"
           python3 - "$TEST_OUT" <<'PY'
           import json
           import sys
@@ -83,6 +84,7 @@ jobs:
           cb = json.loads((out / "cross-board-tests.json").read_text(encoding="utf-8"))
           sb = json.loads((out / "eprj3-sandbox-tests.json").read_text(encoding="utf-8"))
           ko = json.loads((out / "extract-keepouts-tests.json").read_text(encoding="utf-8"))
+          wq = json.loads((out / "wiring-quality-tests.json").read_text(encoding="utf-8"))
           assert p["ok"] and p["passed"] == 440 and p["total"] == 440, p
           assert s["ok"] and s["passed"] == 34 and s["total"] == 34, s
           assert l["all_pass"] and l["passed"] == 73 and l["total"] == 73, l
@@ -94,5 +96,6 @@ jobs:
           assert cb["metrics"]["boards"] == 13 and cb["metrics"]["prior_median_mil"] < 250, cb
           assert sb["all_pass"] and sb["passed"] == 18 and sb["total"] == 18, sb
           assert ko["all_pass"] and ko["passed"] == 19 and ko["total"] == 19, ko
-          print("All offline suites verified: pipeline 440 + solver 34 + layout 73 + priors 30 + feasibility 50 + epcb2-reader 21 + cross-board 16 + eprj3-sandbox 18 + extract-keepouts 19 = 701 assertions.")
+          assert wq["all_pass"] and wq["passed"] == 14 and wq["total"] == 14, wq
+          print("All offline suites verified: pipeline 440 + solver 34 + layout 73 + priors 30 + feasibility 50 + epcb2-reader 21 + cross-board 16 + eprj3-sandbox 18 + extract-keepouts 19 + wiring-quality 14 = 715 assertions.")
           PY

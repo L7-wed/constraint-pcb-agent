@@ -914,8 +914,8 @@ def build_placement(problem: LayoutProblem, positions: dict, spec_path: str, out
     eff_ang = {r: problem.board.initial_angles[r] for r in problem.board.comps}
     if angles:
         eff_ang.update(angles)
-    before = problem.evaluate(init_pos, angles=problem.board.initial_angles)
-    rep = problem.evaluate(positions, angles=eff_ang)
+    before = problem.evaluate(init_pos, angles=problem.board.initial_angles, include_wiring=True)
+    rep = problem.evaluate(positions, angles=eff_ang, include_wiring=True)
     placements = []
     for ref in sorted(problem.board.comps.keys()):
         c = problem.board.comps[ref]
@@ -948,6 +948,8 @@ def build_placement(problem: LayoutProblem, positions: dict, spec_path: str, out
         "finalAngles": eff_ang,
         "summary": rep["summary"],
         "beforeSummary": before["summary"],
+        "wiring": rep.get("wiring"),
+        "beforeWiring": before.get("wiring"),
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     p_path = out_dir / f"{stem}.json"
