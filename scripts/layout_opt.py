@@ -184,6 +184,62 @@ def _constructive_place(problem: LayoutProblem, rng: random.Random, angles: dict
     return {r: list(problem.board.initial_centers[r]) for r in problem.board.comps}, dict(problem.board.initial_angles), False
 
 
+def _cluster_seed(problem: LayoutProblem, rng: random.Random, angles: dict | None = None):
+    """两阶段布局·阶段一：模块聚类聚拢种子。
+
+    关键设计：不重新发明全局摆放（板内有 keepout/机械槽/硬 board_edge 锚点，
+    纯构造式摆岛极易出板或卡死），而是把每个簇内器件从原位向簇质心轻拉聚拢，
+    簇质心取簇内器件 initial_centers 的均值（天然在板内、反映真实功能分布）。
+
+    产出 (positions, angles) 交给 SA 阶段二精修：SA 从一个「功能簇已聚拢」的
+    起点出发，无需再花大量退火步把散乱的去耦电容/贴身对重新拉到 IC 旁，从而
+    更早收敛到「簇内紧密、簇间线长短」的低交叉局部最优。
+
+    无 clusters 或簇内仅单件时退化为 None（调用方回落到旧初始化）。
+    """
+    clusters = problem.clusters
+    if not clusters:
+        return None
+    mov = set(problem.movable_refs)
+
+    # 1) 簇成员（只保留可动件）
+    members: list[list[str]] = []
+    for refs, _ in clusters:
+        m = [r for r in refs if r in mov]
+        if len(m) >= 2:
+            members.append(m)
+    if not members:
+        return None
+
+    # 2) 簇质心 = 簇内可动件初始中心均值；无簇的可动件保持原位
+    pos = {r: list(problem.board.initial_centers[r]) for r in problem.board.comps}
+    tang = dict(angles) if angles is not None else dict(problem.board.initial_angles)
+    pull = 0.5  # 向簇质心聚拢比例（0=不动，1=完全贴质心）
+
+    # 3) 簇内聚拢：把每个簇内器件向质心轻拉，仅当落点合法时采纳
+    for m in members:
+        cx = sum(pos[r][0] for r in m) / len(m)
+        cy = sum(pos[r][1] for r in m) / len(m)
+        for r in m:
+            nx = pos[r][0] + pull * (cx - pos[r][0])
+            ny = pos[r][1] + pull * (cy - pos[r][1])
+            # 保证角度合法
+            allowed = problem.allowed_angles.get(r) or []
+            cur_a = tang.get(r, problem.board.comps[r].rotation)
+            if allowed and not _allowed_ok(problem, r, cur_a):
+                tang[r] = allowed[0]
+            cand = [nx, ny]
+            # 投影回可行盒，并做合法性检查；不合法则放弃拉近（保持原位）
+            cb = problem.box_bounds(r, tang.get(r))
+            if cb is not None:
+                cand[0] = min(max(cand[0], cb[0]), cb[2])
+                cand[1] = min(max(cand[1], cb[1]), cb[3])
+            if problem.move_is_legal(pos, r, cand, angle=tang.get(r), angles=tang):
+                pos[r] = cand
+
+    return pos, tang
+
+
 def legalize(problem: LayoutProblem, pos: dict, rng: random.Random, max_passes: int = 120,
              angles: dict | None = None, allow_topology_init: bool = True) -> tuple[dict, bool]:
     """硬约束合法化：拓扑构造优先（可选）→ 投影可行盒 + 最小穿透轴推开 → 构造式重撒兜底。"""
@@ -358,9 +414,18 @@ def optimize(problem: LayoutProblem, iterations: int | None = None, seed: int | 
     neighbor_jump = float(getattr(problem, "neighbor_jump_rate", lo.get("neighborJumpRate", 0.0)) or 0.0)
     push_rate = float(lo.get("pushMoveRate", 0.0) or 0.0)
     push_max = int(lo.get("pushMaxBlockers", 10) or 10)
+    # 两阶段布局开关：layoutOptions.twoStage=true 时先聚类摆岛再 SA 精修
+    two_stage = bool(getattr(problem, "two_stage", lo.get("twoStage", False)))
 
     rng = random.Random(problem.seed if seed is None else seed)
     n_iter = iterations or problem.iterations
+    cluster_seed_ok = False
+    if two_stage and not positions_start and not angles_start:
+        seed_res = _cluster_seed(problem, rng)
+        if seed_res is not None:
+            positions_start = seed_res[0]
+            angles_start = seed_res[1]
+            cluster_seed_ok = True
     init = {r: [v[0], v[1]] for r, v in problem.board.initial_centers.items()}
     if positions_start:
         for r, v in positions_start.items():
@@ -797,7 +862,8 @@ def optimize(problem: LayoutProblem, iterations: int | None = None, seed: int | 
              "swap_accepted_moves": swap_accepted, "push_accepted_moves": push_accepted,
              "best_improvements": improved,
              "runtime_sec": round(time.time() - t_start, 3),
-             "final_soft_cost": round(final_cost, 4)}
+             "final_soft_cost": round(final_cost, 4),
+             "two_stage": bool(two_stage), "cluster_seed_ok": bool(cluster_seed_ok)}
     if return_angles:
         return best_pos, best_ang, stats
     return best_pos, stats
